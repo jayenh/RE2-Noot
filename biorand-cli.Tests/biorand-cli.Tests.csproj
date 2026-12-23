@@ -19,5 +19,6 @@
     <ProjectReference Include="..\tools\NootInventory\NootInventory.csproj" />
     <ProjectReference Include="..\tools\NootFit\NootFit.csproj" />
     <ProjectReference Include="..\tools\NootBoss\NootBoss.csproj" />
+    <ProjectReference Include="..\tools\NootRender\NootRender.csproj" />
   </ItemGroup>
 </Project>

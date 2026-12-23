@@ -9,3 +9,4 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Enemy inventory](enemy-inventory.md): the enemies and their IDs (data in `enemy-inventory.json`)
 - [Batch: creatures](batch-creatures.md), [batch: bosses](batch-bosses.md), [batch: zombies](batch-zombies.md): how each batch of skins was made
 - [Fitter](fitter.md): how the models were fitted to the enemies
+- [Render check](render-check.md): render a skin in a posed frame and score how Pingu-like it is
