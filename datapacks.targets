@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Bakes the repository's datapacks into <output>/datapacks/<name>/; see docs/datapacks.md.
+    The loader reads a folder datapack from its root (only zips have a data/ level), so
+    <name>/data/... is copied to <name>/...
+  -->
+  <ItemGroup>
+    <!-- Loose files directly under DATAPACKS are not packs, hence the Exclude. -->
+    <BakedDatapack Include="$(MSBuildThisFileDirectory)Christmas Files\DATAPACKS\**\*"
+                   Exclude="$(MSBuildThisFileDirectory)Christmas Files\DATAPACKS\*" />
+    <BakedDatapack Include="$(MSBuildThisFileDirectory)Noot Files\DATAPACKS\**\*"
+                   Exclude="$(MSBuildThisFileDirectory)Noot Files\DATAPACKS\*"
+                   Condition="Exists('$(MSBuildThisFileDirectory)Noot Files\DATAPACKS')" />
+    <Content Include="@(BakedDatapack)">
+      <Link>datapacks\$([System.Text.RegularExpressions.Regex]::Replace('%(RecursiveDir)', '^([^\\/]+[\\/])data[\\/]', '$1'))%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
