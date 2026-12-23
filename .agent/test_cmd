@@ -1,0 +1,6 @@
+# Run by .github/workflows/tests.yml instead of its default checks. A plain
+# `dotnet build` of biorand.sln fails on Linux (biorandmod is a Visual C++ project),
+# so run the tests that work there, as upstream's Linux CI job does.
+set -euo pipefail
+python -m pytest -q
+dotnet test biorand-cli.Tests/biorand-cli.Tests.csproj -c Release
