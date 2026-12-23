@@ -28,5 +28,6 @@
   <ItemGroup>
     <Resource Include="resources\*.png" />
   </ItemGroup>
+  <Import Project="..\datapacks.targets" />
   <Import Project="..\version.props" />
 </Project>

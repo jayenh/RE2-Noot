@@ -37,5 +37,6 @@
     <Error Text="biorandmod/bin/biorand.dll is required for a self-contained biorand-cli build. Build biorandmod first or copy the module into biorandmod/bin." />
   </Target>
 
+  <Import Project="..\datapacks.targets" />
   <Import Project="..\version.props" />
 </Project>
