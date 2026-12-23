@@ -53,6 +53,7 @@ namespace IntelOrca.Biohazard.BioRand
         public bool AllowAnyVoice { get; set; }
         public bool ReduceSilences { get; set; }
         public bool RandomEvents { get; set; }
+        public bool NootNootMode { get; set; }
 
         // Numbers
         public byte Player0 { get; set; }
@@ -155,6 +156,9 @@ namespace IntelOrca.Biohazard.BioRand
             {
                 var extendedEnemySkins = reader.ReadBooleanArray(NumExtendedEnemySkins);
                 extendedEnemySkins.CopyTo(enemySkins, NumBaseEnemySkins);
+
+                // The spare bit of the block, see docs/divergence-noot-config.md
+                result.NootNootMode = reader.ReadFlag();
             }
             result.EnabledEnemySkins = enemySkins;
 
@@ -260,6 +264,7 @@ namespace IntelOrca.Biohazard.BioRand
             {
                 extendedEnemySkins[i - NumBaseEnemySkins] = EnabledEnemySkins[i];
             }
+            extendedEnemySkins[NumExtendedEnemySkins] = NootNootMode;
             if (Array.IndexOf(extendedEnemySkins, true) != -1)
             {
                 writer.WriteArray(extendedEnemySkins.Length, extendedEnemySkins);

@@ -9,8 +9,9 @@ A config string is a bitfield written as base-32 digits (5 bits each). The enemy
 last field: 35 bits, exactly 7 digits.
 
 - Skins 0-34 are stored where they always were.
-- Skins 35-63 are stored in an extra block of 6 digits at the end (29 bits and one spare bit).
-  It is only written when at least one of those skins is enabled. There is no `-` before it,
+- Skins 35-63 are stored in an extra block of 6 digits at the end (29 bits, and one bit for
+  [Noot Noot mode](divergence-noot-config.md)). It is only written when at least one of those skins
+  or that mode is enabled. There is no `-` before it,
   because the GUI's seed detection would cut the string off there.
 
 `RandoConfig.LatestVersion` is still 8. Raising it would make every existing seed be rejected.
