@@ -1,0 +1,3371 @@
+{
+  "beginEndRooms": [
+    {
+      "start": "106",
+      "end": "501"
+    }
+  ],
+  "rooms": {
+    "100": {
+      "linkedRoom": "600",
+      "doorRando": [
+        {
+          "category": "box"
+        }
+      ],
+      "doors": [
+        {
+          "target": "101"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 0,
+          "player": 1
+        },
+        {
+          "id": 4,
+          "type": 0,
+          "player": 1
+        },
+        {
+          "id": 6,
+          "type": 0,
+          "player": 0
+        },
+        {
+          "id": 7,
+          "type": 0,
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "1:34",
+          "excludeTypes": [ 4 ],
+          "restricted": true,
+          "maxDifficulty": 0,
+          "player": 1
+        }
+      ]
+    },
+    "101": {
+      "doorRando": [
+        {
+          "cutscene": true,
+          "player": 0
+        }
+      ],
+      "linkedRoom": "601",
+      "doors": [
+        {
+          "target": "100"
+        },
+        {
+          "target": "102",
+          "requires": [ 52 ]
+        },
+        {
+          "target": "103"
+        },
+        {
+          "target": "201"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "102": {
+      "linkedRoom": "602",
+      "doors": [
+        {
+          "target": "101"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "priority": "low"
+        },
+        {
+          "id": 2,
+          "requires": [ 61 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "maxDifficulty": 0,
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "103": {
+      "linkedRoom": "603",
+      "doors": [
+        {
+          "target": "101"
+        },
+        {
+          "target": "104"
+        },
+        {
+          "target": "10C"
+        },
+        {
+          "target": "10D"
+        },
+        {
+          "target": "10E",
+          "requires": [ 51 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "104": {
+      "linkedRoom": "604",
+      "doors": [
+        {
+          "target": "103",
+          "lock": "side"
+        },
+        {
+          "target": "105",
+          "randomize": false
+        },
+        {
+          "target": "10F",
+          "requires": [ 51 ]
+        },
+        {
+          "target": "610",
+          "lock": "side"
+        }
+      ],
+      "items": [
+        {
+          "id": 8,
+          "priority": "low",
+          "player": 1
+        },
+        {
+          "id": 9,
+          "priority": "low",
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 10 ],
+          "randomPlacements": false
+        }
+      ],
+      "npcs": []
+    },
+    "105": {
+      "linkedRoom": "605",
+      "doors": [
+        {
+          "target": "104",
+          "randomize": false
+        },
+        {
+          "target": "106",
+          "randomize": false
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "requires": [ 32 ],
+          "player": 0
+        },
+        {
+          "id": 6,
+          "requires": [ 32 ],
+          "player": 1
+        },
+        {
+          "id": 4,
+          "type": 31,
+          "player": 0
+        },
+        {
+          "id": 5,
+          "type": 0,
+          "player": 0
+        },
+        {
+          "id": 7,
+          "type": 31,
+          "player": 1
+        },
+        {
+          "id": 8,
+          "type": 0,
+          "player": 1
+        },
+        {
+          "id": 18,
+          "requiresRoom": [ "202" ],
+          "priority": "low",
+          "doorRando": true,
+          "player": 0
+        },
+        {
+          "id": 23,
+          "requiresRoom": [ "202" ],
+          "priority": "low",
+          "doorRando": true,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "player": 0
+        }
+      ],
+      "npcs": [
+        {
+          "includeOffsets": [ 164604, 164650, 164674 ],
+          "cutscene": 0
+        },
+        {
+          "includeOffsets": [ 164772 ],
+          "includeTypes": [ 32, 33, 34, 35, 36 ],
+          "cutscene": 1
+        }
+      ]
+    },
+    "106": {
+      "linkedRoom": "606",
+      "doors": [
+        {
+          "target": "105",
+          "randomize": false
+        },
+        {
+          "target": "107"
+        },
+        {
+          "target": "111",
+          "requires": [ 52 ]
+        },
+        {
+          "target": "203",
+          "randomize": false
+        },
+        {
+          "create": true,
+          "id": 3,
+          "texture": 3,
+          "special": 6,
+          "target": "100",
+          "doorRando": true,
+          "entrance": {
+            "x": 17200,
+            "y": 0,
+            "z": 3000,
+            "d": -1024,
+            "floor": 0,
+            "cut": 0
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": 6,
+          "priority": "low",
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "cutscene": 0,
+          "player": 0
+        },
+        {
+          "cutscene": 1,
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 196006, 196028 ], // Wesker, Barry (entrance)
+          "excludeTypes": [ 39, 40 ],
+          "cutscene": 0,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 195950 ], // Wesker (backtrack)
+          "excludeTypes": [ 39, 40 ],
+          "cutscene": 1,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 195772, 195858 ], // Barry (lockpick)
+          "excludeTypes": [ 39, 40 ],
+          "cutscene": 2,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 195696 ], // Barry (acid rounds)
+          "excludeTypes": [ 39, 40 ],
+          "cutscene": 3,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!1:0 && !1:2 && !1:3",
+          "player": 0
+        },
+        {
+          "condition": "!1:5 && !7:13",
+          "player": 1
+        }
+      ]
+    },
+    "107": {
+      "linkedRoom": "607",
+      "doors": [
+        {
+          "target": "106"
+        },
+        {
+          "target": "108",
+          "requires": [ 51 ]
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "108": {
+      "linkedRoom": "608",
+      "doors": [
+        {
+          "target": "107"
+        },
+        {
+          "target": "109"
+        }
+      ],
+      "enemies": [
+        {
+          "nop": [ "0x19754-0x197EE" ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "109": {
+      "linkedRoom": "609",
+      "doors": [
+        {
+          "target": "108"
+        },
+        {
+          "target": "10A"
+        },
+        {
+          "target": "114",
+          "requires": [ 52 ]
+        },
+        {
+          "target": "113"
+        },
+        {
+          "target": "115"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0,
+          "player": 0
+        },
+        {
+          "condition": "!(!1:32 && 1:33)",
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0,
+          "player": 1
+        }
+      ]
+    },
+    "10A": {
+      "linkedRoom": "60A",
+      "doors": [
+        {
+          "target": "109"
+        },
+        {
+          "target": "10B",
+          "lock": "side"
+        },
+        {
+          "target": "117"
+        },
+        {
+          "target": "619",
+          "requires": [ 54 ]
+        },
+        {
+          "target": "11A"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "10B": {
+      "linkedRoom": "60B",
+      "doors": [
+        {
+          "target": "10A",
+          "lock": "side"
+        },
+        {
+          "target": "118"
+        },
+        {
+          "target": "207"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "priority": "low"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "10C": {
+      "linkedRoom": "60C",
+      "doors": [
+        {
+          "target": "103"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 5,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 6,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 7,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 8,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 9,
+          "requires": [ 38 ]
+        },
+        {
+          "id": 10,
+          "requires": [ 38 ]
+        }
+      ],
+      "enemies": []
+    },
+    "10D": {
+      "linkedRoom": "60D",
+      "doors": [
+        {
+          "target": "103"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "requires": [ 34 ]
+        },
+        {
+          "id": 131,
+          "requires": [ 33 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "10E": {
+      "linkedRoom": "60E",
+      "doors": [
+        {
+          "target": "103"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 2, 4, 10 ],
+          "keepState": true
+        }
+      ]
+    },
+    "10F": {
+      "linkedRoom": "60F",
+      "doors": [
+        {
+          "target": "104"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 0
+        },
+        {
+          "id": 4,
+          "type": 32,
+          "requires": [ 31, 35 ],
+          "player": 0,
+          "doorRando": false
+        },
+        {
+          "id": 4,
+          "type": 32,
+          "requires": [ 31, 35 ],
+          "player": 0,
+          "doorRando": true,
+          "priority": "low"
+        },
+        {
+          "id": 4,
+          "type": 32,
+          "requires": [ 31, 35 ],
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "includeTypes": [ 35 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 1,
+          "player": 1
+        }
+      ]
+    },
+    "110": {
+      "enemies": []
+    },
+    "111": {
+      "linkedRoom": "611",
+      "doors": [
+        {
+          "target": "106"
+        },
+        {
+          "target": "112"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "requires": [ 61 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "112": {
+      "doorRando": [
+        {
+          "nop": [ "0x17864-0x17866", "0x17884-0x17886" ]
+        }
+      ],
+      "linkedRoom": "612",
+      "doors": [
+        {
+          "target": "111"
+        },
+        {
+          "target": "11C",
+          "requires": [ 56 ],
+          "doorRando": true
+        }
+      ],
+      "enemies": [
+        {
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "113": {
+      "linkedRoom": "613",
+      "doors": [
+        {
+          "target": "109"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "114": {
+      "linkedRoom": "614",
+      "doors": [
+        {
+          "target": "109"
+        }
+      ],
+      "enemies": []
+    },
+    "115": {
+      "linkedRoom": "615",
+      "doors": [
+        {
+          "target": "109"
+        },
+        {
+          "target": "116"
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!(7:0 && 7:1 && 1:32)",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "player": 0
+        },
+        {
+          "condition": "!(7:0 && 7:1)",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "player": 1
+        }
+      ]
+    },
+    "116": {
+      "linkedRoom": "616",
+      "doors": [
+        {
+          "target": "115"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "requires": [ 28 ]
+        },
+        {
+          "id": 2,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "117": {
+      "linkedRoom": "617",
+      "doors": [
+        {
+          "target": "10A"
+        }
+      ],
+      "enemies": []
+    },
+    "118": {
+      "linkedRoom": "618",
+      "doorRando": [
+        {
+          "category": "box"
+        }
+      ],
+      "doors": [
+        {
+          "target": "10B"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 65,
+          "amount": 1,
+          "priority": "low"
+        },
+        {
+          "id": 4,
+          "type": 12,
+          "amount": 7,
+          "priority": "low"
+        },
+        {
+          "id": 5,
+          "type": 11,
+          "amount": 15,
+          "priority": "low"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0,
+          "restricted": true
+        }
+      ]
+    },
+    "119": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "11A": {
+      "doorRando": [
+        {
+          "category": "bridge"
+        }
+      ],
+      "linkedRoom": "61A",
+      "doors": [
+        {
+          "target": "10A"
+        },
+        {
+          "target": "11B",
+          "requires": [ 41, 44, 45, 46 ],
+          "noUnlock": true
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "11B": {
+      "linkedRoom": "61B",
+      "doors": [
+        {
+          "target": "11A"
+        },
+        {
+          "target": "300"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "11C": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "linkedRoom": "61C",
+      "doors": [
+        {
+          "target": "112"
+        }
+      ]
+    },
+    "201": {
+      "linkedRoom": "701",
+      "doors": [
+        {
+          "target": "101"
+        },
+        {
+          "target": "202"
+        },
+        {
+          "target": "714",
+          "lock": "side"
+        },
+        {
+          "target": "715",
+          "requires": [ 54 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "202": {
+      "linkedRoom": "702",
+      "doors": [
+        {
+          "target": "201"
+        },
+        {
+          "target": "203"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "203": {
+      "linkedRoom": "703",
+      "doorRando": [
+        {
+          "nop": [ "0x23698-0x236EA" ],
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "106",
+          "randomize": false
+        },
+        {
+          "target": "202"
+        },
+        {
+          "target": "204"
+        },
+        {
+          "target": "211"
+        }
+      ],
+      "items": [
+        {
+          "id": 8,
+          "priority": "low",
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "use": "106;0x2FC70",
+          "player": 1
+        }
+      ],
+      "enemies": []
+    },
+    "204": {
+      "linkedRoom": "704",
+      "doors": [
+        {
+          "target": "203"
+        },
+        {
+          "target": "205",
+          "requires": [ 52 ]
+        },
+        {
+          "target": "206"
+        },
+        {
+          "target": "207",
+          "lock": "side"
+        },
+        {
+          "target": "20D",
+          "requires": [ 52 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "205": {
+      "linkedRoom": "705",
+      "doors": [
+        {
+          "target": "204"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 2, 3, 4, 10 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "206": {
+      "linkedRoom": "706",
+      "doors": [
+        {
+          "target": "204"
+        },
+        {
+          "target": "207",
+          "doorRando": false
+        },
+        {
+          "target": "207",
+          "entrance": {
+            "x": 9180,
+            "y": 0,
+            "z": 11280,
+            "d": 2048,
+            "cut": 3
+          },
+          "doorRando": true
+        }
+      ],
+      "enemies": [
+        {
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "207": {
+      "linkedRoom": "707",
+      "doors": [
+        {
+          "target": "10B"
+        },
+        {
+          "target": "204"
+        },
+        {
+          "target": "208",
+          "requires": [ 52 ]
+        },
+        {
+          "target": "20B"
+        },
+        {
+          "create": true,
+          "texture": 0,
+          "target": "206",
+          "id": 4,
+          "doorRando": true
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "208": {
+      "linkedRoom": "708",
+      "doors": [
+        {
+          "target": "207"
+        },
+        {
+          "target": "209"
+        },
+        {
+          "target": "20A"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 2 ],
+          "randomPlacements": false
+        }
+      ]
+    },
+    "209": {
+      "linkedRoom": "709",
+      "doors": [
+        {
+          "target": "208"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "20A": {
+      "linkedRoom": "70A",
+      "doorRando": [
+        {
+          "cutscene": true,
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "208"
+        }
+      ],
+      "items": [
+        {
+          "id": 8,
+          "type": 0
+        },
+        {
+          "id": 9,
+          "priority": "hidden"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 0,
+          "player": 0
+        },
+        {
+          "condition": "!(1:8 && 1:98 && 1:7)",
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 0,
+          "player": 1
+        }
+      ]
+    },
+    "20B": {
+      "linkedRoom": "70B",
+      "doors": [
+        {
+          "target": "207"
+        },
+        {
+          "target": "70C",
+          "requires": [ 54 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "20C": {
+      "enemies": [
+        {
+          "keepState": true,
+          "includeTypes": [ 11, 12, 18 ],
+          "ignoreRatio": true
+        }
+      ],
+      "npcs": [
+        {
+          "player": 1
+        }
+      ]
+    },
+    "20D": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "linkedRoom": "70D",
+      "doors": [
+        {
+          "target": "204"
+        },
+        {
+          "target": "20E"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "priority": "low"
+        }
+      ],
+      "npcs": [
+        {
+          "includeOffsets": [ 168024, 168170, 168194 ],
+          "includeTypes": [ 40, 42 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 168034, 168098, 168126 ],
+          "includeTypes": [ 40, 42 ],
+          "player": 1
+        }
+      ],
+      "enemies": []
+    },
+    "20E": {
+      "linkedRoom": "70E",
+      "doors": [
+        {
+          "target": "20D"
+        },
+        {
+          "target": "20F"
+        },
+        {
+          "target": "210",
+          "requires": [ 53 ]
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "1:67",
+          "excludeTypes": [ 4, 11 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "20F": {
+      "linkedRoom": "70F",
+      "doors": [
+        {
+          "target": "20E"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "requires": [ 48 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "210": {
+      "linkedRoom": "710",
+      "doors": [
+        {
+          "target": "20E"
+        }
+      ],
+      "enemies": [
+        {
+          "keepState": true,
+          "includeTypes": [ 4, 11, 12, 13 ],
+          "ignoreRatio": true
+        }
+      ]
+    },
+    "211": {
+      "linkedRoom": "711",
+      "doors": [
+        {
+          "target": "203"
+        },
+        {
+          "target": "212"
+        }
+      ],
+      "items": [
+        {
+          "id": 5,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "212": {
+      "linkedRoom": "712",
+      "doorRando": [
+        {
+          "cutscene": true,
+          "nop": [ "0x2474E-0x2475A" ],
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "211"
+        }
+      ],
+      "enemies": [],
+      "npcs": [
+        {
+          "includeOffsets": [ 149348 ],
+          "excludeTypes": [ 39 ],
+          "player": 1
+        }
+      ]
+    },
+    "213": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "214": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "215": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "216": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "217": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "218": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "219": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "21A": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "21B": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "21C": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "randomPlacements": false
+        },
+        {
+          "excludeTypes": [ 4 ],
+          "keepPositions": true,
+          "randomPlacements": true
+        }
+      ],
+      "items": [
+        {
+          "id": 10,
+          "priority": "hidden"
+        }
+      ]
+    },
+    "300": {
+      "doors": [
+        {
+          "target": "11B"
+        },
+        {
+          "target": "301"
+        },
+        {
+          "target": "302",
+          "randomize": false,
+          "lock": "gate"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "type": 0
+        }
+      ]
+    },
+    "301": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "doors": [
+        {
+          "target": "300"
+        },
+        {
+          "target": "302",
+          "requires": [ 29 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "randomPlacements": true
+        }
+      ]
+    },
+    "302": {
+      "doorRando": [
+        {
+          "nop": [ "0x192C4", "0x192D0", "0x192DC", "0x1944A", "0x19450" ]
+        }
+      ],
+      "doors": [
+        {
+          "target": "300",
+          "randomize": false,
+          "requires": [ 39 ],
+          "lock": "unblock",
+          "noUnlock": true
+        },
+        {
+          "target": "301",
+          "doorRando": false
+        },
+        {
+          "target": "304"
+        },
+        {
+          "target": "307",
+          "requires": [ 39 ],
+          "noUnlock": true
+          // "noReturn": true
+        }
+      ]
+    },
+    "303": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "doors": [
+        {
+          "target": "500",
+          "lock": "always"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "type": 0
+        },
+        {
+          "id": 2,
+          "type": 0
+        }
+      ],
+      "enemies": []
+    },
+    "304": {
+      "doors": [
+        {
+          "target": "302"
+        },
+        {
+          "target": "400"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "305": {
+      "doorRando": [
+        {
+          "category": "bridge",
+          "nop": [ "0x3EEEC", "0x3EEF8" ]
+        }
+      ],
+      "doors": [
+        {
+          "target": "30F"
+        },
+        {
+          "target": "310",
+          "requires": [ 63, 64 ],
+          "noUnlock": true,
+          "noReturn": true,
+          "randomize": false
+        }
+      ]
+    },
+    "306": {
+      "doors": [
+        {
+          "target": "30F"
+        }
+      ],
+      "items": [
+        {
+          "id": 6,
+          "requires": [ 30 ],
+          "allowDocuments": false
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "307": {
+      "doors": [
+        {
+          "target": "302",
+          "doorRando": true
+        },
+        {
+          "target": "308"
+        },
+        {
+          "target": "30B",
+          "requires": [ 30 ]
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "priority": "low",
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "includeTypes": [ 42 ],
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "player": 0
+        },
+        {
+          "condition": "!(!1:92 && !1:72)",
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "player": 1
+        }
+      ]
+    },
+    "308": {
+      "doorRando": [
+        {
+          "nop": [ "0x1AFD8-0x1B074" ],
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "307"
+        },
+        {
+          "id": 1,
+          "target": "309:0"
+        },
+        {
+          "id": 2,
+          "target": "309:1"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 6,
+          "priority": "fixed",
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "player": 0
+        }
+      ]
+    },
+    "309": {
+      "doors": [
+        {
+          "id": 0,
+          "target": "308:1"
+        },
+        {
+          "id": 1,
+          "target": "308:2"
+        },
+        {
+          "id": 2,
+          "target": "30A"
+        }
+      ],
+      "npcs": [
+        {
+          "includeTypes": [ 45 ],
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "player": 0
+        }
+      ]
+    },
+    "30A": {
+      "doors": [
+        {
+          "target": "309"
+        }
+      ],
+      "enemies": [],
+      "npcs": [
+        {
+          "includeTypes": [ 40 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 43940 ],
+          "includeTypes": [ 40 ],
+          "cutscene": 0,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 43940 ],
+          "includeTypes": [ 40 ],
+          "cutscene": 1,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 43814, 43868 ],
+          "cutscene": 1,
+          "player": 1
+        }
+      ]
+    },
+    "30B": {
+      "doors": [
+        {
+          "target": "307"
+        },
+        {
+          "target": "30C",
+          "lock": "unblock"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 6,
+          "priority": "fixed",
+          "player": 0
+        },
+        {
+          "id": 3,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "enemies": []
+    },
+    "30C": {
+      "doors": [
+        {
+          "target": "30B"
+        },
+        {
+          "target": "30D",
+          "lock": "unblock"
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "priority": "low"
+        }
+      ]
+    },
+    "30D": {
+      "doors": [
+        {
+          "target": "30C"
+        },
+        {
+          "target": "30E"
+        },
+        {
+          "target": "30F",
+          "requires": [ 6 ],
+          "player": 0
+        },
+        {
+          "target": "30F",
+          "player": 1
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 0,
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "randomPlacements": true
+        }
+      ]
+    },
+    "30E": {
+      "doorRando": [
+        {
+          "category": "box"
+        }
+      ],
+      "doors": [
+        {
+          "target": "30D"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "restricted": true
+        }
+      ]
+    },
+    "30F": {
+      "doors": [
+        {
+          "target": "305",
+          "noUnlock": true
+        },
+        {
+          "target": "306",
+          "requires": [ 30 ]
+        },
+        {
+          "target": "30D"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ]
+        }
+      ]
+    },
+    "310": {
+      "doors": [
+        {
+          "target": "305",
+          "randomize": false
+        },
+        {
+          "target": "500"
+        }
+      ]
+    },
+    "400": {
+      "doors": [
+        {
+          "target": "304"
+        },
+        {
+          "target": "401"
+        },
+        {
+          "target": "403"
+        },
+        {
+          "target": "404"
+        },
+        {
+          "target": "405"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "randomPlacements": true
+        }
+      ]
+    },
+    "401": {
+      "doors": [
+        {
+          "target": "400"
+        },
+        {
+          "target": "402"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "requires": [ 61 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "randomPlacements": true
+        }
+      ]
+    },
+    "402": {
+      "doors": [
+        {
+          "target": "401"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "randomPlacements": true
+        }
+      ]
+    },
+    "403": {
+      "doorRando": [
+        {
+          "category": "box"
+        }
+      ],
+      "doors": [
+        {
+          "target": "400"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "restricted": true
+        }
+      ]
+    },
+    "404": {
+      "doorRando": [
+        {
+          "cutscene": true,
+          "player": 0
+        }
+      ],
+      "doors": [
+        {
+          "target": "400"
+        }
+      ],
+      "enemies": [
+        {
+          "randomPlacements": true
+        }
+      ]
+    },
+    "405": {
+      "doors": [
+        {
+          "target": "400"
+        },
+        {
+          "target": "406",
+          "requires": [ 57 ]
+        },
+        {
+          "target": "408"
+        }
+      ],
+      "npcs": [
+        {
+          "includeTypes": [ 32, 33, 34, 35, 36 ]
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!(1:171 && !0:0)",
+          "excludeOffsets": [ 103644, 103666, 103688 ],
+          "excludeTypes": [ 4 ],
+          "player": 0
+        },
+        {
+          "condition": "!(1:175 && !0:0)",
+          "excludeOffsets": [ 103668, 103690, 103712 ],
+          "excludeTypes": [ 4 ],
+          "player": 1
+        }
+      ]
+    },
+    "406": {
+      "doors": [
+        {
+          "target": "405"
+        },
+        {
+          "target": "407"
+        },
+        {
+          "target": "40D",
+          "noUnlock": true,
+          "lock": "unblock"
+        }
+      ],
+      "items": [
+        {
+          "id": 6,
+          "requires": [ 61 ],
+          "player": 0
+        },
+        {
+          "id": 8,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "player": 0
+        },
+        {
+          "condition": "!(1:178 && !1:174 && 1:176 && 1:177)",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "player": 1
+        }
+      ]
+    },
+    "407": {
+      "doors": [
+        {
+          "target": "406"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "408": {
+      "doorRando": [
+        {
+          "nop": [ 199372, 199374, 199404, 199406 ]
+        }
+      ],
+      "doors": [
+        {
+          "target": "405"
+        },
+        {
+          "target": "409",
+          "lock": "unblock"
+        },
+        {
+          "target": "40A",
+          "requires": [ 58 ]
+        },
+        {
+          "target": "40C",
+          "lock": "always"
+        }
+      ],
+      "items": [
+        {
+          "id": 6,
+          "type": 0,
+          "player": 0
+        }
+      ],
+      "npcs": [
+        {
+          "excludeTypes": [ 39 ]
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!(!0:0 && 1:61 && 1:170)",
+          "randomPlacements": true,
+          "player": 0
+        },
+        {
+          "randomPlacements": true,
+          "player": 1
+        }
+      ]
+    },
+    "409": {
+      "doorRando": [
+        {
+          "category": "exclude",
+          "player": 0
+        }
+      ],
+      "doors": [
+        {
+          "target": "408"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "type": 0
+        },
+        {
+          "id": 2,
+          "type": 0
+        },
+        {
+          "id": 3,
+          "type": 0
+        },
+        {
+          "id": 4,
+          "type": 0
+        },
+        {
+          "id": 5,
+          "type": 0
+        },
+        {
+          "id": 6,
+          "type": 0
+        },
+        {
+          "id": 7,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "conditions": "!(1:61 && !0:0 && 1:58)",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "player": 0
+        },
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "player": 1
+        }
+      ]
+    },
+    "40A": {
+      "doors": [
+        {
+          "target": "408"
+        },
+        {
+          "target": "40B"
+        },
+        {
+          "target": "40C",
+          "requires": [ 62 ],
+          "doorRando": false
+        }
+      ],
+      "items": [
+        {
+          "id": 3,
+          "type": 0
+        },
+        {
+          "id": 4,
+          "type": 0
+        },
+        {
+          "id": 8,
+          "requires": [ 61 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "40B": {
+      "doors": [
+        {
+          "target": "40A"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "40C": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "doors": [
+        {
+          "target": "40A",
+          "lock": "always"
+        },
+        {
+          "target": "408"
+        }
+      ],
+      "items": [
+        // Keep Helmet key here for Mansion 2 switch
+        // {
+        //   "id": 3,
+        //   "priority": "fixed",
+        //   "doorRando": false
+        // },
+        {
+          "id": 3,
+          "requiresRoom": [ "409", "40F" ],
+          "player": 1,
+          "doorRando": true
+        }
+      ],
+      "npcs": [
+        {
+          "player": 0
+        },
+        {
+          "player": 1
+        }
+      ]
+    },
+    "40D": {
+      "doors": [
+        {
+          "target": "406"
+        },
+        {
+          "target": "40E",
+          "lock": "unblock"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "40E": {
+      "doors": [
+        {
+          "target": "40D"
+        },
+        {
+          "target": "40F"
+        },
+        {
+          "target": "410",
+          "requiresRoom": [ "411" ]
+        },
+        {
+          "target": "411",
+          "requires": [ 59 ]
+        }
+      ]
+    },
+    "40F": {
+      "doors": [
+        {
+          "target": "40E"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "410": {
+      "doors": [
+        {
+          "target": "40E"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "411": {
+      "doors": [
+        {
+          "target": "40E"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "500": {
+      "doorRando": [
+        {
+          "nop": [ "0xCF1A-0xCF5E" ],
+          "player": 0
+        },
+        {
+          "nop": [ "0xCF1A-0xCF90" ],
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "310"
+        },
+        {
+          "target": "501",
+          "requires": [ 55 ],
+          "requiresRoom": [ "505", "513" ]
+        },
+        {
+          "target": "502"
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!(!0:55 && !1:75)",
+          "excludeTypes": [ 4 ],
+          "player": 0
+        },
+        {
+          "condition": "0:55",
+          "excludeTypes": [ 4 ],
+          "player": 1
+        }
+      ]
+    },
+    "501": {
+      "doors": [
+        {
+          "target": "500"
+        },
+        {
+          "target": "50D",
+          "requires": [ 39 ],
+          "randomize": false
+        }
+      ]
+    },
+    "502": {
+      "doorRando": [
+        {
+          "category": "box",
+          "nop": [ "0x4934-0x4964", "0x4970-0x497A" ],
+          "player": 0
+        },
+        {
+          "category": "box",
+          "cutscene": true,
+          "nop": [ "0x498E-0x499C", "0x49A8", "0x4A00" ],
+          "player": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": "500",
+          "player": 0
+        },
+        {
+          "target": "500",
+          "player": 1,
+          "doorRando": false
+        },
+        {
+          "target": "500",
+          "lock": "unblock",
+          "noUnlock": true,
+          "player": 1,
+          "doorRando": true
+        },
+        {
+          "target": "503"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 0,
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "excludeTypes": [ 39 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 18776 ], // Barry (dying)
+          "includeTypes": [ 42 ],
+          "cutscene": 0,
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 18798 ], // Chris (let's go)
+          "excludeTypes": [ 39 ],
+          "cutscene": 1,
+          "player": 1
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "1:75",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "restricted": true,
+          "player": 0
+        }
+      ]
+    },
+    "503": {
+      "doors": [
+        {
+          "target": "502"
+        },
+        {
+          "target": "504",
+          "requiresRoom": [ "506" ]
+        },
+        {
+          "target": "505"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "504": {
+      "doors": [
+        {
+          "target": "503"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "505": {
+      "doors": [
+        {
+          "target": "503"
+        },
+        {
+          "target": "506"
+        },
+        {
+          "target": "507",
+          "lock": "side"
+        },
+        {
+          "target": "508"
+        },
+        {
+          "target": "50C",
+          "requires": [ 60 ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "506": {
+      "doors": [
+        {
+          "target": "505"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "507": {
+      "doors": [
+        {
+          "target": "505",
+          "doorRando": true
+        },
+        {
+          "target": "50C",
+          "doorRando": false
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 0,
+          "doorRando": true
+        },
+        {
+          "id": 14,
+          "type": 0
+        },
+        {
+          "id": 15,
+          "type": 0,
+          "doorRando": true
+        }
+      ],
+      "requires": [ 40 ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "508": {
+      "doorRando": [
+        {
+          "nop": [ "0x442", "0x450", "0x480" ]
+        }
+      ],
+      "doors": [
+        {
+          "target": "505"
+        },
+        {
+          "target": "509",
+          "requiresRoom": [ "506" ]
+        },
+        {
+          "target": "50A"
+        },
+        {
+          "target": "50B",
+          "requires": [ 40 ],
+          "requiresRoom": [ "507", "509", "510" ]
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 2
+        }
+      ],
+      "npcs": [
+        {
+          "use": "502;0x493A",
+          "doorRando": false,
+          "player": 0
+        },
+        {
+          "use": "502;0x496E",
+          "doorRando": false,
+          "player": 1
+        }
+      ]
+    },
+    "509": {
+      "doors": [
+        {
+          "target": "508"
+        }
+      ],
+      "items": [
+        {
+          "id": 1,
+          "type": 0
+        }
+      ],
+      "requires": [ 40 ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "50A": {
+      "doors": [
+        {
+          "target": "508"
+        }
+      ],
+      "items": [
+        {
+          "id": 6,
+          "priority": "hidden"
+        },
+        {
+          "id": 7,
+          "priority": "hidden"
+        }
+      ]
+    },
+    "50B": {
+      "doorRando": [
+        {
+          "cutscene": true
+        }
+      ],
+      "doors": [
+        {
+          "target": "508"
+        },
+        {
+          "target": "512",
+          "lock": "always"
+        }
+      ],
+      "enemies": []
+    },
+    "50C": {
+      "doorRando": [
+        {
+          "cutscene": true
+        }
+      ],
+      "doors": [
+        {
+          "target": "505"
+        },
+        {
+          "target": "507"
+        },
+        {
+          "target": "50E"
+        },
+        {
+          "target": "50F"
+        },
+        {
+          "target": "515",
+          "requiresRoom": [ "50F", "511" ],
+          "noUnlock": true,
+          "randomize": false
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "0:45",
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "50D": {
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "doors": [
+        {
+          "target": "501",
+          "randomize": false
+        },
+        {
+          "target": "303",
+          "randomize": false,
+          "noReturn": true
+        }
+      ]
+    },
+    "50E": {
+      "doorRando": [
+        {
+          "category": "box"
+        }
+      ],
+      "doors": [
+        {
+          "target": "50C"
+        }
+      ],
+      "items": [
+        {
+          "id": 5,
+          "priority": "hidden"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "restricted": true
+        }
+      ]
+    },
+    "50F": {
+      "doors": [
+        {
+          "target": "50C"
+        },
+        {
+          "target": "510"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "510": {
+      "doors": [
+        {
+          "target": "50F"
+        },
+        {
+          "target": "511"
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "type": 0
+        }
+      ],
+      "requires": [ 40 ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "511": {
+      "doors": [
+        {
+          "target": "510"
+        }
+      ],
+      "enemies": [
+        {
+          "condition": "!(!1:90 && 0:43)",
+          "excludeTypes": [ 4 ],
+          "player": 0
+        },
+        {
+          "excludeTypes": [ 4 ],
+          "player": 1
+        }
+      ]
+    },
+    "512": {
+      "doorRando": [
+        {
+          "cutscene": true
+        }
+      ],
+      "doors": [
+        {
+          "target": "50B"
+        }
+      ]
+    },
+    "513": {
+      "doors": [
+        {
+          "target": "514",
+          "randomize": false
+        }
+      ],
+      "items": [
+        {
+          "id": 2,
+          "priority": "fixed",
+          "doorRando": false
+        },
+        {
+          "id": 2,
+          "priority": "low",
+          "doorRando": true
+        }
+      ],
+      "enemies": [],
+      "npcs": [
+        {
+          "includeTypes": [ 46 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 116516 ],
+          "includeTypes": [ 46 ],
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 116458 ],
+          "includeTypes": [ 45 ],
+          "player": 1
+        }
+      ]
+    },
+    "514": {
+      "doors": [
+        {
+          "target": "513",
+          "randomize": false
+        },
+        {
+          "target": "515",
+          "randomize": false
+        }
+      ],
+      "npcs": [
+        {
+          "includeOffsets": [ 61400 ],
+          "includeTypes": [ 36 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 61428 ],
+          "includeTypes": [ 35 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 61472 ],
+          "player": 0
+        },
+        {
+          "includeOffsets": [ 61396 ],
+          "includeTypes": [ 36 ],
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 61428 ],
+          "includeTypes": [ 32, 33, 34, 35, 36 ],
+          "player": 1
+        },
+        {
+          "includeOffsets": [ 61612 ],
+          "player": 1
+        }
+      ]
+    },
+    "515": {
+      "doors": [
+        {
+          "target": "50C",
+          "randomize": false
+        },
+        {
+          "target": "514",
+          "randomize": false
+        }
+      ]
+    },
+    "600": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0,
+          "restricted": true
+        }
+      ]
+    },
+    "601": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "player": 1
+        }
+      ],
+      "npcs": [
+        {
+          "includeTypes": [ 44 ],
+          "player": 0
+        }
+      ]
+    },
+    "602": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "603": {
+      "enemies": []
+    },
+    "604": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "605": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "607": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "608": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "609": {
+      "enemies": [
+        {
+          "nop": [ "0x1CB8E-0x1CBC0" ],
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        },
+        {
+          "nop": [ "0x1CB52-0x1CB84" ],
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "60A": {
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "60B": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "60C": {
+      "enemies": []
+    },
+    "60D": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "60E": {
+      "enemies": [
+        {
+          "excludeTypes": [ 2, 4 ],
+          "keepState": true
+        }
+      ]
+    },
+    "60F": {
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 7, 10 ],
+          "maxDifficulty": 1,
+          "player": 1
+        }
+      ]
+    },
+    "610": {
+      "linkedRoom": "110",
+      "doors": [
+        {
+          "target": "104",
+          "id": 0
+        },
+        {
+          "target": "71C"
+        }
+      ],
+      "enemies": []
+    },
+    "611": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "613": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "614": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "615": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "616": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "617": {
+      "enemies": []
+    },
+    "618": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0,
+          "restricted": true
+        }
+      ]
+    },
+    "619": {
+      "linkedRoom": "119",
+      "doors": [
+        {
+          "target": "10A",
+          "id": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "61A": {
+      "enemies": [
+        {
+          "condition": "!23:0",
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "player": 0
+        },
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1,
+          "player": 1
+        }
+      ]
+    },
+    "61B": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "700": {
+      "linkedRoom": "200",
+      "doorRando": [
+        {
+          "category": "exclude"
+        }
+      ],
+      "doors": [
+        {
+          "target": "713"
+        },
+        {
+          "target": "71C"
+        }
+      ]
+    },
+    "701": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "702": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "703": {
+      "enemies": []
+    },
+    "704": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "705": {
+      "enemies": [
+        {
+          "excludeTypes": [ 3, 4, 10 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "706": {
+      "npcs": [
+        {
+          "includeTypes": [ 44 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "maxDifficulty": 1,
+          "player": 1
+        }
+      ]
+    },
+    "707": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "708": {
+      "enemies": [
+        {
+          "excludeTypes": [ 2, 4 ]
+        }
+      ]
+    },
+    "709": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "70A": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "70B": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "70C": {
+      "linkedRoom": "20C",
+      "doorRando": [
+        {
+          "category": "segment"
+        }
+      ],
+      "doors": [
+        {
+          "target": "20B",
+          "id": 0
+        },
+        {
+          "target": "71A",
+          "lock": "unblock",
+          "noUnlock": true
+        }
+      ],
+      "items": [
+        {
+          "id": 7,
+          "type": 0
+        },
+        {
+          "id": 8,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "keepState": true,
+          "includeTypes": [ 11, 12, 18 ],
+          "ignoreRatio": true
+        }
+      ],
+      "npcs": [
+        {
+          "use": "20C;0x96BC",
+          "player": 1
+        }
+      ]
+    },
+    "70D": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "70E": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "70F": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "710": {
+      "enemies": [
+        {
+          "keepState": true,
+          "includeTypes": [ 12, 13 ]
+        }
+      ]
+    },
+    "711": {
+      "enemies": [
+        {
+          "excludeTypes": [ 4, 12 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "712": {
+      "enemies": []
+    },
+    "713": {
+      "linkedRoom": "213",
+      "doors": [
+        {
+          "target": "700"
+        },
+        {
+          "target": "714"
+        },
+        {
+          "target": "716"
+        },
+        {
+          "target": "719"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "714": {
+      "linkedRoom": "214",
+      "doors": [
+        {
+          "target": "201",
+          "id": 1,
+          "player": 0
+        },
+        {
+          "target": "201",
+          "id": 5,
+          "player": 1
+        },
+        {
+          "target": "713"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "715": {
+      "linkedRoom": "215",
+      "doors": [
+        {
+          "target": "201",
+          "id": 0
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "type": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "716": {
+      "linkedRoom": "216",
+      "doors": [
+        {
+          "target": "713"
+        },
+        {
+          "target": "717"
+        },
+        {
+          "target": "718",
+          "lock": "unblock"
+        }
+      ],
+      "items": [
+        {
+          "id": 4,
+          "requires": [ 61 ],
+          "player": 0
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "717": {
+      "linkedRoom": "217",
+      "doors": [
+        {
+          "target": "716"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "718": {
+      "linkedRoom": "218",
+      "doors": [
+        {
+          "target": "716"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 1
+        }
+      ]
+    },
+    "719": {
+      "linkedRoom": "219",
+      "doors": [
+        {
+          "target": "713"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "maxDifficulty": 0
+        }
+      ]
+    },
+    "71A": {
+      "linkedRoom": "21A",
+      "doors": [
+        {
+          "target": "70C",
+          "noUnlock": true
+        },
+        {
+          "target": "71B"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "71B": {
+      "linkedRoom": "21B",
+      "doors": [
+        {
+          "target": "71A"
+        },
+        {
+          "target": "71C"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ]
+        }
+      ]
+    },
+    "71C": {
+      "linkedRoom": "21C",
+      "doors": [
+        {
+          "target": "700"
+        },
+        {
+          "target": "610"
+        },
+        {
+          "target": "71B",
+          "lock": "side"
+        }
+      ],
+      "enemies": [
+        {
+          "excludeTypes": [ 4 ],
+          "randomPlacements": false
+        },
+        {
+          "excludeTypes": [ 4 ],
+          "keepPositions": true,
+          "randomPlacements": true
+        }
+      ]
+    }
+  }
+}
