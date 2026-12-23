@@ -1,3 +1,4 @@
+using System.Numerics;
 using IntelOrca.Biohazard.Model;
 using NootFit;
 using NootInventory;
@@ -11,6 +12,7 @@ public sealed class NootFitTests : IDisposable
     private const string RedLicker = "[XMAS] Yeti/EM022";
     private const string GreyLicker = "[XMAS] Elf 2/em024";
     private const string Tyrant = "[XMAS] Giga Santa/em02a";
+    private const string Spider = "[XMAS] Turkey/EM025";
     // Its TIM is half the width of Pingu's.
     private const string Crow = "[XMAS] Robin/em021";
 
@@ -176,6 +178,102 @@ public sealed class NootFitTests : IDisposable
         Assert.Equal([2, 3, 5, 6], plan.Legs.Order());
         Assert.Equal([4, 7], plan.Feet.Order());
         Assert.Empty(plan.Other);
+    }
+
+    /// <summary>The share of a shape's surface that is drawn from each region of the Pingu texture.</summary>
+    private static Dictionary<TextureRegion, float> Coverage(Shape shape)
+    {
+        const int steps = 32;
+        var areas = new Dictionary<TextureRegion, float>();
+        foreach (var face in shape.Faces)
+        {
+            var (a, b, c) = (face.A, face.B, face.C);
+            var area = Vector3.Cross(b.Position - a.Position, c.Position - a.Position).Length() / 2;
+            for (var i = 0; i < steps; i++)
+            {
+                for (var j = 0; i + j < steps; j++)
+                {
+                    var uv = a.Uv + (b.Uv - a.Uv) * ((i + 1 / 3f) / steps) + (c.Uv - a.Uv) * ((j + 1 / 3f) / steps);
+                    var region = PinguTexture.RegionAt((int)MathF.Round(uv.X), (int)MathF.Round(uv.Y))!;
+                    areas[region] = areas.GetValueOrDefault(region) + area;
+                }
+            }
+        }
+        var total = areas.Values.Sum();
+        return areas.ToDictionary(x => x.Key, x => x.Value / total);
+    }
+
+    private static Shape[] BoneShapes(EmdFile emd)
+    {
+        var emr = emd.GetEmr(0);
+        var parts = emd.Md1.ToBuilder().Parts;
+        return Enumerable.Range(0, emr.NumParts).Select(i =>
+        {
+            var joint = emr.GetFinalPosition(i);
+            return Shape.FromPart(parts[i], new(joint.x, joint.y, joint.z));
+        }).ToArray();
+    }
+
+    /// <summary>The bones are those of a zombie, a licker and the spider, which has whole legs in one part.</summary>
+    [Theory]
+    [InlineData(Zombie, "10", new[] { 9, 10, 11, 12, 13, 14 }, new[] { 4, 7 }, new[] { 0, 1 }, 8)]
+    [InlineData(RedLicker, "22", new[] { 4, 5, 6, 11, 12, 13 }, new[] { 16, 20 }, new[] { 0, 2 }, 8)]
+    [InlineData(Spider, "25", new[] { 16 }, new[] { 9, 17 }, new[] { 0 }, 8)]
+    public void Pingu_is_black_with_a_small_belly_and_big_orange_feet(
+        string name, string id, int[] arms, int[] feet, int[] torso, int head)
+    {
+        Assert.Equal(0, Run(Skin(name + ".EMD"), id));
+        var target = Fitter.ReadEmd(Skin(name + ".EMD"));
+        var output = Fitter.ReadEmd(Path.Combine(_out, $"EM0{id}.EMD"));
+        Assert.Equal(target.GetEmr(0).NumParts, output.GetEmr(0).NumParts);
+        Assert.Equal(target.Md1.NumParts, output.Md1.NumParts);
+
+        var bones = BoneShapes(output);
+        var pingu = PinguModel.Read(Skin("[XMAS] Pingu/EM020.EMD"));
+        var body = Shape.Join([.. torso.Select(x => bones[x])]);
+
+        var trunk = Coverage(body);
+        Assert.InRange(trunk[PinguTexture.Belly], 0.05f, 0.2f);
+        Assert.Equal(1, trunk[PinguTexture.Belly] + trunk[PinguTexture.Body], 0.001f);
+
+        var wingUvs = pingu.Wings.SelectMany(x => x.Faces).SelectMany(x => x.Corners).Select(x => x.Uv).ToArray();
+        var wingArea = (Min: wingUvs.Aggregate(Vector2.Min), Max: wingUvs.Aggregate(Vector2.Max));
+        foreach (var arm in arms)
+        {
+            // Taken from the wings, not the plain shape, which has a single UV.
+            var uvs = bones[arm].Faces.SelectMany(x => x.Corners).Select(x => x.Uv).Distinct().ToArray();
+            Assert.True(uvs.Length > 1);
+            Assert.All(uvs, uv => Assert.Equal(uv, Vector2.Clamp(uv, wingArea.Min, wingArea.Max)));
+        }
+
+        // Any leg above the foot is black.
+        var ratio = pingu.Feet[0].Bounds.Size.Z / pingu.Torso.Bounds.Size.Z;
+        foreach (var foot in feet)
+        {
+            var orange = new Shape(bones[foot].Faces.Where(x => x.A.Uv.Y >= PinguTexture.BeakAndFeet.Top));
+            Assert.Equal(1, Coverage(orange)[PinguTexture.BeakAndFeet], 0.001f);
+            Assert.InRange(orange.Bounds.Max.Y, bones[foot].Bounds.Max.Y - 1, bones[foot].Bounds.Max.Y);
+            Assert.InRange(orange.Bounds.Size.Z / body.Bounds.Size.Z, ratio * 0.95f, ratio * 1.05f);
+        }
+
+        Assert.True(Coverage(bones[head]).Keys.ToHashSet().SetEquals(
+            [PinguTexture.Body, PinguTexture.LeftEye, PinguTexture.RightEye, PinguTexture.BeakAndFeet]));
+        foreach (var other in Enumerable.Range(0, bones.Length).Except([.. torso, .. feet, head]))
+            Assert.Equal([PinguTexture.Body], Coverage(bones[other]).Keys);
+    }
+
+    [Fact]
+    public void Belly_patch_is_on_the_front_and_the_same_on_both_sides()
+    {
+        var torso = PinguModel.Read(Skin("[XMAS] Pingu/EM020.EMD")).Torso;
+        var white = torso.Faces.Where(x => x.Corners.Any(c => c.Uv.Y >= PinguTexture.Belly.Top)).ToArray();
+
+        Assert.NotEmpty(white);
+        // He lies on his front, so that is down (+Y).
+        Assert.All(white, x => Assert.True(x.Corners.All(c => c.Position.Y > torso.Bounds.Centre.Y)));
+        var middle = white.SelectMany(x => x.Corners).MaxBy(x => x.Uv.Y).Position.Z;
+        var sides = white.ToLookup(x => x.Corners.Average(c => c.Position.Z) > middle);
+        Assert.Equal(sides[false].Count(), sides[true].Count());
     }
 
     [Fact]

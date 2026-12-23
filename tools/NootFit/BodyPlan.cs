@@ -7,6 +7,7 @@ namespace NootFit;
 /// <param name="Torso">Bones along the middle that share the body, largest first.</param>
 /// <param name="Arms">Bones of each arm or wing.</param>
 /// <param name="Legs">Leg bones other than feet.</param>
+/// <param name="Feet">The lowest bone of each leg, which can be the whole leg.</param>
 /// <param name="Other">Bones that are none of these but large enough to see, such as tails.</param>
 public sealed record BodyPlan(
     int Head,
@@ -77,12 +78,7 @@ public sealed record BodyPlan(
         var legs = limbs
             .Where(x => x.Max(i => At(i).Max.Y) > figure.Max.Y - figure.Size.Y * 0.1f)
             .ToArray();
-        // The lowest bone is a foot, unless it is a whole leg.
-        var feet = legs
-            .Select(x => (Leg: x, Foot: x.MaxBy(i => At(i).Max.Y)))
-            .Where(x => x.Leg.Length > 1 || At(x.Foot).Size.Y < figure.Size.Y * 0.2f)
-            .Select(x => x.Foot)
-            .ToArray();
+        var feet = legs.Select(x => x.MaxBy(i => At(i).Max.Y)).ToArray();
 
         return new BodyPlan(
             head,

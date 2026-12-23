@@ -14,24 +14,30 @@ Run it from inside the repository, as it reads `docs/noot/enemy-inventory.json`.
 ## Method
 
 1. **Cut up Pingu.** The source has three real parts: the head, the body with its wings, and
-   the feet. They are split into head, torso, two wings and two feet.
+   the feet. They are split into head, torso, two wings and two feet. The torso is recoloured
+   black on the back, sides and ends, leaving a small white belly patch on the front (about an
+   eighth of its surface, where the dog has over a third).
 2. **Work out the target's body plan.** Each bone is sorted by the size and place of its old
    mesh, with the figure unposed:
    - the trunk is the large central part nearest the root;
    - the head is the high, forward central part that has no limbs;
-   - off-centre runs of bones are legs if they reach the ground, otherwise arms.
+   - off-centre runs of bones are legs if they reach the ground, otherwise arms. The lowest
+     bone of each leg is its foot.
 3. **Choose one scale.** The uniform scale makes Pingu, as he stands on his own, as tall as the
    target's unposed figure. Depth (X) and width (Z) may be stretched further to suit a wider
    target, by at most `Fitter.MaxWidthStretch` (1.3) times that scale, and are never scaled
    by less. A crawling target gets a Pingu lying on his front, sized by the same rule.
 4. **Dress each bone.** Pieces are placed around the target's joints and stored relative to them:
    - the torso has Pingu's own size at the scale above, centred on the trunk bones and sliced
-     between them, with the cuts closed. The end bones take whatever reaches past the trunk;
+     between them, with the cuts closed in black. The end bones take whatever reaches past
+     the trunk;
    - the head has the same scale, at Pingu's own height above the floor;
-   - wings are as long as the arms they cover, so they follow the animations, and otherwise
-     keep the scale above;
-   - feet have the same scale and stand where the lowest bone of each leg did;
-   - other limb and tail bones get a plain body-coloured shape the size of the old mesh;
+   - arms get Pingu's black wings, which are as long as the arms they cover, so they follow the
+     animations, and otherwise keep the scale above;
+   - feet are Pingu's, large, round and orange. They have the same scale as the torso, so they
+     keep his foot-to-body ratio, and stand where the lowest bone of each leg did. If that bone
+     was much taller than the foot (a spider's whole leg), a black leg shows above it;
+   - other leg, tail and extra bones get a plain black shape the size of the old mesh;
    - bones that were as good as empty, and anything attached to the head (such as a jaw or
      tongue), get the 7-unit speck the Pingu dog uses for its own unused bones.
 
