@@ -16,5 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\biorand-cli\biorand-cli.csproj" />
+    <ProjectReference Include="..\tools\NootInventory\NootInventory.csproj" />
   </ItemGroup>
 </Project>
