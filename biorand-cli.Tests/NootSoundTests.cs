@@ -1,0 +1,78 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Xunit;
+
+namespace IntelOrca.Biohazard.BioRand.Cli.Tests;
+
+public class NootSoundTests
+{
+    private static readonly string Noot = RepoPath("Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd");
+    private static readonly string Xmas = RepoPath("Christmas Files", "DATAPACKS", "XmasEdition", "data", "re2", "emd");
+
+    [Fact]
+    public void Noot_sounds_are_exactly_the_mapped_pingu_clips()
+    {
+        using var map = ReadMap();
+        var saps = map.RootElement.GetProperty("saps");
+        var folders = map.RootElement.GetProperty("folders");
+        Assert.Equal(
+            Directory.GetDirectories(Noot, "[NOOT]*").Select(x => Path.GetFileName(x)!).Order(StringComparer.Ordinal),
+            folders.EnumerateObject().Select(x => x.Name).Order(StringComparer.Ordinal));
+
+        foreach (var folder in folders.EnumerateObject())
+        {
+            var expected = folder.Value.EnumerateArray()
+                .SelectMany(sap => saps.GetProperty(sap.GetString()!).EnumerateObject()
+                    .Select(slot => (
+                        File: $"{sap.GetString()}_{slot.Name}.wav",
+                        Clip: slot.Value.GetProperty("clip").GetInt32())))
+                .ToDictionary(x => x.File, x => x.Clip);
+            var actual = Directory.GetFiles(Path.Combine(Noot, folder.Name))
+                .Where(x => Path.GetFileName(x).StartsWith("enemy", StringComparison.OrdinalIgnoreCase))
+                .ToArray();
+
+            Assert.Equal(
+                expected.Keys.Order(StringComparer.Ordinal),
+                actual.Select(x => Path.GetFileName(x)!).Order(StringComparer.Ordinal));
+            foreach (var file in actual)
+            {
+                var clip = expected[Path.GetFileName(file)];
+                Assert.InRange(clip, 0, 11);
+                Assert.Equal(
+                    File.ReadAllBytes(Path.Combine(Xmas, "[XMAS] Pingu", $"enemy06_{clip}.wav")),
+                    File.ReadAllBytes(file));
+            }
+        }
+    }
+
+    /// <summary>
+    /// The randomiser fails on a slot the game's sap does not have, so only slots that a
+    /// Christmas skin replaces are safe to map.
+    /// </summary>
+    [Fact]
+    public void Mapped_slots_are_the_ones_the_christmas_skins_replace()
+    {
+        var christmas = Directory.GetFiles(Xmas, "enemy*", SearchOption.AllDirectories)
+            .Select(x => Regex.Match(Path.GetFileName(x), @"^(enemy\d\d)_(\d+)\.(wav|ogg)$", RegexOptions.IgnoreCase))
+            .Where(x => x.Success)
+            .GroupBy(x => x.Groups[1].Value.ToLowerInvariant())
+            .ToDictionary(x => x.Key, x => x.Select(m => int.Parse(m.Groups[2].Value)).Distinct().Order().ToArray());
+
+        using var map = ReadMap();
+        foreach (var sap in map.RootElement.GetProperty("saps").EnumerateObject())
+        {
+            Assert.Equal(christmas[sap.Name], sap.Value.EnumerateObject().Select(x => int.Parse(x.Name)).Order());
+        }
+    }
+
+    private static JsonDocument ReadMap() =>
+        JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "sound-map.json")));
+
+    private static string RepoPath(params string[] parts)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "biorand.sln")))
+            root = root.Parent!;
+        return Path.Combine([root.FullName, .. parts]);
+    }
+}

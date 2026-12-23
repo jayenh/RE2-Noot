@@ -5,7 +5,7 @@ skeleton group under `Noot Files/DATAPACKS/NootEdition/data/re2/emd`. The build 
 into `datapacks/NootEdition` (see `docs/datapacks.md`).
 
 To regenerate them, run `tools/noot/build-creatures.sh` or `tools/noot/build-creatures.ps1`.
-The fitting method is described in `fitter.md`. No sounds are included.
+The fitting method is described in `fitter.md`. Sounds are covered in `sounds.md`.
 
 ## IDs covered
 
