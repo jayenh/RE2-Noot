@@ -1,0 +1,100 @@
+# One CI workflow for every repo the agent works on (plan step 6). The Add CI button opens a PR that
+# copies this file to .github/workflows/tests.yml, unchanged. It finds out what the repo uses and runs
+# the same checks as the agent runner, so it never needs replacing as the repo grows:
+#   Node:   npm ci (npm install without a lock file), then the build and test scripts that exist
+#   .NET:   dotnet build -c Release, dotnet test when there's a test project, and the build kept as
+#           an artifact named "build" (the bot's Install to game button uses it)
+#   Python: requirements.txt, then pytest when there are Python tests
+# A repo can set its own check in .agent/test_cmd. The Merge button in Discord needs this to pass.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: What does this repo use?
+        id: stack
+        shell: bash
+        run: |
+          has() { find . -path ./node_modules -prune -o -path ./.git -prune -o "$@" -print -quit | grep -q .; }
+          [ -f package.json ] && echo "node=true" >> "$GITHUB_OUTPUT"
+          has -maxdepth 2 \( -name '*.sln' -o -name '*.csproj' \) && echo "dotnet=true" >> "$GITHUB_OUTPUT"
+          has \( -name 'test_*.py' -o -name '*_test.py' \) && echo "pytest=true" >> "$GITHUB_OUTPUT"
+          { [ -f requirements.txt ] || [ -f pyproject.toml ] || has -maxdepth 2 -name '*.py'; } && echo "python=true" >> "$GITHUB_OUTPUT"
+          true
+
+      - uses: actions/setup-node@v4
+        if: steps.stack.outputs.node == 'true'
+        with:
+          node-version: 22
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.stack.outputs.dotnet == 'true'
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - uses: actions/setup-python@v5
+        if: steps.stack.outputs.python == 'true' || steps.stack.outputs.pytest == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Check
+        shell: bash
+        env:
+          NODE: ${{ steps.stack.outputs.node }}
+          DOTNET: ${{ steps.stack.outputs.dotnet }}
+          PYTEST: ${{ steps.stack.outputs.pytest }}
+        run: |
+          set -euo pipefail
+          if [ -f .agent/test_cmd ]; then
+            if [ -n "$PYTEST" ]; then python -m pip install --quiet pytest; fi
+            if [ -f requirements.txt ]; then python -m pip install --quiet -r requirements.txt; fi
+            bash .agent/test_cmd
+            exit 0
+          fi
+          ran=""
+          if [ -n "$NODE" ]; then
+            if [ -f package-lock.json ]; then npm ci; else npm install; fi
+            npm run build --if-present
+            if node -e 'const t=(require("./package.json").scripts||{}).test||""; process.exit(t && !t.includes("no test specified") ? 0 : 1)'; then
+              npm test
+            fi
+            ran=1
+          fi
+          if [ -n "$DOTNET" ]; then
+            dotnet build -c Release
+            if find . -name '*Tests*.csproj' | grep -q .; then dotnet test -c Release --no-build; fi
+            ran=1
+          fi
+          if [ -n "$PYTEST" ]; then
+            python -m pip install --quiet --upgrade pip pytest
+            if [ -f requirements.txt ]; then python -m pip install --quiet -r requirements.txt; fi
+            python -m pytest -q
+            ran=1
+          fi
+          if [ -z "$ran" ]; then echo "Nothing to build or test yet."; fi
+
+      - name: Keep the build
+        if: steps.stack.outputs.dotnet == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            **/bin/Release/**/*.dll
+            **/bin/Release/**/*.pdb
+            **/bin/Release/**/*.exe
+          if-no-files-found: warn
+          retention-days: 14
