@@ -18,5 +18,6 @@
     <ProjectReference Include="..\biorand-cli\biorand-cli.csproj" />
     <ProjectReference Include="..\tools\NootInventory\NootInventory.csproj" />
     <ProjectReference Include="..\tools\NootFit\NootFit.csproj" />
+    <ProjectReference Include="..\tools\NootBoss\NootBoss.csproj" />
   </ItemGroup>
 </Project>
