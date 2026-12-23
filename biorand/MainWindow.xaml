@@ -478,9 +478,14 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <local:GrowlessContainer Grid.Column="0">
-                                <local:CheckGroupBox x:Name="chkEnemySkins" Header="Enemy Skins">
-                                    <local:CheckBoxList x:Name="listEnemySkins" />
-                                </local:CheckGroupBox>
+                                <StackPanel>
+                                    <local:CheckGroupBox x:Name="chkEnemySkins" Header="Enemy Skins">
+                                        <local:CheckBoxList x:Name="listEnemySkins" />
+                                    </local:CheckGroupBox>
+                                    <CheckBox Margin="0,4,0,0" x:Name="chkNootNootMode"
+                                        ToolTip="Replace every creature enemy with Pingu and Pingu sounds. Story characters are unchanged."
+                                        Content="Noot Noot mode" />
+                                </StackPanel>
                             </local:GrowlessContainer>
                             <local:GrowlessContainer Grid.Column="1">
                                 <local:CheckGroupBox x:Name="chkRngBgm" Header="Randomize Music">
