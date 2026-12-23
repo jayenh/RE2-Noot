@@ -1,0 +1,11 @@
+# Noot mode documents
+
+Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds.
+
+- [Noot Noot mode](mode.md): what the mode does with skins and sounds, on and off
+- [Options panel and CLI toggle](ui.md): where the mode is switched on
+- [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
+- [Known gaps](known-gaps.md): creature IDs with no `[NOOT]` skin
+- [Enemy inventory](enemy-inventory.md): the enemies and their IDs (data in `enemy-inventory.json`)
+- [Batch: creatures](batch-creatures.md), [batch: bosses](batch-bosses.md), [batch: zombies](batch-zombies.md): how each batch of skins was made
+- [Fitter](fitter.md): how the models were fitted to the enemies
