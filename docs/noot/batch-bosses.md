@@ -5,7 +5,7 @@ Pingu skins for the Tyrants, G and Birkin, with one folder per skeleton group un
 `datapacks/NootEdition` (see `docs/datapacks.md`).
 
 To regenerate them, run `tools/noot/build-bosses.sh` or `tools/noot/build-bosses.ps1`.
-The fitting method is described in `fitter.md`. No sounds are included.
+The fitting method is described in `fitter.md`. Sounds are covered in `sounds.md`.
 
 ## IDs covered
 

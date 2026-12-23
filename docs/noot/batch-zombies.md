@@ -6,7 +6,7 @@ skeleton group (G01 in `enemy-inventory.md`). The build bakes it into
 `datapacks/NootEdition` (see `docs/datapacks.md`).
 
 To regenerate it, run `tools/noot/build-zombies.sh` or `tools/noot/build-zombies.ps1`. The
-method is described in `fitter.md`. The models have no sounds, so zombies keep their own.
+method is described in `fitter.md`. Sounds are covered in `sounds.md`.
 
 ## IDs covered
 
