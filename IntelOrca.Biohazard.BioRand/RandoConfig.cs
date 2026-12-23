@@ -16,9 +16,15 @@ namespace IntelOrca.Biohazard.BioRand
         public const byte LatestVersion = 8;
         public const int MaxWeapons = 15;
         public const int MaxEnemies = 12;
-        public const int MaxEnemySkins = 35;
+        public const int MaxEnemySkins = 64;
         public const int MaxNPCs = 100;
         public const int MaxBGMs = 20;
+
+        // Skins from this index on are stored in an optional block at the end of the string,
+        // see docs/divergence-skin-limit.md.
+        private const int NumBaseEnemySkins = 35;
+        private const int NumExtendedEnemySkins = MaxEnemySkins - NumBaseEnemySkins;
+        private const int NumExtendedEnemySkinDigits = (NumExtendedEnemySkins + 4) / 5;
 
         public byte Version { get; set; } = LatestVersion;
         public byte Game { get; set; } = 2;
@@ -142,7 +148,15 @@ namespace IntelOrca.Biohazard.BioRand
             result.EnemyRatios = values.ToArray();
             result.EnabledNPCs = reader.ReadBooleanArray(MaxNPCs);
             result.EnabledBGMs = reader.ReadBooleanArray(MaxBGMs);
-            result.EnabledEnemySkins = reader.ReadBooleanArray(MaxEnemySkins);
+
+            var enemySkins = reader.ReadBooleanArray(NumBaseEnemySkins);
+            Array.Resize(ref enemySkins, MaxEnemySkins);
+            if (reader.HasDigits(NumExtendedEnemySkinDigits))
+            {
+                var extendedEnemySkins = reader.ReadBooleanArray(NumExtendedEnemySkins);
+                extendedEnemySkins.CopyTo(enemySkins, NumBaseEnemySkins);
+            }
+            result.EnabledEnemySkins = enemySkins;
 
             return result;
         }
@@ -238,7 +252,18 @@ namespace IntelOrca.Biohazard.BioRand
             writer.Write(4, EnemyQuantity);
             writer.WriteArray(MaxNPCs, EnabledNPCs);
             writer.WriteArray(MaxBGMs, EnabledBGMs);
-            writer.WriteArray(MaxEnemySkins, EnabledEnemySkins);
+            writer.WriteArray(NumBaseEnemySkins, EnabledEnemySkins);
+
+            // Only written when needed, so that all other strings stay the same as upstream
+            var extendedEnemySkins = new bool[NumExtendedEnemySkinDigits * 5];
+            for (int i = NumBaseEnemySkins; i < Math.Min(MaxEnemySkins, EnabledEnemySkins.Length); i++)
+            {
+                extendedEnemySkins[i - NumBaseEnemySkins] = EnabledEnemySkins[i];
+            }
+            if (Array.IndexOf(extendedEnemySkins, true) != -1)
+            {
+                writer.WriteArray(extendedEnemySkins.Length, extendedEnemySkins);
+            }
 
             return writer.ToString();
         }
@@ -270,6 +295,19 @@ namespace IntelOrca.Biohazard.BioRand
             public Reader(string s)
             {
                 _s = s;
+            }
+
+            /// <summary>
+            /// Whether at least <paramref name="count"/> unread digits are left in the string.
+            /// </summary>
+            public bool HasDigits(int count)
+            {
+                for (int i = _index; i < _s.Length; i++)
+                {
+                    if (_s[i] != '-')
+                        count--;
+                }
+                return count <= 0;
             }
 
             private byte PeekByte()
