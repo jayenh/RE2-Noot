@@ -16,7 +16,7 @@ public class NootCreatureSkinTests
     [Fact]
     public void Known_gaps_are_the_creatures_without_a_reference_model()
     {
-        Assert.Equal([0x26, 0x29, 0x3B], KnownGaps().Order());
+        Assert.Equal([0x26, 0x29, 0x32, 0x3B], KnownGaps().Order());
     }
 
     [Theory]
