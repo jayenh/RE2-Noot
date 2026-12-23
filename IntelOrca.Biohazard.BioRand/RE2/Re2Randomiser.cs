@@ -223,9 +223,10 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             var pldDir1 = DataManager.GetDirectories(pldBase1).Select(x => Path.Combine(pldBase1, x)).ToArray();
             var pldBag = new EndlessBag<string>(rng, pldDir0.Concat(pldDir1));
 
-            var enemySkins = GetEnemySkins()
+            var allSkins = GetEnemySkins();
+            var enemySkins = allSkins
                 .Zip(config.EnabledEnemySkins, (skin, enabled) => (skin, enabled))
-                .Where(s => s.enabled)
+                .Where(s => config.RandomEnemySkins && s.enabled)
                 .Select(s => s.skin)
                 .Shuffle(rng);
 
@@ -250,18 +251,45 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                 .SelectMany(x => x.EnemyIds)
                 .Distinct()
                 .Shuffle(rng);
-            foreach (var id in allReplacableEnemyIds)
+
+            // Noot mode gives creatures a [NOOT] skin whatever is selected. It draws from its
+            // own RNG, so the choices for everything else do not change.
+            var nootRng = new Rng(config.Seed);
+            var nootSkins = config.NootNootMode
+                ? allSkins.Where(x => x.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase)).ToArray()
+                : new EnemySkin[0];
+            var nootIds = nootSkins
+                .SelectMany(x => x.EnemyIds)
+                .Where(IsNootCreature)
+                .Distinct()
+                .OrderBy(x => x);
+
+            foreach (var id in allReplacableEnemyIds.Concat(nootIds.Except(allReplacableEnemyIds)).ToArray())
             {
                 // Check if we are to preserve the original enemy type
-                if (keepOriginal.Contains(id))
+                EnemySkin? selected = null;
+                if (allReplacableEnemyIds.Contains(id) && !keepOriginal.Contains(id))
+                {
+                    selected = enemySkins
+                        .Shuffle(rng)
+                        .First(x => x.EnemyIds.Contains(id));
+                }
+
+                if (config.NootNootMode && IsNootCreature(id))
+                {
+                    // Still take the NPC that would have been used, so later NPC choices do not change
+                    if (selected is EnemySkin replaced && IsNpcOverwrite(replaced, id))
+                        pldBag.Next();
+
+                    var candidates = nootSkins.Where(x => x.EnemyIds.Contains(id)).ToArray();
+                    selected = candidates.Length == 0 ? null : candidates[nootRng.Next(0, candidates.Length)];
+                }
+
+                if (!(selected is EnemySkin skin))
                 {
                     logger.WriteLine($"Setting EM{config.Player}{id:X2} to Original");
                     continue;
                 }
-
-                var skin = enemySkins
-                    .Shuffle(rng)
-                    .First(x => x.EnemyIds.Contains(id));
 
                 // EMD/TIM
                 var enemyDir = DataManager.GetPath(BiohazardVersion, Path.Combine("emd", skin.FileName));
@@ -274,8 +302,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                 var dstEmd = fileRepository.GetModPath(emdPath);
                 var dstTim = Path.ChangeExtension(dstEmd, ".tim");
 
-                var srcEmdData = DataManager.GetData(srcEmd)!;
-                if (srcEmdData.Length == 0)
+                if (IsNpcOverwrite(skin, id))
                 {
                     // NPC overwrite
                     var pldFolder = pldBag.Next();
@@ -349,6 +376,14 @@ namespace IntelOrca.Biohazard.BioRand.RE2
 
             // Do sound processing in bulk / parallel
             Parallel.ForEach(soundProcessActions, x => x());
+        }
+
+        private static bool IsNootCreature(byte enemyId) => enemyId >= 0x10 && enemyId <= 0x3F;
+
+        private bool IsNpcOverwrite(EnemySkin skin, byte enemyId)
+        {
+            var emd = Path.Combine("emd", skin.FileName, $"EM0{enemyId:X2}.EMD");
+            return DataManager.GetData(DataManager.GetPath(BiohazardVersion, emd))!.Length == 0;
         }
 
         private void OverrideSoundBank(GameData gameData, byte enemyType, byte bank)
