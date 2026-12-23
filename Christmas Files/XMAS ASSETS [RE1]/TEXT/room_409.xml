@@ -1,0 +1,29 @@
+<Strings>
+    <Text>{scroll 2}Something is written on\nthe wall.{clear 0}\nHello{scroll 5}</Text>
+    <Text>{scroll 2}\n'CHRISTMAS DRINK ORDERS'{clear 0}Sherry + Wine,\nMulled Sherry + Powdered Eggnog.{clear 0}Wine + Powdered Eggnog,\nMulled Eggnog + Mulled Sherrynog.{clear 0}Egg-No + Mulled Sherry,\nDeathnog [WARNING DO NOT DRINK]{clear 0}The rest of the sheet has\ndescended into mad scribbles.</Text>
+    <Text>{scroll 2}\nThere's some Wine.{scroll 2}</Text>
+    <Text>{scroll 2}\nThere's some Powdered Eggnog.{scroll 2}</Text>
+    <Text>{scroll 2}An array of drinks.\nMost are empty.{clear 0}\nThere's some Sherry left.{scroll 2}</Text>
+    <Text>{scroll 2}Will you take some Sherry?{branch 0 1 1}{scroll 2}There's some Wine.{clear 0}Will you take some Wine?{branch 0 1 1}{scroll 2}There's some Powdered Eggnog.{clear 0}Will you grab some Powdered Eggnog?{branch 0 1 1}{scroll 2}There's some Wine.{clear 0}What are you going to do,\ncarry it in your hands?{clear 0}\nYou need a cup to carry it.{scroll 2}</Text>
+    <Text>{scroll 2}\nThere's some Wine.{clear 0}Will you take some Wine?{branch 0 1 1}{scroll 2}There's some Powdered Eggnog.{clear 0}Will you grab some Powdered Eggnog?{branch 0 1 1}{scroll 2}There's some Wine.{clear 0}What are you going to do,\ncarry it in your hands?{clear 0}\nYou need a cup to carry it.{scroll 2}</Text>
+    <Text>{scroll 2}\nThere's some Powdered Eggnog.{clear 0}Will you grab some Powdered Eggnog?{branch 0 1 1}{scroll 2}There's some Wine.{clear 0}What are you going to do,\ncarry it in your hands?{clear 0}\nYou need a cup to carry it.{scroll 2}</Text>
+    <Text>{scroll 2}\nThere's some Wine.{clear 0}What are you going to do,\ncarry it in your hands?{clear 0}\nYou need a cup to carry it.{scroll 2}</Text>
+    <Text>{scroll 2}\nThere's some Powdered Eggnog.{clear 0}What are you going to do,\ncarry it in your hands?{clear 0}\nYou need a cup to carry it.{scroll 2}</Text>
+    <Text>\nIt's mustard gas!{scroll 2}Perhaps I should leave for\na moment.{scroll 2}</Text>
+    <Text>{scroll 2}Perhaps I should leave for\na moment.{scroll 2}</Text>
+    <Text>{scroll 0}\n{scroll 2}{clear 100}{scroll 0}\n{scroll 2}{timed 150}</Text>
+    <Text>Do you want me to heal\nyour wounds?{scroll 1}{branch 0 1 0}{scroll 0}\n{scroll 2}{timed 130}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 130}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 110}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 60}</Text>
+    <Text>{scroll 0}\n{scroll 2}{clear 50}{scroll 0}\n{scroll 2}{timed 120}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 70}</Text>
+    <Text>{scroll 0}\n{scroll 2}{clear 50}{scroll 0}\n{scroll 2}{timed 100}</Text>
+    <Text>{scroll 0}\n{scroll 2}{clear 60}{scroll 0}\n{scroll 2}{timed 60}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 75}</Text>
+    <Text>\nIzzy treats Nougie.{scroll 2}</Text>
+    <Text>{scroll 0}\n{scroll 2}{timed 80}</Text>
+    <Text>{scroll 2}There's some Wine. But he\ncan't handle the buzz.{scroll 2}</Text>
+    <Text>{scroll 2}There's some Powdered Eggnog. But he's\nsalty enough.{scroll 2}</Text>
+    <Text>{scroll 2}It's useless. Nougie is too\nstoopid to handle anthing in here{scroll 2}</Text>
+</Strings>

@@ -1,0 +1,6 @@
+<Strings>
+    <Text>{scroll 2}\nThe hollow is full of tat.{scroll 2}</Text>
+    <Text>{scroll 2}There's a deep hole\nin the fountain edge.{clear 0}\nIt smells faintly of chocolate...{scroll 2}</Text>
+    <Text>{scroll 2}There's a deep hole\nin the fountain edge.{scroll 2}</Text>
+    <Text>{scroll 2}It's welded and does not\nopen.{scroll 2}</Text>
+</Strings>

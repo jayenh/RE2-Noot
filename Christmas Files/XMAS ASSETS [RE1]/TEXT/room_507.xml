@@ -1,0 +1,11 @@
+<Strings>
+    <Text>{scroll 2}Must be a present wrapping\nstation.{scroll 10}</Text>
+    <Text>{scroll 2}\nInstruments for wrapping.{scroll 10}</Text>
+    <Text>{scroll 2}There's an air shaft.Will\nyou enter it? {branch 0 1 0}{scroll 2}\nPoison gas is escaping...!{scroll 10}</Text>
+    <Text>{scroll 2}\nOh No{clear 0}\nOh Jesus No{clear 0}Mustard Gas is leaking\ninto the room.{clear 0}\nI have to get out of here{clear 0}\nNOW{scroll 10}</Text>
+    <Text>{scroll 2}\nA sack of presents is laid here.{scroll 10}</Text>
+    <Text>{scroll 2}This place seems to be a\nstorage facility for presents.{clear 0}\nAll ready for the sleigh.{scroll 10}</Text>
+    <Text>{scroll 2}\nA CD player!{scroll 10}{clear 0}{scroll 2}If I had a Christmas CD,\nI could get the party started...{scroll 10}</Text>
+    <Text>{scroll 2}I've already listened to it.{scroll 10}</Text>
+    <Text>{scroll 2}\nYou've added music to the Jukebox.{scroll 10}</Text>
+</Strings>

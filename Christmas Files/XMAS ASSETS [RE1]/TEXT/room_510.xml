@@ -1,0 +1,4 @@
+<Strings>
+    <Text>{scroll 2}A CD player.\nIt's a bit noisy in here though.{clear 0}I could listen to some\nChristmas music if I had a CD.{scroll 2}</Text>
+    <Text>{scroll 2}I've already listened to the CD{scroll 2}</Text>
+</Strings>

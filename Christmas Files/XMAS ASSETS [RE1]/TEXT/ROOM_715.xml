@@ -1,0 +1,9 @@
+<Strings>
+    <Text>{scroll 2}There's a switch. Will \nyou push it?{scroll 1}{branch 0 1 0}{scroll 2}\n...Nothing important.{scroll 1}</Text>
+    <Text>{scroll 2}\n...Nothing important.{scroll 1}</Text>
+    <Text>{scroll 2}Will you try and take out\nthe eyeball?{scroll 1}{branch 0 1 0}{scroll 2}\nIt looks as if it's alive.{scroll 1}</Text>
+    <Text>{scroll 2}\nIt's a polar bear.{clear 0}Sorry bud, no Cola around\nhere for you.</Text>
+    <Text>{scroll 2}It looks like it's about\nto move.{clear 0}\nHmmm.... whats that up there?</Text>
+    <Text>{scroll 2}\nA rocking chair.</Text>
+    <Text>{scroll 2}That chipmunk is STILL here\nand full of Christmas spirit!{clear 0}\nMerry Christmas Ben!</Text>
+</Strings>

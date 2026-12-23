@@ -1,0 +1,24 @@
+<Strings>
+	<Text>Exit</Text>
+	<Text>Create New</Text>
+	<Text>Load</Text>
+	<Text>Save</Text>
+	<Text>Do not load</Text>
+	<Text>Do not save</Text>
+	<Text>Chris</Text>
+	<Text>Jill</Text>
+	<Text>Proceed to overwrite?</Text>
+	<Text>Yeah</Text>
+	<Text>Nah</Text>
+	<!-- rooms -->
+	<Text>Bedroom</Text>
+    <Text>Main Hall</Text>
+    <Text>Ice Caves Exit</Text>
+	<Text>Santas Workshop</Text>
+	<Text>Santas Lab</Text>
+	<Text>Present Storeroom</Text>
+	<Text>Ice Caves Entrance</Text>
+	<!-- ascii strings used to generate save names -->
+	<Text>Chris</Text>
+	<Text>Jill</Text>
+</Strings>

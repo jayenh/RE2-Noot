@@ -1,0 +1,4 @@
+<Strings>
+    <Text>{scroll 2}The bathtub is filled with\nicy water.{clear 0}{scroll 2}Will you unplug it?{branch 0 1 1}\nNothing useful.</Text>
+    <Text>Some ungrateful little child has\nthrown away a perfectly good present.{clear 0}\nOh wait.... It's Resident Evil 6{clear 0}\nWhat did he do to deserve that?</Text>
+</Strings>

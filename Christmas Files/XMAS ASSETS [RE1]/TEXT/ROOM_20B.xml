@@ -1,0 +1,5 @@
+<Strings>
+    <Text>\nYOU MONSTER!{clear 0}\nYOU KILLED HIM!{clear 0}\nDo you feel guilty?{scroll 1}{branch 0 1 0}\nA picture of a jolly snowman.{scroll 2}{clear 0}Wood is pilled in the fireplace.\nJust begging to be lit.{scroll 2}</Text>
+    <Text>\nA picture of a jolly snowman.{scroll 2}{clear 0}Wood is pilled in the fireplace.\nJust begging to be lit.{scroll 2}</Text>
+    <Text>You got a soggy\nmap of the 2ND FLOOR.{scroll 2}</Text>
+</Strings>

@@ -1,0 +1,7 @@
+<Strings>
+    <Text>The water is running from\nthe upper water passage.{clear 0}There's something in the\nback.</Text>
+    <Text>\nThe batteries have been pulled out.</Text>
+    <Text>\nNothing major.</Text>
+    <Text>There's a ladder. Will\nyou descend it?{branch 0 1 0}I've got to get power to\nthe lift.</Text>
+    <Text>I've got to get power to\nthe lift.</Text>
+</Strings>

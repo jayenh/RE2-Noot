@@ -1,0 +1,65 @@
+<Strings>
+    <Text>Will you take\nthe {color 1}{string 0}{color 0}?{branch 2 10 0}</Text>
+    <Text>You got the {color 1}{string 0}{color 0}.</Text>
+    <Text>Inventory full\nya feckin eejit!</Text>
+    <Text>You have used\nthe {color 1}{string 0}{color 0}.</Text>
+    <Text>Will you put down the\n{color 1}{string 0}{color 0}?{branch 2 10 1}</Text>
+    <Text>Will you use\nthe {color 1}{string 0}{color 0}?{branch 2 10 1}</Text>
+    <Text>{color 1}{string 0}{color 0}\nhas been filed.{clear 0}{timed 1}</Text>
+    <Text>This item is useless now.\nChuck it?{branch 2 10 2}</Text>
+    <Text>\nIt's locked.{clear 0}\nThere's a carving of a\ncandy cane.</Text>
+    <Text>\nIt's locked.{clear 0}\nThere's a carving of a\nreindeer.</Text>
+    <Text>\nIt's locked.{clear 0}\nThere's a carving of a\nsnowflake.</Text>
+    <Text>\nIt's locked.{clear 0}\nThere's a carving of a\nchristmas tree.</Text>
+    <Text>The door is tightly\nlocked.{clear 0}There's a plate on the right\nhand side.</Text>
+    <Text>\nIt's locked.{clear 0}\nThe door says “Dressing Room".</Text>
+    <Text>\nIt's locked.{clear 0}\nThe plate says 'Buddy'.</Text>
+    <Text>\nIt's locked.{clear 0}\nThe plate says 'Jingle'.</Text>
+    <Text>\nIt's locked.{clear 0}The door says\n“Workshop Control Room".</Text>
+    <Text>\nA strange portal{clear 0}\nIt won't let me enter.</Text>
+    <Text>\nIt's jammed.</Text>
+    <Text>\nIt's locked from inside.</Text>
+    <Text>\nYou unlocked it.</Text>
+    <Text>\nIt's locked.{clear 0}Use the lockpick to open\nthe door?</Text>
+    <Text>\nI've got to hurry!</Text>
+    <Text>There is no time to check\nit.</Text>
+    <Text>\nThe desk is locked.{clear 0}\nThere might be something useful inside.</Text>
+    <Text>\nThe desk is locked.{clear 0}Will you use\nthe {color 1}{string 0}{color 0}?{branch 2 10 1}</Text>
+    <Text>\n{scroll 0}          Nougie...{scroll 16}{clear 48}\n {scroll 0}         Nougie...{scroll 2}{timed 48}</Text>
+    <Text>{scroll 2}\nLet's get this Christmas Party started!{timed 48}</Text>
+    <Text>{scroll 2}That wasn't\n{scroll 2}a death{clear 48}{scroll 2}That was just a\n{scroll 2}Nougie restart.{clear 48}</Text>
+    <Text>{scroll 2}Not many sleeps left\nuntil the big day...{timed 64}</Text>
+    <Text>\nIt's a sheet of paper.{clear 0}If I had a {color 1}Magic Pencil{color 0},\nI could wtite my Christmas wishlist...</Text>
+    <Text>\nIt's a sheet of paper.{clear 0}I could write a Christmas\nwishlist here.{clear 0}Will you use\nthe {color 1}Magic Pencil{color 0}?{branch 0 1 0}I could write a Christmas\nwishlist here.{clear 0}Will you save your wishes?{branch 0 1 0}The number 002 is engraved.</Text>
+    <Text>\nIt's a sheet of paper.{clear 0}I could write a Christmas\nwishlist here.{clear 0}Will you save your wishes?{branch 0 1 0}The number 002 is engraved.</Text>
+    <Text>A key in the shape of a candy cane.\nTempting but don't eat it!</Text>
+    <Text>A key in the shape of antlers.\nHope that red nose leads me to safety.</Text>
+    <Text>A key in the shape of a snowflake.\nBrrrr chilly.</Text>
+    <Text>A key in the shape of a Christmas\ntree. A Christmas Kree?</Text>
+    <Text>The key to Buddys room.\nShouldn't be anything bad there right?</Text>
+    <Text>The key to Jingles room.\nThe head elf of this madhouse.</Text>
+    <Text>A flimsy piece of tat from a cracker.\nCould just about open something with it.</Text>
+    <Text>It radiates with a strange magic.\nCould it be used to unlock something?</Text>
+    <Text>A double sided key. It should unlock\nthe sleigh garage and Reindeer Room.</Text>
+    <Text>The key to the dressing room.\nBet there are some fun costumes there.</Text>
+    <Text>The end has been licked\ninto a square-shape. Tasty</Text>
+    <Text>The end has been licked\ninto a hex.-shape.</Text>
+    <Text>Its blank. Thats what I like to see.\nKeep on being good boys and girls.</Text>
+    <Text>You opened it and got\nthe contents.</Text>
+    <Text>Destroys any naughty Christmas\nshrubbery in seconds. Guranteed!</Text>
+    <Text>{color 1}{string 0}{color 0} loaded.</Text>
+    <Text>I don't need this any\nmore.</Text>
+    <Text>Too dangerous to mix here.</Text>
+    <Text>The mustard gas enveloped.</Text>
+    <Text>The mixing seems to have\nfailed. You fucked it.</Text>
+    <Text>Will you mix the food?{branch 0 1 0}Really?\nYou thought that would work?</Text>
+    <Text>Really?\nYou thought that would work?</Text>
+    <Text>You can't use this alone.</Text>
+    <Text>This shit won't work.</Text>
+    <Text>This drink can be mixed\nwith this drink. Thank God</Text>
+    <Text>This shit won't work.</Text>
+    <Text>This shit won't work.</Text>
+    <Text>This shit won't work.</Text>
+    <Text>This shit won't work.</Text>
+    <Text>You don't need to use this\nitem at the moment.</Text>
+</Strings>

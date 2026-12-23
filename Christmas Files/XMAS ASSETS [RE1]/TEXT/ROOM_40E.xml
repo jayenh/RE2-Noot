@@ -1,0 +1,5 @@
+<Strings>
+    <Text>{scroll 2}\nIt's locked.{clear 0}{scroll 2}There's no key hole.\nA sign reads 'Wrapping Room'</Text>
+    <Text>{scroll 2}It's a large watertank. Must be\nused to cool the workshop machines.</Text>
+    <Text>{scroll 2}The tank appears to be\nfucked.</Text>
+</Strings>

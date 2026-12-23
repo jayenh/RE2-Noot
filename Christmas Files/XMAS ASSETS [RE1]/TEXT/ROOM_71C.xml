@@ -1,0 +1,8 @@
+<Strings>
+    <Text>\nA cupboard.{clear 0}This must be where they keep\nall the mince pies and chocolate.{scroll 2}</Text>
+    <Text>\nA freezer.{clear 0}Stocked full of Christmas puddings.\nViennetta for me thanks.{scroll 2}</Text>
+    <Text>\nA microwave.{clear 0}Ugh. No thanks.\nNo reheated Christmas dinner for me.{scroll 2}</Text>
+    <Text>\nAn oven.{clear 0}\nThe turkey isn't quite done yet.{scroll 2}</Text>
+    <Text>\nWater is not supplied.{scroll 2}</Text>
+    <Text>Gravy and meat juices\nstain the counter.{scroll 2}</Text>
+</Strings>

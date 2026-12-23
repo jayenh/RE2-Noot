@@ -1,0 +1,13 @@
+<Strings>
+    <Text>There is no time to check\nit.{scroll 2}</Text>
+    <Text>\n'Frosty'{clear 0}A painting of a snowman.\nGiving off some real Jack Frost vibes.{clear 0}The nice one, not the straight\nto VHS killer one.{scroll 2}</Text>
+    <Text>\n'Elf on a Shelf'{clear 0}A painting of a cheeky elf.\nNo doubt up to mischief.{clear 0}\nWhere have I seen him before?{scroll 2}</Text>
+    <Text>\n'North Pole Estate'{clear 0}A painting of a snowy mansion.\nGeez, Santa must be loaded!{scroll 2}</Text>
+    <Text>\n'Rudolph'{clear 0}A painting of the red nosed hero\nthat saved Chrstmas.{scroll 2}</Text>
+    <Text>\n'Old Saint Nick'{clear 0}A painting of the big man himself.\nWonder where he is tonight?{scroll 2}</Text>
+    <Text>\nOld classic paintings.{scroll 2}</Text>
+    <Text>\n“Oh Christmas Tree"{scroll 2}</Text>
+    <Text>\n'Gobble'{clear 0}A painting of a turkey.\nThe real star of Christmas.{scroll 2}</Text>
+    <Text>It's a map of 1ST FLOOR.\nWill you take it?{scroll 1}{branch 0 1 0}You got the\nmap of 1ST FLOOR.{scroll 2}</Text>
+    <Text>You got the\nmap of 1ST FLOOR.{scroll 2}</Text>
+</Strings>

@@ -1,0 +1,30 @@
+<Strings>
+    <Text>{scroll 0}\n {scroll 1}{timed 48}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 90}</Text>
+    <Text>{scroll 0}\n {scroll 1}{clear 51}{scroll 0}\n {scroll 1}{clear 62}{scroll 0}\n {scroll 1}{clear 96}{scroll 0}\n {scroll 1}{timed 45}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 70}</Text>
+    <Text>{scroll 0}\n {scroll 1}{clear 52}{scroll 0}\n {scroll 1}{timed 55}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 43}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 81}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 74}</Text>
+    <Text>{scroll 0}\n {scroll 1}{clear 51}{scroll 0}\n {scroll 1}{timed 70}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 36}</Text>
+    <Text>{scroll 0}\n {scroll 1}{clear 41}{scroll 0}\n {scroll 1}{clear 76}{scroll 0}\n {scroll 1}{timed 65}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 59}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 135}</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 89}</Text>
+    <Text>There may be more here\nworth investigating.</Text>
+    <Text>I've got to report this to\nthe rest.</Text>
+    <Text>There is space for a wreath.</Text>
+    <Text>\nA wreath is in place.</Text>
+    <Text>\nNougie is investigating...</Text>
+    <Text>There is no time to check\nit.</Text>
+    <Text>\n </Text>
+    <Text>\nThe main man himself.</Text>
+    <Text>A picture of snowy\nscenery.</Text>
+    <Text>A dusty looking\nGrandfather Clock.</Text>
+    <Text>It is not running any\nmore.</Text>
+    <Text>Someone was having crimbo dinner\nhere just recently...</Text>
+    <Text>\nCan't see shit.</Text>
+    <Text>\nThere's nothing inside.</Text>
+</Strings>

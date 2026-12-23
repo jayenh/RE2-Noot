@@ -1,0 +1,8 @@
+<Strings>
+    <Text>\nA festive jukebox.{clear 0}I can play music I've used\nin the CD players.</Text>
+    <Text>\nI don't have any more music to play.</Text>
+    <Text>\nOh dear...{clear 0}\nThat doesn't sound right at all.{clear 0}\nMaybe I should pick a different tune.{clear 0}Now, which is my favourite\nChristmas song?</Text>
+    <Text>{scroll 0}\n {scroll 1}{timed 65}</Text>
+    <Text>It's electronically\nlocked.</Text>
+    <Text>\n It's locked.</Text>
+</Strings>

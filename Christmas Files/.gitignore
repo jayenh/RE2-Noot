@@ -1,0 +1,2 @@
+# Mod assets: keep everything here, overriding the root .gitignore (*.sap, *.log, bin/)
+!*

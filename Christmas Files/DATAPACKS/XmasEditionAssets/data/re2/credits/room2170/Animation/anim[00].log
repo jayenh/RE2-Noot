@@ -1,0 +1,25 @@
+17 Animation(s)
+pArmature:	0x00
+pFrames:	0x08
+nArmature:	15
+FrameLen:	0x50
+EDD File Size:	0xB50
+Unknown Flg0: FFFF
+Unknown Flg1: 0
+Animation[00]: pEdd: 44	Frames: 31
+Animation[01]: pEdd: C0	Frames: 21
+Animation[02]: pEdd: 114	Frames: 195
+Animation[03]: pEdd: 420	Frames: 43
+Animation[04]: pEdd: 4CC	Frames: 36
+Animation[05]: pEdd: 55C	Frames: 20
+Animation[06]: pEdd: 5AC	Frames: 30
+Animation[07]: pEdd: 624	Frames: 30
+Animation[08]: pEdd: 69C	Frames: 50
+Animation[09]: pEdd: 764	Frames: 18
+Animation[10]: pEdd: 7AC	Frames: 20
+Animation[11]: pEdd: 7FC	Frames: 30
+Animation[12]: pEdd: 874	Frames: 24
+Animation[13]: pEdd: 8D4	Frames: 50
+Animation[14]: pEdd: 99C	Frames: 86
+Animation[15]: pEdd: AF4	Frames: 21
+Animation[16]: pEdd: B48	Frames: 1

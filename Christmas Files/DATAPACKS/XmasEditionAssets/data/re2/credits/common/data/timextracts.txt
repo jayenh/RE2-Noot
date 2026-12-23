@@ -1,0 +1,6 @@
+itemall.bin
+
+File #1
+Position:	0
+Size:	66080
+

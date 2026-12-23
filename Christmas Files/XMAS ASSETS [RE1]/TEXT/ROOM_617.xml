@@ -1,0 +1,15 @@
+<Strings>
+    <Text>{scroll 0}{scroll 2}{timed 140}</Text>
+    <Text>{scroll 0}{scroll 2}{timed 100}</Text>
+    <Text>{scroll 0}{scroll 2}{timed 70}</Text>
+    <Text>{scroll 0}{scroll 2}{timed 110}</Text>
+    <Text>{scroll 2}\n“The 12 Days of Christmas"{clear 0}Countdown the 12 days of Christmas\nand recieve a festive surprise!{scroll 2}</Text>
+    <Text>{scroll 2}A painting of Calling Birds.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of a Piper piping and\na Drummer drumming.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of Golden Rings and\nGeese Laying.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of Ladies dancing and\nLords leaping.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of Swans swimming and\nMaids milking.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of French Hens and\nCalling Birds.{scroll 2}</Text>
+    <Text>{scroll 2}A painting of a\nPartridge in a Pear Tree.{scroll 2}</Text>
+    <Text>{scroll 2}There's a switch below.\nWill you push it?{branch 0 1 1}</Text>
+</Strings>

@@ -1,0 +1,441 @@
+Animation[10]: 20 Frame(s)
+Frame[00]:
+	pEmr (rel): 1C1	pEmr (abs): 8C5C
+	Speed	0
+	Sound	0
+	Origin	0	-1762	0
+	Speed	22	0	-52
+	Rot	4081	4004	19
+	Rot	4043	93	4059
+	Rot	87	173	4000
+	Rot	4035	4081	242
+	Rot	43	4	3968
+	Rot	152	3919	3872
+	Rot	64	17	281
+	Rot	3957	4050	4087
+	Rot	45	90	52
+	Rot	33	7	127
+	Rot	17	4088	3847
+	Rot	1	4095	4095
+	Rot	4090	0	4072
+	Rot	4068	5	4002
+	Rot	4090	75	4091
+
+Frame[01]:
+	pEmr (rel): 1C2	pEmr (abs): 8CAC
+	Speed	0
+	Sound	0
+	Origin	0	-1762	0
+	Speed	22	0	-51
+	Rot	4081	4007	20
+	Rot	4044	90	4057
+	Rot	85	172	4000
+	Rot	4035	4081	243
+	Rot	44	3	3968
+	Rot	150	3919	3873
+	Rot	64	17	281
+	Rot	3957	4049	4086
+	Rot	44	87	51
+	Rot	33	7	127
+	Rot	14	4089	3843
+	Rot	1	4095	4095
+	Rot	4091	0	4068
+	Rot	4063	6	3999
+	Rot	4092	79	4093
+
+Frame[02]:
+	pEmr (rel): 1C3	pEmr (abs): 8CFC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	25	0	-48
+	Rot	4082	4017	24
+	Rot	4046	83	4053
+	Rot	79	172	3999
+	Rot	4034	4081	246
+	Rot	46	2	3967
+	Rot	145	3920	3874
+	Rot	64	17	282
+	Rot	3958	4047	4084
+	Rot	43	78	51
+	Rot	34	7	127
+	Rot	8	4091	3831
+	Rot	1	4095	4094
+	Rot	4093	0	4057
+	Rot	4051	9	3989
+	Rot	1	75	1
+
+Frame[03]:
+	pEmr (rel): 1C4	pEmr (abs): 8D4C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	29	0	-42
+	Rot	4084	4031	29
+	Rot	4051	70	4046
+	Rot	71	171	3998
+	Rot	4033	4080	251
+	Rot	49	0	3966
+	Rot	137	3921	3875
+	Rot	65	17	284
+	Rot	3960	4045	4079
+	Rot	41	63	50
+	Rot	35	8	127
+	Rot	0	4094	3812
+	Rot	1	4095	4093
+	Rot	0	0	4040
+	Rot	4031	15	3969
+	Rot	8	77	9
+
+Frame[04]:
+	pEmr (rel): 1C5	pEmr (abs): 8D9C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	34	0	-35
+	Rot	4086	4050	35
+	Rot	4056	54	4038
+	Rot	61	171	3997
+	Rot	4032	4079	256
+	Rot	54	4093	3964
+	Rot	127	3923	3878
+	Rot	65	18	286
+	Rot	3962	4041	4074
+	Rot	38	44	49
+	Rot	36	8	127
+	Rot	4086	2	3786
+	Rot	1	4095	4092
+	Rot	5	0	4017
+	Rot	4003	26	3936
+	Rot	18	69	19
+
+Frame[05]:
+	pEmr (rel): 1C6	pEmr (abs): 8DEC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	40	0	-27
+	Rot	4087	4073	43
+	Rot	4061	35	4029
+	Rot	48	169	3997
+	Rot	4030	4079	262
+	Rot	59	4089	3962
+	Rot	116	3924	3881
+	Rot	66	18	288
+	Rot	3964	4037	4067
+	Rot	35	21	47
+	Rot	37	8	128
+	Rot	4076	8	3754
+	Rot	1	0	4090
+	Rot	14	4095	3991
+	Rot	3969	47	3883
+	Rot	28	67	30
+
+Frame[06]:
+	pEmr (rel): 1C7	pEmr (abs): 8E3C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	47	0	-17
+	Rot	4088	2	51
+	Rot	4067	13	4019
+	Rot	35	168	3997
+	Rot	4029	4078	267
+	Rot	64	4085	3960
+	Rot	104	3926	3884
+	Rot	66	18	291
+	Rot	3967	4032	4060
+	Rot	31	4093	44
+	Rot	37	8	128
+	Rot	4069	13	3717
+	Rot	1	0	4088
+	Rot	26	4092	3962
+	Rot	3935	83	3804
+	Rot	38	68	41
+
+Frame[07]:
+	pEmr (rel): 1C8	pEmr (abs): 8E8C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	54	0	-7
+	Rot	4089	29	60
+	Rot	4072	4086	4008
+	Rot	21	167	3998
+	Rot	4028	4078	271
+	Rot	71	4080	3958
+	Rot	92	3927	3888
+	Rot	67	19	294
+	Rot	3970	4027	4052
+	Rot	26	4066	41
+	Rot	36	8	129
+	Rot	4064	18	3676
+	Rot	1	0	4086
+	Rot	43	4086	3930
+	Rot	3917	137	3694
+	Rot	47	74	51
+
+Frame[08]:
+	pEmr (rel): 1C9	pEmr (abs): 8EDC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	62	0	2
+	Rot	4089	58	69
+	Rot	4077	4060	3998
+	Rot	7	165	4000
+	Rot	4027	4077	274
+	Rot	77	4076	3956
+	Rot	80	3928	3892
+	Rot	68	19	297
+	Rot	3973	4021	4044
+	Rot	21	4037	38
+	Rot	34	7	130
+	Rot	4064	20	3633
+	Rot	1	0	4084
+	Rot	64	4078	3899
+	Rot	3932	195	3554
+	Rot	54	65	60
+
+Frame[09]:
+	pEmr (rel): 1CA	pEmr (abs): 8F2C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	70	0	13
+	Rot	4088	87	78
+	Rot	4081	4035	3988
+	Rot	4091	164	4003
+	Rot	4027	4077	276
+	Rot	83	4071	3953
+	Rot	69	3930	3896
+	Rot	68	19	299
+	Rot	3975	4016	4036
+	Rot	15	4008	33
+	Rot	30	7	130
+	Rot	4066	20	3590
+	Rot	2	0	4082
+	Rot	87	4067	3868
+	Rot	3979	229	3403
+	Rot	60	74	68
+
+Frame[10]:
+	pEmr (rel): 1CB	pEmr (abs): 8F7C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	77	0	23
+	Rot	4086	116	87
+	Rot	4084	4009	3979
+	Rot	4079	163	4007
+	Rot	4027	4077	276
+	Rot	90	4066	3951
+	Rot	59	3930	3900
+	Rot	69	20	302
+	Rot	3978	4010	4029
+	Rot	9	3980	29
+	Rot	26	6	131
+	Rot	4071	16	3548
+	Rot	2	0	4080
+	Rot	112	4053	3838
+	Rot	4031	228	3274
+	Rot	64	67	75
+
+Frame[11]:
+	pEmr (rel): 1CC	pEmr (abs): 8FCC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	85	0	33
+	Rot	4083	144	95
+	Rot	4086	3985	3970
+	Rot	4068	161	4011
+	Rot	4027	4077	275
+	Rot	95	4061	3949
+	Rot	50	3931	3904
+	Rot	70	20	305
+	Rot	3980	4005	4021
+	Rot	2	3953	24
+	Rot	20	4	131
+	Rot	4077	10	3510
+	Rot	2	1	4078
+	Rot	137	4036	3811
+	Rot	4067	204	3182
+	Rot	66	74	80
+
+Frame[12]:
+	pEmr (rel): 1CD	pEmr (abs): 901C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	92	0	43
+	Rot	4080	169	103
+	Rot	4088	3962	3962
+	Rot	4059	160	4015
+	Rot	4027	4077	274
+	Rot	101	4057	3948
+	Rot	43	3931	3907
+	Rot	70	20	308
+	Rot	3981	4000	4015
+	Rot	4093	3928	18
+	Rot	14	3	131
+	Rot	4083	1	3476
+	Rot	2	1	4076
+	Rot	161	4018	3788
+	Rot	4087	172	3127
+	Rot	66	79	85
+
+Frame[13]:
+	pEmr (rel): 1CE	pEmr (abs): 906C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	98	0	51
+	Rot	4077	192	110
+	Rot	4088	3942	3956
+	Rot	4051	159	4019
+	Rot	4028	4078	272
+	Rot	105	4053	3946
+	Rot	37	3932	3910
+	Rot	71	21	310
+	Rot	3983	3995	4009
+	Rot	4088	3906	13
+	Rot	8	1	130
+	Rot	4089	4087	3448
+	Rot	2	1	4074
+	Rot	181	3999	3767
+	Rot	4095	142	3097
+	Rot	64	64	88
+
+Frame[14]:
+	pEmr (rel): 1CF	pEmr (abs): 90BC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	103	0	57
+	Rot	4074	211	116
+	Rot	4089	3925	3951
+	Rot	4045	158	4022
+	Rot	4029	4078	269
+	Rot	109	4050	3945
+	Rot	32	3932	3913
+	Rot	71	21	311
+	Rot	3984	3992	4005
+	Rot	4082	3887	9
+	Rot	2	0	130
+	Rot	4094	4077	3425
+	Rot	2	1	4073
+	Rot	197	3983	3748
+	Rot	1	116	3085
+	Rot	61	76	91
+
+Frame[15]:
+	pEmr (rel): 1D0	pEmr (abs): 910C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	107	0	61
+	Rot	4072	223	119
+	Rot	4088	3913	3948
+	Rot	4041	157	4025
+	Rot	4029	4078	267
+	Rot	111	4049	3944
+	Rot	30	3932	3915
+	Rot	71	21	311
+	Rot	3984	3990	4003
+	Rot	4079	3875	6
+	Rot	4095	0	130
+	Rot	1	4069	3412
+	Rot	2	1	4072
+	Rot	196	3974	3724
+	Rot	0	97	3101
+	Rot	56	68	97
+
+Frame[16]:
+	pEmr (rel): 1D1	pEmr (abs): 915C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	109	0	61
+	Rot	4072	229	120
+	Rot	4087	3907	3947
+	Rot	4040	157	4027
+	Rot	4029	4078	265
+	Rot	110	4049	3943
+	Rot	31	3932	3919
+	Rot	70	20	307
+	Rot	3984	3991	4004
+	Rot	4078	3869	5
+	Rot	4092	4095	133
+	Rot	4	4063	3407
+	Rot	2	0	4072
+	Rot	174	3975	3690
+	Rot	4091	78	3145
+	Rot	46	72	106
+
+Frame[17]:
+	pEmr (rel): 1D2	pEmr (abs): 91AC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	110	0	60
+	Rot	4073	230	118
+	Rot	4087	3906	3948
+	Rot	4041	157	4028
+	Rot	4030	4078	265
+	Rot	108	4051	3943
+	Rot	33	3932	3922
+	Rot	69	20	303
+	Rot	3983	3993	4007
+	Rot	4078	3868	6
+	Rot	4092	4095	135
+	Rot	6	4059	3407
+	Rot	2	0	4072
+	Rot	144	3985	3657
+	Rot	4088	56	3199
+	Rot	36	71	116
+
+Frame[18]:
+	pEmr (rel): 1D3	pEmr (abs): 91FC
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	111	0	58
+	Rot	4073	229	117
+	Rot	4086	3906	3949
+	Rot	4042	158	4029
+	Rot	4030	4079	264
+	Rot	106	4052	3942
+	Rot	34	3932	3924
+	Rot	68	19	299
+	Rot	3983	3995	4010
+	Rot	4079	3869	7
+	Rot	4092	4095	138
+	Rot	7	4057	3410
+	Rot	3	0	4072
+	Rot	118	3998	3632
+	Rot	4090	35	3245
+	Rot	27	64	125
+
+Frame[19]:
+	pEmr (rel): 1D4	pEmr (abs): 924C
+	Speed	0
+	Sound	0
+	Origin	0	-1761	0
+	Speed	111	0	57
+	Rot	4074	228	116
+	Rot	4085	3907	3950
+	Rot	4043	158	4029
+	Rot	4030	4079	264
+	Rot	105	4053	3942
+	Rot	35	3932	3925
+	Rot	68	19	297
+	Rot	3982	3996	4011
+	Rot	4079	3870	8
+	Rot	4092	4095	139
+	Rot	8	4056	3411
+	Rot	3	0	4072
+	Rot	108	4005	3623
+	Rot	4092	24	3264
+	Rot	23	68	129
+

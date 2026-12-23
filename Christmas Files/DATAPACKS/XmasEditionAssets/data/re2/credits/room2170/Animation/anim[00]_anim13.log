@@ -1,0 +1,1101 @@
+Animation[13]: 50 Frame(s)
+Frame[00]:
+	pEmr (rel): 1FF	pEmr (abs): 9FBC
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	0	0	0
+	Rot	0	0	0
+	Rot	0	0	0
+	Rot	4059	166	0
+	Rot	0	0	0
+	Rot	43	15	0
+	Rot	39	3929	0
+	Rot	4090	0	2
+	Rot	4081	4091	0
+	Rot	0	0	52
+	Rot	36	5	78
+	Rot	4074	8	3841
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[01]:
+	pEmr (rel): 1FF	pEmr (abs): 9FBC
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	0	0	0
+	Rot	0	0	0
+	Rot	0	0	0
+	Rot	4059	166	0
+	Rot	0	0	0
+	Rot	43	15	0
+	Rot	39	3929	0
+	Rot	4090	0	2
+	Rot	4081	4091	0
+	Rot	0	0	52
+	Rot	36	5	78
+	Rot	4074	8	3841
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[02]:
+	pEmr (rel): 200	pEmr (abs): A00C
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	-1	0	0
+	Rot	0	0	1
+	Rot	0	0	4095
+	Rot	4059	166	4094
+	Rot	4095	0	4
+	Rot	43	14	4094
+	Rot	38	3929	4094
+	Rot	4091	0	6
+	Rot	4080	4091	4095
+	Rot	0	0	50
+	Rot	35	5	79
+	Rot	4075	7	3839
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[03]:
+	pEmr (rel): 200	pEmr (abs): A00C
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	-1	0	0
+	Rot	0	0	1
+	Rot	0	0	4095
+	Rot	4059	166	4094
+	Rot	4095	0	4
+	Rot	43	14	4094
+	Rot	38	3929	4094
+	Rot	4091	0	6
+	Rot	4080	4091	4095
+	Rot	0	0	50
+	Rot	35	5	79
+	Rot	4075	7	3839
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[04]:
+	pEmr (rel): 201	pEmr (abs): A05C
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-3	0	0
+	Rot	0	0	5
+	Rot	0	0	4091
+	Rot	4061	166	4088
+	Rot	4093	0	14
+	Rot	44	14	4090
+	Rot	36	3929	4087
+	Rot	4094	0	16
+	Rot	4079	4091	4091
+	Rot	0	0	46
+	Rot	32	4	79
+	Rot	4077	6	3832
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[05]:
+	pEmr (rel): 201	pEmr (abs): A05C
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-3	0	0
+	Rot	0	0	5
+	Rot	0	0	4091
+	Rot	4061	166	4088
+	Rot	4093	0	14
+	Rot	44	14	4090
+	Rot	36	3929	4087
+	Rot	4094	0	16
+	Rot	4079	4091	4091
+	Rot	0	0	46
+	Rot	32	4	79
+	Rot	4077	6	3832
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[06]:
+	pEmr (rel): 202	pEmr (abs): A0AC
+	Speed	0
+	Sound	0
+	Origin	0	-1808	0
+	Speed	-5	0	0
+	Rot	0	0	12
+	Rot	0	0	4084
+	Rot	4063	166	4080
+	Rot	4089	0	26
+	Rot	46	14	4085
+	Rot	34	3928	4079
+	Rot	0	0	29
+	Rot	4077	4091	4086
+	Rot	0	0	40
+	Rot	28	4	80
+	Rot	4082	4	3822
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[07]:
+	pEmr (rel): 202	pEmr (abs): A0AC
+	Speed	0
+	Sound	0
+	Origin	0	-1808	0
+	Speed	-5	0	0
+	Rot	0	0	12
+	Rot	0	0	4084
+	Rot	4063	166	4080
+	Rot	4089	0	26
+	Rot	46	14	4085
+	Rot	34	3928	4079
+	Rot	0	0	29
+	Rot	4077	4091	4086
+	Rot	0	0	40
+	Rot	28	4	80
+	Rot	4082	4	3822
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[08]:
+	pEmr (rel): 203	pEmr (abs): A0FC
+	Speed	0
+	Sound	0
+	Origin	0	-1806	0
+	Speed	-9	0	0
+	Rot	0	0	19
+	Rot	0	0	4077
+	Rot	4065	166	4071
+	Rot	4086	0	39
+	Rot	47	14	4080
+	Rot	32	3928	4070
+	Rot	3	0	42
+	Rot	4076	4091	4081
+	Rot	0	0	32
+	Rot	23	3	82
+	Rot	4087	1	3810
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[09]:
+	pEmr (rel): 203	pEmr (abs): A0FC
+	Speed	0
+	Sound	0
+	Origin	0	-1806	0
+	Speed	-9	0	0
+	Rot	0	0	19
+	Rot	0	0	4077
+	Rot	4065	166	4071
+	Rot	4086	0	39
+	Rot	47	14	4080
+	Rot	32	3928	4070
+	Rot	3	0	42
+	Rot	4076	4091	4081
+	Rot	0	0	32
+	Rot	23	3	82
+	Rot	4087	1	3810
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[10]:
+	pEmr (rel): 204	pEmr (abs): A14C
+	Speed	0
+	Sound	0
+	Origin	0	-1805	0
+	Speed	-13	0	0
+	Rot	0	0	28
+	Rot	0	0	4068
+	Rot	4067	166	4062
+	Rot	4083	4095	52
+	Rot	48	13	4076
+	Rot	30	3928	4062
+	Rot	7	0	54
+	Rot	4075	4092	4076
+	Rot	0	0	24
+	Rot	18	2	83
+	Rot	4092	4095	3797
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[11]:
+	pEmr (rel): 204	pEmr (abs): A14C
+	Speed	0
+	Sound	0
+	Origin	0	-1805	0
+	Speed	-13	0	0
+	Rot	0	0	28
+	Rot	0	0	4068
+	Rot	4067	166	4062
+	Rot	4083	4095	52
+	Rot	48	13	4076
+	Rot	30	3928	4062
+	Rot	7	0	54
+	Rot	4075	4092	4076
+	Rot	0	0	24
+	Rot	18	2	83
+	Rot	4092	4095	3797
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[12]:
+	pEmr (rel): 205	pEmr (abs): A19C
+	Speed	0
+	Sound	0
+	Origin	0	-1803	0
+	Speed	-16	0	0
+	Rot	0	0	36
+	Rot	0	0	4060
+	Rot	4069	166	4055
+	Rot	4080	4095	63
+	Rot	49	13	4072
+	Rot	28	3928	4054
+	Rot	10	0	66
+	Rot	4074	4092	4072
+	Rot	0	0	15
+	Rot	13	2	85
+	Rot	0	4092	3784
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[13]:
+	pEmr (rel): 205	pEmr (abs): A19C
+	Speed	0
+	Sound	0
+	Origin	0	-1803	0
+	Speed	-16	0	0
+	Rot	0	0	36
+	Rot	0	0	4060
+	Rot	4069	166	4055
+	Rot	4080	4095	63
+	Rot	49	13	4072
+	Rot	28	3928	4054
+	Rot	10	0	66
+	Rot	4074	4092	4072
+	Rot	0	0	15
+	Rot	13	2	85
+	Rot	0	4092	3784
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[14]:
+	pEmr (rel): 206	pEmr (abs): A1EC
+	Speed	0
+	Sound	0
+	Origin	0	-1802	0
+	Speed	-20	0	0
+	Rot	0	0	43
+	Rot	0	0	4053
+	Rot	4071	166	4048
+	Rot	4077	4094	72
+	Rot	50	13	4069
+	Rot	26	3928	4047
+	Rot	12	1	75
+	Rot	4073	4092	4069
+	Rot	0	0	8
+	Rot	8	1	86
+	Rot	4	4089	3771
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[15]:
+	pEmr (rel): 206	pEmr (abs): A1EC
+	Speed	0
+	Sound	0
+	Origin	0	-1802	0
+	Speed	-20	0	0
+	Rot	0	0	43
+	Rot	0	0	4053
+	Rot	4071	166	4048
+	Rot	4077	4094	72
+	Rot	50	13	4069
+	Rot	26	3928	4047
+	Rot	12	1	75
+	Rot	4073	4092	4069
+	Rot	0	0	8
+	Rot	8	1	86
+	Rot	4	4089	3771
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[16]:
+	pEmr (rel): 207	pEmr (abs): A23C
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-23	0	0
+	Rot	0	0	50
+	Rot	0	0	4046
+	Rot	4072	166	4043
+	Rot	4076	4094	80
+	Rot	51	13	4067
+	Rot	25	3928	4042
+	Rot	14	1	82
+	Rot	4072	4092	4067
+	Rot	0	0	1
+	Rot	4	0	87
+	Rot	8	4086	3761
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[17]:
+	pEmr (rel): 207	pEmr (abs): A23C
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-23	0	0
+	Rot	0	0	50
+	Rot	0	0	4046
+	Rot	4072	166	4043
+	Rot	4076	4094	80
+	Rot	51	13	4067
+	Rot	25	3928	4042
+	Rot	14	1	82
+	Rot	4072	4092	4067
+	Rot	0	0	1
+	Rot	4	0	87
+	Rot	8	4086	3761
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[18]:
+	pEmr (rel): 208	pEmr (abs): A28C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	54
+	Rot	0	0	4042
+	Rot	4073	166	4039
+	Rot	4074	4094	84
+	Rot	52	12	4065
+	Rot	24	3928	4039
+	Rot	15	1	87
+	Rot	4072	4092	4065
+	Rot	0	0	4094
+	Rot	1	0	88
+	Rot	10	4084	3755
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[19]:
+	pEmr (rel): 208	pEmr (abs): A28C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	54
+	Rot	0	0	4042
+	Rot	4073	166	4039
+	Rot	4074	4094	84
+	Rot	52	12	4065
+	Rot	24	3928	4039
+	Rot	15	1	87
+	Rot	4072	4092	4065
+	Rot	0	0	4094
+	Rot	1	0	88
+	Rot	10	4084	3755
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[20]:
+	pEmr (rel): 209	pEmr (abs): A2DC
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	56
+	Rot	0	0	4040
+	Rot	4073	166	4038
+	Rot	4074	4094	86
+	Rot	52	12	4065
+	Rot	23	3928	4038
+	Rot	16	1	89
+	Rot	4072	4092	4065
+	Rot	0	0	4093
+	Rot	0	0	88
+	Rot	11	4084	3752
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[21]:
+	pEmr (rel): 209	pEmr (abs): A2DC
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	56
+	Rot	0	0	4040
+	Rot	4073	166	4038
+	Rot	4074	4094	86
+	Rot	52	12	4065
+	Rot	23	3928	4038
+	Rot	16	1	89
+	Rot	4072	4092	4065
+	Rot	0	0	4093
+	Rot	0	0	88
+	Rot	11	4084	3752
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[22]:
+	pEmr (rel): 20A	pEmr (abs): A32C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	55
+	Rot	0	0	4041
+	Rot	4073	166	4039
+	Rot	4074	4094	85
+	Rot	52	12	4065
+	Rot	24	3928	4038
+	Rot	16	1	88
+	Rot	4072	4092	4065
+	Rot	0	0	4093
+	Rot	1	0	88
+	Rot	10	4084	3753
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[23]:
+	pEmr (rel): 20A	pEmr (abs): A32C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-25	0	0
+	Rot	0	0	55
+	Rot	0	0	4041
+	Rot	4073	166	4039
+	Rot	4074	4094	85
+	Rot	52	12	4065
+	Rot	24	3928	4038
+	Rot	16	1	88
+	Rot	4072	4092	4065
+	Rot	0	0	4093
+	Rot	1	0	88
+	Rot	10	4084	3753
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[24]:
+	pEmr (rel): 20B	pEmr (abs): A37C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-24	0	0
+	Rot	0	0	53
+	Rot	0	0	4043
+	Rot	4073	166	4040
+	Rot	4075	4094	83
+	Rot	51	12	4065
+	Rot	24	3928	4040
+	Rot	15	1	86
+	Rot	4072	4092	4066
+	Rot	0	0	4095
+	Rot	2	0	88
+	Rot	9	4085	3756
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[25]:
+	pEmr (rel): 20B	pEmr (abs): A37C
+	Speed	0
+	Sound	0
+	Origin	0	-1800	0
+	Speed	-24	0	0
+	Rot	0	0	53
+	Rot	0	0	4043
+	Rot	4073	166	4040
+	Rot	4075	4094	83
+	Rot	51	12	4065
+	Rot	24	3928	4040
+	Rot	15	1	86
+	Rot	4072	4092	4066
+	Rot	0	0	4095
+	Rot	2	0	88
+	Rot	9	4085	3756
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[26]:
+	pEmr (rel): 20C	pEmr (abs): A3CC
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-23	0	0
+	Rot	0	0	50
+	Rot	0	0	4046
+	Rot	4072	166	4043
+	Rot	4076	4094	80
+	Rot	51	13	4067
+	Rot	25	3928	4042
+	Rot	14	1	82
+	Rot	4072	4092	4067
+	Rot	0	0	1
+	Rot	4	0	87
+	Rot	8	4086	3761
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[27]:
+	pEmr (rel): 20C	pEmr (abs): A3CC
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-23	0	0
+	Rot	0	0	50
+	Rot	0	0	4046
+	Rot	4072	166	4043
+	Rot	4076	4094	80
+	Rot	51	13	4067
+	Rot	25	3928	4042
+	Rot	14	1	82
+	Rot	4072	4092	4067
+	Rot	0	0	1
+	Rot	4	0	87
+	Rot	8	4086	3761
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[28]:
+	pEmr (rel): 20D	pEmr (abs): A41C
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-21	0	0
+	Rot	0	0	46
+	Rot	0	0	4050
+	Rot	4071	166	4046
+	Rot	4077	4094	75
+	Rot	51	13	4068
+	Rot	25	3928	4046
+	Rot	13	1	78
+	Rot	4073	4092	4068
+	Rot	0	0	5
+	Rot	7	1	87
+	Rot	5	4088	3768
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[29]:
+	pEmr (rel): 20D	pEmr (abs): A41C
+	Speed	0
+	Sound	0
+	Origin	0	-1801	0
+	Speed	-21	0	0
+	Rot	0	0	46
+	Rot	0	0	4050
+	Rot	4071	166	4046
+	Rot	4077	4094	75
+	Rot	51	13	4068
+	Rot	25	3928	4046
+	Rot	13	1	78
+	Rot	4073	4092	4068
+	Rot	0	0	5
+	Rot	7	1	87
+	Rot	5	4088	3768
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[30]:
+	pEmr (rel): 20E	pEmr (abs): A46C
+	Speed	0
+	Sound	0
+	Origin	0	-1802	0
+	Speed	-19	0	0
+	Rot	0	0	41
+	Rot	0	0	4055
+	Rot	4070	166	4050
+	Rot	4078	4094	70
+	Rot	50	13	4070
+	Rot	26	3928	4050
+	Rot	11	1	72
+	Rot	4073	4092	4070
+	Rot	0	0	10
+	Rot	10	1	86
+	Rot	3	4090	3775
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[31]:
+	pEmr (rel): 20E	pEmr (abs): A46C
+	Speed	0
+	Sound	0
+	Origin	0	-1802	0
+	Speed	-19	0	0
+	Rot	0	0	41
+	Rot	0	0	4055
+	Rot	4070	166	4050
+	Rot	4078	4094	70
+	Rot	50	13	4070
+	Rot	26	3928	4050
+	Rot	11	1	72
+	Rot	4073	4092	4070
+	Rot	0	0	10
+	Rot	10	1	86
+	Rot	3	4090	3775
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[32]:
+	pEmr (rel): 20F	pEmr (abs): A4BC
+	Speed	0
+	Sound	0
+	Origin	0	-1803	0
+	Speed	-16	0	0
+	Rot	0	0	36
+	Rot	0	0	4060
+	Rot	4069	166	4055
+	Rot	4080	4095	63
+	Rot	49	13	4072
+	Rot	28	3928	4054
+	Rot	10	0	66
+	Rot	4074	4092	4072
+	Rot	0	0	15
+	Rot	13	2	85
+	Rot	0	4092	3784
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[33]:
+	pEmr (rel): 20F	pEmr (abs): A4BC
+	Speed	0
+	Sound	0
+	Origin	0	-1803	0
+	Speed	-16	0	0
+	Rot	0	0	36
+	Rot	0	0	4060
+	Rot	4069	166	4055
+	Rot	4080	4095	63
+	Rot	49	13	4072
+	Rot	28	3928	4054
+	Rot	10	0	66
+	Rot	4074	4092	4072
+	Rot	0	0	15
+	Rot	13	2	85
+	Rot	0	4092	3784
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[34]:
+	pEmr (rel): 210	pEmr (abs): A50C
+	Speed	0
+	Sound	0
+	Origin	0	-1804	0
+	Speed	-14	0	0
+	Rot	0	0	30
+	Rot	0	0	4066
+	Rot	4068	166	4060
+	Rot	4082	4095	56
+	Rot	49	13	4075
+	Rot	29	3928	4059
+	Rot	8	0	58
+	Rot	4074	4092	4075
+	Rot	0	0	21
+	Rot	16	2	84
+	Rot	4093	4094	3792
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[35]:
+	pEmr (rel): 210	pEmr (abs): A50C
+	Speed	0
+	Sound	0
+	Origin	0	-1804	0
+	Speed	-14	0	0
+	Rot	0	0	30
+	Rot	0	0	4066
+	Rot	4068	166	4060
+	Rot	4082	4095	56
+	Rot	49	13	4075
+	Rot	29	3928	4059
+	Rot	8	0	58
+	Rot	4074	4092	4075
+	Rot	0	0	21
+	Rot	16	2	84
+	Rot	4093	4094	3792
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[36]:
+	pEmr (rel): 211	pEmr (abs): A55C
+	Speed	0
+	Sound	0
+	Origin	0	-1805	0
+	Speed	-11	0	0
+	Rot	0	0	25
+	Rot	0	0	4071
+	Rot	4067	166	4065
+	Rot	4084	4095	48
+	Rot	48	13	4077
+	Rot	30	3928	4065
+	Rot	6	0	50
+	Rot	4075	4091	4078
+	Rot	0	0	26
+	Rot	20	3	83
+	Rot	4090	0	3801
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[37]:
+	pEmr (rel): 211	pEmr (abs): A55C
+	Speed	0
+	Sound	0
+	Origin	0	-1805	0
+	Speed	-11	0	0
+	Rot	0	0	25
+	Rot	0	0	4071
+	Rot	4067	166	4065
+	Rot	4084	4095	48
+	Rot	48	13	4077
+	Rot	30	3928	4065
+	Rot	6	0	50
+	Rot	4075	4091	4078
+	Rot	0	0	26
+	Rot	20	3	83
+	Rot	4090	0	3801
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[38]:
+	pEmr (rel): 212	pEmr (abs): A5AC
+	Speed	0
+	Sound	0
+	Origin	0	-1806	0
+	Speed	-9	0	0
+	Rot	0	0	19
+	Rot	0	0	4077
+	Rot	4065	166	4071
+	Rot	4086	0	39
+	Rot	47	14	4080
+	Rot	32	3928	4070
+	Rot	3	0	42
+	Rot	4076	4091	4081
+	Rot	0	0	32
+	Rot	23	3	82
+	Rot	4087	1	3810
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[39]:
+	pEmr (rel): 212	pEmr (abs): A5AC
+	Speed	0
+	Sound	0
+	Origin	0	-1806	0
+	Speed	-9	0	0
+	Rot	0	0	19
+	Rot	0	0	4077
+	Rot	4065	166	4071
+	Rot	4086	0	39
+	Rot	47	14	4080
+	Rot	32	3928	4070
+	Rot	3	0	42
+	Rot	4076	4091	4081
+	Rot	0	0	32
+	Rot	23	3	82
+	Rot	4087	1	3810
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[40]:
+	pEmr (rel): 213	pEmr (abs): A5FC
+	Speed	0
+	Sound	0
+	Origin	0	-1807	0
+	Speed	-6	0	0
+	Rot	0	0	14
+	Rot	0	0	4082
+	Rot	4064	166	4077
+	Rot	4088	0	31
+	Rot	46	14	4084
+	Rot	33	3928	4076
+	Rot	1	0	33
+	Rot	4077	4091	4084
+	Rot	0	0	37
+	Rot	27	4	81
+	Rot	4083	3	3818
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[41]:
+	pEmr (rel): 213	pEmr (abs): A5FC
+	Speed	0
+	Sound	0
+	Origin	0	-1807	0
+	Speed	-6	0	0
+	Rot	0	0	14
+	Rot	0	0	4082
+	Rot	4064	166	4077
+	Rot	4088	0	31
+	Rot	46	14	4084
+	Rot	33	3928	4076
+	Rot	1	0	33
+	Rot	4077	4091	4084
+	Rot	0	0	37
+	Rot	27	4	81
+	Rot	4083	3	3818
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[42]:
+	pEmr (rel): 214	pEmr (abs): A64C
+	Speed	0
+	Sound	0
+	Origin	0	-1808	0
+	Speed	-4	0	0
+	Rot	0	0	9
+	Rot	0	0	4087
+	Rot	4062	166	4082
+	Rot	4091	0	22
+	Rot	45	14	4087
+	Rot	35	3928	4082
+	Rot	0	0	24
+	Rot	4078	4091	4087
+	Rot	0	0	42
+	Rot	30	4	80
+	Rot	4080	5	3826
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[43]:
+	pEmr (rel): 214	pEmr (abs): A64C
+	Speed	0
+	Sound	0
+	Origin	0	-1808	0
+	Speed	-4	0	0
+	Rot	0	0	9
+	Rot	0	0	4087
+	Rot	4062	166	4082
+	Rot	4091	0	22
+	Rot	45	14	4087
+	Rot	35	3928	4082
+	Rot	0	0	24
+	Rot	4078	4091	4087
+	Rot	0	0	42
+	Rot	30	4	80
+	Rot	4080	5	3826
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[44]:
+	pEmr (rel): 215	pEmr (abs): A69C
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-3	0	0
+	Rot	0	0	5
+	Rot	0	0	4091
+	Rot	4061	166	4088
+	Rot	4093	0	14
+	Rot	44	14	4090
+	Rot	36	3929	4087
+	Rot	4094	0	16
+	Rot	4079	4091	4091
+	Rot	0	0	46
+	Rot	32	4	79
+	Rot	4077	6	3832
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[45]:
+	pEmr (rel): 215	pEmr (abs): A69C
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-3	0	0
+	Rot	0	0	5
+	Rot	0	0	4091
+	Rot	4061	166	4088
+	Rot	4093	0	14
+	Rot	44	14	4090
+	Rot	36	3929	4087
+	Rot	4094	0	16
+	Rot	4079	4091	4091
+	Rot	0	0	46
+	Rot	32	4	79
+	Rot	4077	6	3832
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[46]:
+	pEmr (rel): 216	pEmr (abs): A6EC
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-1	0	0
+	Rot	0	0	2
+	Rot	0	0	4094
+	Rot	4060	166	4092
+	Rot	4095	0	7
+	Rot	43	14	4093
+	Rot	37	3929	4092
+	Rot	4092	0	9
+	Rot	4080	4091	4093
+	Rot	0	0	49
+	Rot	34	5	79
+	Rot	4075	7	3837
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[47]:
+	pEmr (rel): 216	pEmr (abs): A6EC
+	Speed	0
+	Sound	0
+	Origin	0	-1809	0
+	Speed	-1	0	0
+	Rot	0	0	2
+	Rot	0	0	4094
+	Rot	4060	166	4092
+	Rot	4095	0	7
+	Rot	43	14	4093
+	Rot	37	3929	4092
+	Rot	4092	0	9
+	Rot	4080	4091	4093
+	Rot	0	0	49
+	Rot	34	5	79
+	Rot	4075	7	3837
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[48]:
+	pEmr (rel): 217	pEmr (abs): A73C
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	0	0	0
+	Rot	0	0	0
+	Rot	0	0	0
+	Rot	4059	166	0
+	Rot	0	0	1
+	Rot	43	15	4095
+	Rot	38	3929	4095
+	Rot	4090	0	4
+	Rot	4080	4091	0
+	Rot	0	0	51
+	Rot	36	5	79
+	Rot	4074	7	3840
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+
+Frame[49]:
+	pEmr (rel): 217	pEmr (abs): A73C
+	Speed	0
+	Sound	0
+	Origin	0	-1810	0
+	Speed	0	0	0
+	Rot	0	0	0
+	Rot	0	0	0
+	Rot	4059	166	0
+	Rot	0	0	1
+	Rot	43	15	4095
+	Rot	38	3929	4095
+	Rot	4090	0	4
+	Rot	4080	4091	0
+	Rot	0	0	51
+	Rot	36	5	79
+	Rot	4074	7	3840
+	Rot	0	0	0
+	Rot	0	4080	32
+	Rot	32	352	3088
+	Rot	0	4064	4032
+

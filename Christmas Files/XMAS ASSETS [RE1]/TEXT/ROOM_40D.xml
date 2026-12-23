@@ -1,0 +1,4 @@
+<Strings>
+    <Text>There's a ladder. Will\nyou climb it?{scroll 1}{branch 0 1 0}Icy water settles here, I\nain't going in that.{scroll 2}</Text>
+    <Text>Icy water settles here, I\nain't going in that.{scroll 2}</Text>
+</Strings>

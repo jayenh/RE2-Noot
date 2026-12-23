@@ -1,0 +1,23 @@
+Animation[16]: 1 Frame(s)
+Frame[00]:
+	pEmr (rel): 283	pEmr (abs): C8FC
+	Speed	0
+	Sound	0
+	Origin	0	-1803	0
+	Speed	-63	0	0
+	Rot	0	4085	46
+	Rot	6	30	4060
+	Rot	5	143	3877
+	Rot	3981	4042	493
+	Rot	4	3919	71
+	Rot	4041	3925	4014
+	Rot	11	1	71
+	Rot	25	115	4081
+	Rot	0	11	66
+	Rot	8	0	45
+	Rot	31	4077	3800
+	Rot	4083	4087	7
+	Rot	4066	4093	49
+	Rot	4083	7	3838
+	Rot	10	3	44
+

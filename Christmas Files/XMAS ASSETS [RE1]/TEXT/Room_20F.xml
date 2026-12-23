@@ -1,0 +1,5 @@
+<Strings>
+    <Text>{scroll 2}There's something on the table\nbut it's too dark to see.{clear 0}\nThere's a candle ready to be lit.</Text>
+    <Text>{scroll 2}A tasty looking cheese board is set\non the table.{clear 0}Flavoured Cheddars, Roule,\nCamembert, Brie, Blue Stilton,\n{clear 0}\nIt's never ending</Text>
+    <Text>{scroll 2}It's too dark to see\nanything.</Text>
+</Strings>
