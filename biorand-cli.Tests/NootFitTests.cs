@@ -10,6 +10,7 @@ public sealed class NootFitTests : IDisposable
     private const string Zombie = "[XMAS] Zombies.Jumpers/EM010";
     private const string RedLicker = "[XMAS] Yeti/EM022";
     private const string GreyLicker = "[XMAS] Elf 2/em024";
+    private const string Tyrant = "[XMAS] Giga Santa/em02a";
     // Its TIM is half the width of Pingu's.
     private const string Crow = "[XMAS] Robin/em021";
 
@@ -65,9 +66,7 @@ public sealed class NootFitTests : IDisposable
         Assert.Equal(before.AnimationsPerSet, after.AnimationsPerSet);
 
         // These targets are the ones that the inventory was measured from.
-        AssertClose(before.BoundingSize!.X, after.BoundingSize!.X);
-        AssertClose(before.BoundingSize.Y, after.BoundingSize.Y);
-        AssertClose(before.BoundingSize.Z, after.BoundingSize.Z);
+        AssertHeight(before.BoundingSize!.Y, after.BoundingSize!.Y);
 
         var mesh = output.Md1.ToBuilder();
         Assert.Equal(target.Md1.NumParts, mesh.Parts.Count);
@@ -79,9 +78,57 @@ public sealed class NootFitTests : IDisposable
         Assert.True(tim.Width <= limits.Width && tim.Height <= limits.Height && tim.Palettes <= limits.Palettes);
     }
 
-    private static void AssertClose(int expected, int actual) =>
-        // Vertices are whole numbers, so allow each side of the box to be rounded too.
-        Assert.InRange(actual, expected * (1 - Fitter.SizeTolerance) - 2, expected * (1 + Fitter.SizeTolerance) + 2);
+    private static void AssertHeight(int expected, int actual) =>
+        Assert.InRange(actual, expected * 0.98f, expected * 1.02f);
+
+    /// <summary>The bounds of the unposed mesh on each bone.</summary>
+    private static Box[] BoneBoxes(EmdFile emd)
+    {
+        var emr = emd.GetEmr(0);
+        var parts = emd.Md1.ToBuilder().Parts;
+        return Enumerable.Range(0, emr.NumParts).Select(i =>
+        {
+            var joint = emr.GetFinalPosition(i);
+            return Box.Around(parts[i].Positions.Select(Shape.ToVector)).Offset(new(joint.x, joint.y, joint.z));
+        }).ToArray();
+    }
+
+    [Theory]
+    [InlineData(Zombie)]
+    [InlineData(RedLicker)]
+    [InlineData(GreyLicker)]
+    [InlineData(Tyrant)]
+    public void Pingu_is_as_tall_as_the_target_on_its_floor_and_not_stretched_thin(string name)
+    {
+        var emd = Fitter.ReadEmd(Skin(name + ".EMD"));
+        var before = Box.Around(BoneBoxes(emd));
+        var model = EnemyModel.Read(Skin(name + ".EMD"), name).BoundingSize!;
+
+        var scale = Fitter.Fit(PinguModel.Read(Skin("[XMAS] Pingu/EM020.EMD")), emd, model);
+        var after = Box.Around(BoneBoxes(emd));
+
+        AssertHeight(model.Y, (int)after.Size.Y);
+        // +Y is down, so the floor is the largest Y.
+        Assert.InRange(after.Max.Y, before.Max.Y - 1, before.Max.Y + 1);
+        Assert.InRange(scale.Width / scale.Uniform, 1, Fitter.MaxWidthStretch + 0.001f);
+        Assert.InRange(scale.Depth / scale.Uniform, 1, Fitter.MaxWidthStretch + 0.001f);
+    }
+
+    [Fact]
+    public void Zombie_body_keeps_pingus_width()
+    {
+        var emd = Fitter.ReadEmd(Skin(Zombie + ".EMD"));
+        var size = EnemyModel.Read(Skin(Zombie + ".EMD"), Zombie).BoundingSize!;
+        var pingu = PinguModel.Read(Skin("[XMAS] Pingu/EM020.EMD"));
+
+        var scale = Fitter.Fit(pingu, emd, size);
+
+        // Bones 0 and 1 are the trunk, and turning Pingu upright keeps his width on Z.
+        var boxes = BoneBoxes(emd);
+        var width = Box.Around([boxes[0], boxes[1]]).Size.Z;
+        var expected = pingu.Torso.Bounds.Size.Z * scale.Width;
+        Assert.InRange(width, expected - 2, expected + 2);
+    }
 
     [Fact]
     public void Narrower_texture_keeps_its_pixels_and_palette()

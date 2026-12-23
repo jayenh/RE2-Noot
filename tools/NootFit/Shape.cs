@@ -99,6 +99,9 @@ public sealed class Shape(IEnumerable<Face> faces)
 
     public Shape Move(Vector3 by) => Map(p => p + by, n => n);
 
+    public Shape ClampHeight(float min, float max) =>
+        Map(p => p with { Y = Math.Clamp(p.Y, min, max) }, n => n);
+
     public Shape Scale(Vector3 by) => Map(p => p * by, n =>
     {
         var scaled = n / by;
