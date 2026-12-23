@@ -80,11 +80,11 @@ public sealed class NootTextureTests : IDisposable
                 var parts = TextureAudit.Read(mesh, tim, page, palette);
                 Assert.Equal(17, parts.Count);
                 // 16 is the spare for the trunk, and 15 the one for an arm.
-                foreach (var trunk in new[] { 0, 1, 16 })
-                    AssertColours(parts[trunk], PinguTexture.Body, PinguTexture.Belly);
+                // The belly patch is only on the lower part of the trunk.
+                AssertColours(parts[1], PinguTexture.Body, PinguTexture.Belly);
                 foreach (var foot in new[] { 4, 7 })
                     AssertColours(parts[foot], PinguTexture.BeakAndFeet);
-                foreach (var limb in new[] { 2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15 })
+                foreach (var limb in new[] { 0, 2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16 })
                     AssertColours(parts[limb], PinguTexture.Body);
                 AssertColours(parts[8],
                     PinguTexture.Body, PinguTexture.LeftEye, PinguTexture.RightEye, PinguTexture.BeakAndFeet);

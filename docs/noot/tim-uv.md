@@ -67,6 +67,6 @@ draw from there.
 | Part | Dog `EM020` | Old zombie `EM010` | Old zombie, `--page 1` | New zombie, any page |
 |---|---|---|---|---|
 | Head | body `#080000`, beak `#FF6300` | same | `#FFFFFF` | same as the dog |
-| Trunk | body `#080000`, belly `#FFFFFF` | same | `#FFFFFF` | same as the dog |
+| Trunk | body `#080000`, belly `#FFFFFF` | same | `#FFFFFF` | same as the dog, but white only on the bone that has the belly patch |
 | Feet | `#FF6300` | same | `#FFFFFF` | same as the dog |
 | Limbs | body `#080000` | same | `#FFFFFF` | same as the dog |

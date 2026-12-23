@@ -134,9 +134,10 @@ public sealed class Shape(IEnumerable<Face> faces)
     }
 
     /// <summary>Keeps what is between two planes across an axis (0 = X, 1 = Y, 2 = Z), closing the cuts.</summary>
-    public Shape Slice(int axis, float min, float max) => Cut(axis, min, 1).Cut(axis, max, -1);
+    /// <param name="cap">The point of the TIM that colours the closed cuts.</param>
+    public Shape Slice(int axis, float min, float max, Vector2 cap) => Cut(axis, min, 1, cap).Cut(axis, max, -1, cap);
 
-    private Shape Cut(int axis, float plane, int side)
+    private Shape Cut(int axis, float plane, int side, Vector2 cap)
     {
         float Distance(Corner c) => (c.Position[axis] - plane) * side;
 
@@ -182,9 +183,9 @@ public sealed class Shape(IEnumerable<Face> faces)
             {
                 faces.Add(source with
                 {
-                    A = end with { Normal = normal },
-                    B = start with { Normal = normal },
-                    C = new Corner(centre, normal, start.Uv)
+                    A = end with { Normal = normal, Uv = cap },
+                    B = start with { Normal = normal, Uv = cap },
+                    C = new Corner(centre, normal, cap)
                 });
             }
         }

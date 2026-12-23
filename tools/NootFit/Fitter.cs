@@ -148,7 +148,8 @@ public static class Fitter
                 var slice = fitted.Slice(
                     axis,
                     box.Min[axis] <= first ? float.MinValue : box.Min[axis],
-                    box.Max[axis] >= last ? float.MaxValue : box.Max[axis]);
+                    box.Max[axis] >= last ? float.MaxValue : box.Max[axis],
+                    pingu.Limb.Faces[0].A.Uv);
                 figure[bone] = slice.Faces.Count == 0 ? pingu.Limb.FitTo(box) : slice;
             }
         }
@@ -178,27 +179,31 @@ public static class Fitter
             max[axis] = reach.Max[axis];
             Drape(wing.FitTo(new Box(min, max)), arm, axis);
         }
-        foreach (var bone in plan.Legs.Concat(plan.Other))
+        Shape Limb(Box box)
         {
-            var box = boxOf(bone);
             Func<Vector3, Vector3> turn = LongestAxis(box.Size) switch
             {
                 0 => StandUp,
                 2 => PointWing(2, true),
                 _ => v => v
             };
-            figure[bone] = pingu.Limb.Rotate(turn).FitTo(box);
+            return pingu.Limb.Rotate(turn).FitTo(box);
         }
+        foreach (var bone in plan.Legs.Concat(plan.Other))
+            figure[bone] = Limb(boxOf(bone));
         foreach (var bone in plan.Feet)
         {
             var box = boxOf(bone);
             var side = box.Centre.Z > trunk.Centre.Z ? 1 : 0;
             var foot = pingu.Feet[side].Rotate(StandUp);
             var sole = new Vector3(foot.Bounds.Centre.X, foot.Bounds.Max.Y, foot.Bounds.Centre.Z);
-            figure[bone] = foot
+            foot = foot
                 .Move(-sole)
                 .Scale(stretch)
                 .Move(new Vector3(box.Centre.X, box.Max.Y, box.Centre.Z));
+            // The bone can be a whole leg, so show the rest of it above the foot.
+            var ankle = box.Max with { Y = foot.Bounds.Centre.Y };
+            figure[bone] = box.Size.Y > foot.Bounds.Size.Y * 2 ? Shape.Join(Limb(new Box(box.Min, ankle)), foot) : foot;
         }
         return (figure, new FitScale(uniform, stretch.X, stretch.Z));
     }
