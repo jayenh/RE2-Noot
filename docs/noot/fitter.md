@@ -54,8 +54,9 @@ The output always has a mesh. This matters because BioRand treats a zero-length 
 | Texture | The target's width, height and palettes | Read from the TIM beside the target, or else the inventory |
 
 The game's real mesh limits are not documented, so the first three are only known to be safe.
-The Pingu mesh uses just the left half and first palette of its TIM, so the rest is cut off
-for targets with a smaller TIM.
+The Pingu mesh uses just the left half and first palette of its TIM. Those are repeated to
+fill the target's size and palettes: see [Pingu's texture](tim-uv.md), which also covers the
+`--audit` command that reports the colours each part samples.
 
 ## Known gaps
 

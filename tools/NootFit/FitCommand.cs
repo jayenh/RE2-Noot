@@ -8,7 +8,8 @@ namespace NootFit;
 public static class FitCommand
 {
     private const string Usage =
-        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex>";
+        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex>\n" +
+        "       NootFit --audit <EMD> --tim <TIM> [--page <number>]";
 
     public static int Run(string[] args)
     {
@@ -16,6 +17,8 @@ public static class FitCommand
         var options = new Dictionary<string, string>();
         for (var i = 0; i + 1 < args.Length; i += 2)
             options[args[i]] = args[i + 1];
+        if (options.ContainsKey("--audit"))
+            return RunAudit(args, options);
         if (args.Length != names.Length * 2 || !names.All(options.ContainsKey) || !TryParseId(options["--id"], out var id))
         {
             Console.Error.WriteLine(Usage);
@@ -25,6 +28,40 @@ public static class FitCommand
         try
         {
             Run(options["--pingu"], options["--pingu-tim"], options["--target"], options["--out"], id);
+            return 0;
+        }
+        catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+            return 1;
+        }
+    }
+
+    private static int RunAudit(string[] args, Dictionary<string, string> options)
+    {
+        int? page = null;
+        if (options.TryGetValue("--page", out var text))
+            page = int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : -1;
+        if (!options.ContainsKey("--tim") || page is < 0 or > 15 || args.Length != (page == null ? 4 : 6))
+        {
+            Console.Error.WriteLine(Usage);
+            return 1;
+        }
+
+        try
+        {
+            var tim = new TimImage(File.ReadAllBytes(options["--tim"]), options["--tim"]);
+            Console.WriteLine($"TIM: {tim.Width} x {tim.Height}, {tim.BitsPerPixel} bits per pixel, {tim.Palettes} palettes");
+            // The PC game's models have a palette for each page.
+            foreach (var part in TextureAudit.Read(Fitter.ReadEmd(options["--audit"]).Md1, tim, page, page))
+            {
+                Console.WriteLine(
+                    $"part {part.Part,2}: U {part.MinU}-{part.MaxU}, V {part.MinV}-{part.MaxV}, " +
+                    $"page {string.Join("+", part.Pages)}, palette {string.Join("+", part.Palettes)}, " +
+                    $"average {part.Total?.Average.ToString() ?? "none"}" +
+                    string.Concat(part.Regions.Select(x => $", {x.Key.Name} {x.Value.Average}")) +
+                    (part.Outside == 0 ? "" : $", {part.Outside} texels outside the TIM"));
+            }
             return 0;
         }
         catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
