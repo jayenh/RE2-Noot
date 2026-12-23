@@ -5,6 +5,9 @@ using NootInventory;
 
 namespace NootFit;
 
+/// <summary>The scale of Pingu's height, and of his depth (X) and width (Z).</summary>
+public readonly record struct FitScale(float Uniform, float Depth, float Width);
+
 /// <summary>Replaces the mesh of a creature EMD with Pingu, keeping every other section.</summary>
 public static class Fitter
 {
@@ -14,8 +17,8 @@ public static class Fitter
     public const int MaxVertices = 6006;
     public const int MaxPolygons = 4893;
 
-    /// <summary>How far each side of the finished figure may be from the wanted size.</summary>
-    public const float SizeTolerance = 0.01f;
+    /// <summary>The most that Pingu's width or depth is stretched beyond the scale of his height.</summary>
+    public const float MaxWidthStretch = 1.3f;
 
     // Md1.Builder keeps the offsets within each kind of mesh data in 16 bits.
     private const int MaxSectionBytes = ushort.MaxValue;
@@ -37,8 +40,11 @@ public static class Fitter
         throw new FitException($"{path} is not an RE2 EMD.");
     }
 
-    /// <summary>Puts Pingu on the target's bones, with an overall extent of <paramref name="size"/>.</summary>
-    public static void Fit(PinguModel pingu, EmdFile target, BoundingSize size)
+    /// <summary>
+    /// Puts Pingu on the target's bones, as tall as <paramref name="size"/> and no thinner than
+    /// Pingu is. The feet are on the floor of the target's unposed figure.
+    /// </summary>
+    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size)
     {
         var emr = Enumerable.Range(0, 3)
             .Select(target.GetEmr)
@@ -61,12 +67,19 @@ public static class Fitter
             .Select(x => x.Positions.Count == 0 ? (Box?)null : Box.Around(x.Positions.Select(Shape.ToVector)))
             .ToArray();
 
-        var plan = BodyPlan.Create(parents, joints.Select((joint, i) => oldBoxes[i]?.Offset(joint)).ToArray());
-        var figure = Assemble(pingu, plan, bone => oldBoxes[bone]!.Value.Offset(joints[bone]));
+        var boxes = joints.Select((joint, i) => oldBoxes[i]?.Offset(joint)).ToArray();
+        var plan = BodyPlan.Create(parents, boxes);
+        var floor = Box.Around(boxes.OfType<Box>()).Max.Y;
+        var (figure, scale) = Assemble(pingu, plan, bone => boxes[bone]!.Value, size, floor);
+
+        // Keep wings and limbs from reaching past the top of the figure or through the floor,
+        // then stand it on the floor, in case nothing reaches it (a creature with no legs).
+        foreach (var bone in figure.Keys)
+            figure[bone] = figure[bone].ClampHeight(floor - size.Y, floor);
+        var drop = new Vector3(0, floor - figure.Values.Max(x => x.Bounds.Max.Y), 0);
         var segments = Enumerable.Range(0, boneCount)
-            .Select(i => figure.TryGetValue(i, out var shape) ? shape.Move(-joints[i]) : pingu.Speck)
+            .Select(i => figure.TryGetValue(i, out var shape) ? shape.Move(drop - joints[i]) : pingu.Speck)
             .ToArray();
-        var scale = ScaleToSize(segments, joints, size);
 
         var visible = figure.Keys.Order().ToArray();
         Shape ShapeFor(int part)
@@ -78,7 +91,7 @@ public static class Fitter
                     return pingu.Speck;
                 part = visible.MinBy(x => Difference(oldBoxes[x]!.Value, box));
             }
-            return figure.ContainsKey(part) ? segments[part].Scale(scale) : segments[part];
+            return segments[part];
         }
 
         var mesh = new Md1.Builder();
@@ -86,24 +99,17 @@ public static class Fitter
             mesh.Parts.Add(ShapeFor(i).ToPart(MorphVertices(target, oldParts, i, boneCount)));
         CheckLimits(mesh);
         target.Md1 = mesh.ToMesh();
+        return scale;
     }
 
-    /// <summary>Places the pieces of Pingu over the target's own parts. The result is by bone.</summary>
-    private static Dictionary<int, Shape> Assemble(PinguModel pingu, BodyPlan plan, Func<int, Box> boxOf)
+    /// <summary>
+    /// Places the pieces of Pingu over the target's own parts. The result is by bone. His head,
+    /// body, wings and feet all have one scale, so that he keeps his own proportions.
+    /// </summary>
+    private static (Dictionary<int, Shape>, FitScale) Assemble(
+        PinguModel pingu, BodyPlan plan, Func<int, Box> boxOf, BoundingSize size, float floor)
     {
         var figure = new Dictionary<int, Shape>();
-
-        // Stretches a piece over several bones, then gives each the slice that covers it.
-        void Drape(Shape piece, IReadOnlyList<int> bones, int axis)
-        {
-            var fitted = piece.FitTo(Box.Around(bones.Select(boxOf)));
-            foreach (var bone in bones)
-            {
-                var box = boxOf(bone);
-                var slice = fitted.Slice(axis, box.Min[axis], box.Max[axis]);
-                figure[bone] = slice.Faces.Count == 0 ? pingu.Limb.FitTo(box) : slice;
-            }
-        }
 
         var trunk = Box.Around(plan.Torso.Select(boxOf));
         var upright = trunk.Size.Y >= trunk.Size.X;
@@ -111,26 +117,51 @@ public static class Fitter
         var skull = pingu.Skull;
         var neck = new Vector3(skull.Centre.X, skull.Max.Y, skull.Centre.Z);
 
+        // The whole of Pingu, as he would stand (or lie) on his own.
         var body = Pose(pingu.Torso);
-        if (plan.Head == -1)
+        var head = pingu.Head;
+        if (upright)
+            head = head.Move(new Vector3(body.Bounds.Centre.X, body.Bounds.Min.Y, body.Bounds.Centre.Z) - neck);
+        var whole = Shape.Join([body, head, .. pingu.Wings.Concat(pingu.Feet).Select(Pose)]);
+        var natural = whole.Bounds;
+
+        var uniform = size.Y / natural.Size.Y;
+        float Widen(float wanted, float own) =>
+            Math.Clamp(wanted / (own * uniform), 1, MaxWidthStretch) * uniform;
+        var stretch = new Vector3(Widen(size.X, natural.Size.X), uniform, Widen(size.Z, natural.Size.Z));
+
+        // Scales a piece, keeping its height above the floor and centring it over a box.
+        Shape Stand(Shape piece, Vector3 centre, Box over) => piece
+            .Move(-new Vector3(centre.X, natural.Max.Y, centre.Z))
+            .Scale(stretch)
+            .Move(new Vector3(over.Centre.X, floor, over.Centre.Z));
+
+        // Gives each of several bones the slice of a piece that covers it.
+        void Drape(Shape fitted, IReadOnlyList<int> bones, int axis)
         {
-            // Nothing to put the head on, so the trunk shows all of Pingu, looking forward.
-            var top = new Vector3(body.Bounds.Centre.X, body.Bounds.Min.Y, body.Bounds.Centre.Z);
-            body = Shape.Join([
-                body, upright ? pingu.Head.Move(top - neck) : pingu.Head,
-                .. pingu.Wings.Concat(pingu.Feet).Select(Pose)]);
+            var first = bones.Min(x => boxOf(x).Min[axis]);
+            var last = bones.Max(x => boxOf(x).Max[axis]);
+            foreach (var bone in bones)
+            {
+                var box = boxOf(bone);
+                // The piece can be larger than the bones, so the end ones take what is left over.
+                var slice = fitted.Slice(
+                    axis,
+                    box.Min[axis] <= first ? float.MinValue : box.Min[axis],
+                    box.Max[axis] >= last ? float.MaxValue : box.Max[axis]);
+                figure[bone] = slice.Faces.Count == 0 ? pingu.Limb.FitTo(box) : slice;
+            }
         }
-        Drape(body, plan.Torso, upright ? 1 : 0);
+
+        // With nothing to put the head on, the trunk shows all of Pingu, looking forward.
+        Drape(
+            plan.Head == -1 ? Stand(whole, body.Bounds.Centre, trunk) : Stand(body, body.Bounds.Centre, trunk),
+            plan.Torso, upright ? 1 : 0);
 
         if (plan.Head != -1)
         {
-            // Scaled evenly to stay round, and resting where the old head did.
-            var box = boxOf(plan.Head);
-            var scale = MathF.Max(box.Size.Y / skull.Size.Y, MathF.Cbrt(box.Volume / skull.Volume));
-            figure[plan.Head] = pingu.Head
-                .Move(-neck)
-                .Scale(new Vector3(scale))
-                .Move(new Vector3(box.Centre.X, box.Max.Y, box.Centre.Z));
+            var centre = upright ? head.Bounds.Centre with { X = body.Bounds.Centre.X } : head.Bounds.Centre;
+            figure[plan.Head] = Stand(head, centre, boxOf(plan.Head));
         }
 
         foreach (var arm in plan.Arms)
@@ -139,7 +170,13 @@ public static class Fitter
             var side = reach.Centre.Z > trunk.Centre.Z ? 1 : 0;
             var axis = LongestAxis(reach.Size);
             var outward = reach.Centre[axis] >= trunk.Centre[axis];
-            Drape(pingu.Wings[side].Rotate(PointWing(axis, outward)), arm, axis);
+            var wing = pingu.Wings[side].Rotate(PointWing(axis, outward));
+            // As long as the arm, so that it follows the animations, but as thick as Pingu's.
+            var half = wing.Bounds.Size * stretch / 2;
+            var (min, max) = (reach.Centre - half, reach.Centre + half);
+            min[axis] = reach.Min[axis];
+            max[axis] = reach.Max[axis];
+            Drape(wing.FitTo(new Box(min, max)), arm, axis);
         }
         foreach (var bone in plan.Legs.Concat(plan.Other))
         {
@@ -154,10 +191,16 @@ public static class Fitter
         }
         foreach (var bone in plan.Feet)
         {
-            var side = boxOf(bone).Centre.Z > trunk.Centre.Z ? 1 : 0;
-            figure[bone] = pingu.Feet[side].Rotate(StandUp).FitTo(boxOf(bone));
+            var box = boxOf(bone);
+            var side = box.Centre.Z > trunk.Centre.Z ? 1 : 0;
+            var foot = pingu.Feet[side].Rotate(StandUp);
+            var sole = new Vector3(foot.Bounds.Centre.X, foot.Bounds.Max.Y, foot.Bounds.Centre.Z);
+            figure[bone] = foot
+                .Move(-sole)
+                .Scale(stretch)
+                .Move(new Vector3(box.Centre.X, box.Max.Y, box.Centre.Z));
         }
-        return figure;
+        return (figure, new FitScale(uniform, stretch.X, stretch.Z));
     }
 
     /// <summary>Turns something lying on its front (head to +X) upright (head to -Y).</summary>
@@ -181,43 +224,6 @@ public static class Fitter
     {
         var d = Vector3.Abs(a.Min - b.Min) + Vector3.Abs(a.Max - b.Max);
         return d.X + d.Y + d.Z;
-    }
-
-    /// <summary>Finds how much to stretch every segment about its joint for the figure to have this size.</summary>
-    private static Vector3 ScaleToSize(Shape[] segments, Vector3[] joints, BoundingSize size)
-    {
-        var boxes = segments.Select(x => x.Bounds).ToArray();
-        var wanted = new Vector3(size.X, size.Y, size.Z);
-        var result = Vector3.One;
-        for (var axis = 0; axis < 3; axis++)
-        {
-            float Extent(float scale) =>
-                boxes.Select((box, i) => joints[i][axis] + box.Max[axis] * scale).Max() -
-                boxes.Select((box, i) => joints[i][axis] + box.Min[axis] * scale).Min();
-
-            // Leave a figure that is already close alone. Otherwise the specks on unused bones
-            // could make the size of a creature with nothing on its outer bones unreachable.
-            if (MathF.Abs(Extent(1) - wanted[axis]) <= wanted[axis] * SizeTolerance)
-                continue;
-
-            var (low, high) = (0.1f, 10f);
-            if (Extent(low) > wanted[axis] || Extent(high) < wanted[axis])
-            {
-                throw new FitException(
-                    $"Pingu cannot be stretched over this skeleton to the size {size.X} x {size.Y} x {size.Z}. " +
-                    "That size is from the inventory: check that --id is the target's ID and that the skeletons match.");
-            }
-            for (var i = 0; i < 30; i++)
-            {
-                var half = (low + high) / 2;
-                if (Extent(half) < wanted[axis])
-                    low = half;
-                else
-                    high = half;
-            }
-            result[axis] = high;
-        }
-        return result;
     }
 
     /// <summary>

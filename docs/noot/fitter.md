@@ -20,17 +20,25 @@ Run it from inside the repository, as it reads `docs/noot/enemy-inventory.json`.
    - the trunk is the large central part nearest the root;
    - the head is the high, forward central part that has no limbs;
    - off-centre runs of bones are legs if they reach the ground, otherwise arms.
-3. **Dress each bone.** Pieces are placed over the old mesh and stored relative to the joint:
-   - the torso and wings are stretched over all the bones they cover, then sliced per bone,
-     with the cuts closed;
-   - the head is scaled evenly, so it stays round until step 4;
-   - feet go on the lowest bone of each leg;
-   - other limb and tail bones get a plain body-coloured shape;
+3. **Choose one scale.** The uniform scale makes Pingu, as he stands on his own, as tall as the
+   target's unposed figure. Depth (X) and width (Z) may be stretched further to suit a wider
+   target, by at most `Fitter.MaxWidthStretch` (1.3) times that scale, and are never scaled
+   by less. A crawling target gets a Pingu lying on his front, sized by the same rule.
+4. **Dress each bone.** Pieces are placed around the target's joints and stored relative to them:
+   - the torso has Pingu's own size at the scale above, centred on the trunk bones and sliced
+     between them, with the cuts closed. The end bones take whatever reaches past the trunk;
+   - the head has the same scale, at Pingu's own height above the floor;
+   - wings are as long as the arms they cover, so they follow the animations, and otherwise
+     keep the scale above;
+   - feet have the same scale and stand where the lowest bone of each leg did;
+   - other limb and tail bones get a plain body-coloured shape the size of the old mesh;
    - bones that were as good as empty, and anything attached to the head (such as a jaw or
      tongue), get the 7-unit speck the Pingu dog uses for its own unused bones.
-4. **Match the size.** Every segment is stretched about its joint, separately on X, Y and Z,
-   until the figure is within 1% of the inventory's size for that ID. If the ID has no
-   inventory model, the target is measured instead.
+
+   Anything reaching above the figure's height or below its floor is flattened to it, and the
+   lowest point is put on the target's floor. The height and width come from the inventory's size
+   for the ID, or from the target if the ID has no inventory model. The floor always comes from
+   the target.
 5. **Fill the spare parts.** Some creatures have mesh parts beyond their last bone, which the
    game swaps in (a zombie has two). Each copies the bone it most resembles, so the number of
    parts does not change.
@@ -61,9 +69,9 @@ fill the target's size and palettes: see [Pingu's texture](tim-uv.md), which als
 ## Known gaps
 
 - Output has been checked by reading it back and by rendering it unposed, not in the game.
+- Pingu keeps his shape rather than the target's, so thin arms and legs can be hidden inside
+  his body, and a long or wide creature can reach well past it.
 - Zombies, lickers and Tyrant 1 come out best. The dog has a gap at the neck. Creatures of other shapes convert,
   but may need work: the spider and ivy, for example, are not good likenesses.
-- These Christmas models are refused:
-  - `Mutant Santa 5/em036` (0x36) needs 906 vertices in one part, because of its morph data.
-  - `Tinsel/EM023` and `Zombies.Special/EM011` have a different shape from the model the
-    inventory measured for their ID, and cannot be stretched to its size.
+- `Mutant Santa 5/em036` (0x36) is refused: it needs more than 872 vertices in one part,
+  because of its morph data. `tools/NootBoss` fits it with less detail.
