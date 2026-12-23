@@ -62,6 +62,22 @@ public class CliOptionsTests
     {
         Assert.Throws<CliUsageException>(() => CliOptions.Parse(["-o", "/out", "-c", "settings.json"]));
     }
+
+    [Fact]
+    public void NootFlag_SetsNootNootMode()
+    {
+        var options = CliOptions.Parse(["-o", "/out", "--noot"]);
+
+        Assert.True(options.NootNootMode);
+    }
+
+    [Fact]
+    public void NootFlag_IsOffWhenOmitted()
+    {
+        var options = CliOptions.Parse(["-o", "/out", "-s", "12345"]);
+
+        Assert.False(options.NootNootMode);
+    }
 }
 
 public class SeedResolverTests

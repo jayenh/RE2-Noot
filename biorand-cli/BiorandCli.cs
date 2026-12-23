@@ -49,6 +49,8 @@ internal sealed class BiorandCli
         var settingsPath = RandoAppSettings.GetSettingsPath();
         var settings = LoadSettings(settingsPath, _err, out var canSaveSettings);
         var (config, game) = SeedResolver.Resolve(options.Seed, settings);
+        if (options.NootNootMode)
+            config.NootNootMode = true;
 
         var mode = game == CliGame.Cv && !settings.GenerateCvPcMod
             ? OutputMode.CvPs2Iso
