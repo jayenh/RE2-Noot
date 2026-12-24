@@ -20,7 +20,7 @@ public sealed class NootEmdStructureTests
     /// An EMD of two bones and two mesh parts of three vertices and one triangle. The second
     /// part morphs, and there is one animation of one frame.
     /// </summary>
-    private static byte[] Emd()
+    internal static byte[] Emd()
     {
         // Mask, bone positions (at 28, 12 bytes), then positions (at 40, 20 bytes, 2 sets).
         var morph = Bytes(2, 28, 12, 40, 20, 1, 0).Concat(new byte[12 + 40]).ToArray();
@@ -65,7 +65,7 @@ public sealed class NootEmdStructureTests
         Assert.Single(EmdStructure.Validate(data), x =>
             x.Check == check && x.Section == section && x.Severity == Severity.Error);
 
-    private static string Repository(params string[] path)
+    internal static string Repository(params string[] path)
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null && !File.Exists(Path.Combine(dir.FullName, "biorand.sln")))
