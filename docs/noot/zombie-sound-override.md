@@ -17,8 +17,10 @@ normal zombie sounds.
 
 The override is `OverrideZombieSoundBanks` in
 [`Re2Randomiser.cs`](../../IntelOrca.Biohazard.BioRand/RE2/Re2Randomiser.cs). It is called from
-`RandomizeEnemySkins`, which runs during generation only for RE2 when `NootNootMode` or
-`RandomEnemySkins` is on, and only after the enemy randomiser has finished.
+`RandomizeEnemySkins`, the enemy skin step of generation, which for RE2 runs when
+`RandomEnemySkins`, `NootNootMode` or `NootNootBosses` is on. The override itself runs only with
+`NootNootMode` on. The step comes after the enemy randomiser has changed its rooms (when Random
+Enemies is on), so the override covers both changed and unchanged rooms.
 
 For each `SceEmSet` opcode in every room (`gameData.Rdts`):
 
@@ -38,8 +40,8 @@ The bank for each zombie type:
 
 Nothing changes with Noot Noot mode off.
 
-The override runs after the existing swap of bank 5 to bank 9, so any zombie in bank 5 also ends
-up in bank 9.
+The override runs after the existing swap of bank 5 to bank 9. A zombie that was in bank 5 is
+therefore also set to the bank for its type, which is not always 9.
 
 ## Checking the bank in a room
 
