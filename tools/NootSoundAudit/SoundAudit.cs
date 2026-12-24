@@ -51,7 +51,7 @@ public sealed record SoundAudit(
         [0x27, 0x28, 0x2A, 0x2B, 0x2C, 0x30, 0x31, 0x32, 0x33, 0x34, 0x36, 0x37];
 
     // The banks Re2EnemyHelper.SetEnemy gives bosses.
-    private static readonly Dictionary<int, int> BossBanks = new()
+    internal static readonly Dictionary<int, int> BossBanks = new()
     {
         [0x27] = 20,
         [0x28] = 21,
