@@ -4,21 +4,41 @@
 (`enemy06_0.wav` to `enemy06_11.wav` in `[XMAS] Pingu`). The randomiser writes each file into
 slot `i` of `enemyNN.sap`.
 
-`tools/noot/sound-map.json` holds the clip for every slot and the saps for every folder. To
-change a clip, edit it and run `tools/noot/build-sounds.sh` (needs Python) or
+`tools/noot/sound-map.json` holds the clip and role for each slot listed in the tables below, and
+the saps for every folder. The build fills in the other slots of some saps, see below. To change
+a clip, edit `sound-map.json` and run `tools/noot/build-sounds.sh` (needs Python) or
 `tools/noot/build-sounds.ps1`, then commit the files.
 
 ## How saps and slots were chosen
 
 - An ID's sap is the one from `GetEnemySapNumber`. Where that returns 0, it is every sap
   replaced by the Christmas skins of that ID.
-- A sap's slots are the ones those skins replace. The game may have more, but the randomiser
-  fails on a slot that does not exist, so no others are written.
-- Nothing in the repository says what any slot is for, including the dog's, so every role is
-  `unknown` and slot `i` uses clip `i` modulo 12. Nobody has listened to the result in the game.
+- Every slot of each non-boss creature's sap is filled. `tools/noot/creature-sound-banks.json`
+  gives each sap's slot count, and the build writes every slot the map leaves out. The
+  bank-to-sap table is in [creature-saps.md](creature-saps.md), and the folders are in
+  [creature-sound-coverage.md](creature-sound-coverage.md).
+- A slot the game's sap does not have is skipped and logged, for example
+  `Skipping sounds beyond the 6 slots of enemy06.sap`. So a slot count that is too high does no
+  harm, and a count that is too low leaves the game's own noises in the higher slots.
+- Nothing in the repository says what any slot is for, including the dog's: the groan, hurt and
+  death roles are unknown. So every role is `unknown` and slot `i` uses clip `i` modulo 12. Clips
+  may therefore play for the wrong action. Nobody has listened to the result in the game.
 
 Zombie folders also get every slot of every sap in `tools/noot/zombie-sap-slots.json`, including
 Brad's `enemy37`; see [zombie-sound-coverage.md](zombie-sound-coverage.md).
+
+## Checking coverage
+
+`biorand-cli.Tests/NootCreatureSapCoverageTests.cs` fails if a `[NOOT]` non-boss creature can
+still make a normal noise, because one of its sap's slots is not replaced. Run it with:
+
+```bash
+dotnet test biorand-cli.Tests/biorand-cli.Tests.csproj -c Release --filter NootCreatureSapCoverageTests
+```
+
+To check the slot counts against your own game install, run `tools/NootSoundAudit` with
+`--game-dir`. Its setup and the report format are in [sound-audit.md](sound-audit.md). Its
+Creature sound banks table lists any slot that is missing.
 
 ## Arms and Alligator
 
