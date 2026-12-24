@@ -1,7 +1,8 @@
 # Boss sound banks and saps
 
 Which `enemyNN.sap` each boss is taken to use, so `[NOOT]` skins can replace its noises. The
-numbers come from `GetEnemySapNumber`. No `.wav` files have been added for this.
+numbers come from `GetEnemySapNumber`. The `.wav` files are listed in
+[boss-sound-files.md](boss-sound-files.md).
 
 **Nothing here has been checked in the game.** Confidence means:
 
@@ -38,16 +39,13 @@ writes its `enemyNN_i.wav` files for the boss's number and ignores other saps. O
 runs without a `[NOOT]` skin behave as before. As for every skin, a slot the game's sap does
 not have is skipped and logged.
 
-## For the next task
+## Shared saps
 
-- Name a boss skin's files after the sap in the table. `[NOOT] Pingu Birkin 1` can fill only
-  `enemy19` this way; `enemy20` is left to the guess for Birkin 2.
-- A shared sap is written once: the first boss processed claims it, even if its skin has no
-  files for it. So while the guesses stand, Tyrant 2 and 3 add nothing when Tyrant 1 is also
-  skinned.
+A shared sap is written once: the first boss processed claims it. So while the guesses stand,
+Tyrant 2 and 3 add nothing when Tyrant 1 is also skinned. Their files are identical.
+`[NOOT] Pingu Birkin 1` changes `enemy19` only; `enemy20` is written by the Birkin 2 skin.
 
 ## Checking a guess
 
 Run the [sound audit](sound-audit.md) with `--game-dir`. Its Bosses table shows how many slots
-each sap has in your install. To test a number, listen to that boss in a `[NOOT]` seed once its
-sounds are added.
+each sap has in your install. To test a number, listen to that boss in a `[NOOT]` seed.
