@@ -74,7 +74,7 @@ public static partial class EmdCompare
     [GeneratedRegex("""^(xmas|noot)="([^"]*)"\r?$""", RegexOptions.Multiline)]
     private static partial Regex FolderLine();
 
-    [GeneratedRegex("""^fit \w+ "([^"]*)" ([0-9A-Fa-f]{2}) "([^"]*)"\r?$""", RegexOptions.Multiline)]
+    [GeneratedRegex("""^(?:fit \w+|christmas) "([^"]*)" ([0-9A-Fa-f]{2}) "([^"]*)"\r?$""", RegexOptions.Multiline)]
     private static partial Regex FitLine();
 
     [GeneratedRegex("""^fit (\w+) ([0-9A-Fa-f]{2}) "([^"]*)"(?: "[^"]*")?\r?$""", RegexOptions.Multiline)]

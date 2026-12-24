@@ -79,6 +79,9 @@ public class NootLikenessGateTests
                 var id = int.Parse(match.Groups[1].Value, NumberStyles.HexNumber);
                 if (gaps.Contains(id))
                     continue;
+                // The Birkin uses the Christmas mesh.
+                if (id is 0x30 or 0x31 or 0x33 or 0x34)
+                    continue;
 
                 var label = $"{Path.GetFileName(skin)} {name} (0x{id:X2})";
                 var timPath = Path.ChangeExtension(emdPath, ".TIM");
