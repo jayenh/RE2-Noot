@@ -12,6 +12,7 @@ namespace IntelOrca.Biohazard.BioRand
     public abstract class BaseRandomiser
     {
         private DataManager _dataManager;
+        private readonly List<string> _preGenerateLog = new List<string>();
 
         protected ReInstallConfig InstallConfig { get; }
         protected IBgCreator? BgCreator { get; }
@@ -298,25 +299,43 @@ namespace IntelOrca.Biohazard.BioRand
             using (progress.BeginTask(null, $"Warning: {message}")) { }
         }
 
-        private void PreGenerate(RandoConfig config)
+        internal void PreGenerate(RandoConfig config)
         {
+            _preGenerateLog.Clear();
+
             // Randomize player characters
             if (config.ChangePlayer)
             {
                 var rng = new Rng(config.Seed);
                 if (config.Player0 == 0)
-                {
-                    var length = GetPlayerCharacters(0).Length;
-                    if (length != 0)
-                        config.Player0 = (byte)(1 + rng.Next(0, length));
-                }
+                    config.Player0 = ChooseRandomPlayer(config, rng, 0);
                 if (config.Player1 == 0)
-                {
-                    var length = GetPlayerCharacters(1).Length;
-                    if (length != 0)
-                        config.Player1 = (byte)(1 + rng.Next(0, length));
-                }
+                    config.Player1 = ChooseRandomPlayer(config, rng, 1);
             }
+        }
+
+        private byte ChooseRandomPlayer(RandoConfig config, Rng rng, int player)
+        {
+            var names = GetPlayerCharacters(player);
+            if (names.Length == 0)
+                return 0;
+
+            var candidates = FilterPlayerCandidates(names, config.XmasOnlyRandomPlayer);
+            if (candidates.Length == 0)
+            {
+                _preGenerateLog.Add($"No [XMAS] characters for Player{player}, choosing from all characters");
+                candidates = names;
+            }
+
+            var chosen = candidates[rng.Next(0, candidates.Length)];
+            return (byte)(1 + Array.IndexOf(names, chosen));
+        }
+
+        internal static string[] FilterPlayerCandidates(string[] names, bool xmasOnly)
+        {
+            return xmasOnly
+                ? names.Where(x => x.StartsWith("[XMAS]", StringComparison.Ordinal)).ToArray()
+                : names;
         }
 
         public virtual void Generate(RandoConfig config, IRandoProgress progress, FileRepository fileRepository)
@@ -361,6 +380,8 @@ namespace IntelOrca.Biohazard.BioRand
             logger.WriteLine($"Seed: {config}");
             logger.WriteLine($"Player: {config.Player} {GetPlayerName(config.Player)}");
             logger.WriteLine($"Scenario: {GetScenarioName(config.Scenario)}");
+            foreach (var line in _preGenerateLog)
+                logger.WriteLine(line);
 
             try
             {
