@@ -125,7 +125,8 @@ public static class Fitter
                 shape = oldBoxes[i] is Box box ? boss.Spare(box, oldBoxes[plan.Body]!.Value) : pingu.Speck;
             else if (figure.TryGetValue(i, out var piece))
                 shape = piece.Move(-joints[i]);
-            var part = boss.ToPart(shape, MorphVertices(target, oldParts, i, joints.Length));
+            var part = boss.ToPart(shape, MorphVertices(target, oldParts, i, joints.Length),
+                i >= joints.Length ? shape.Bounds.Centre : null);
             if (quads)
                 QuadMerger.Merge(part);
             mesh.Parts.Add(part);

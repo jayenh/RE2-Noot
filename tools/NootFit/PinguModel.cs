@@ -22,6 +22,8 @@ public sealed class PinguModel
     public Shape[] Feet { get; }
     /// <summary>Body-coloured filler for limbs that Pingu does not have.</summary>
     public Shape Limb { get; }
+    /// <summary>A small body-coloured shape for the spare parts of a boss.</summary>
+    public Shape Filler { get; }
     /// <summary>The speck that the source model puts on bones it does not use.</summary>
     public Shape Speck { get; }
 
@@ -42,6 +44,7 @@ public sealed class PinguModel
         Wings = Sides(pieces.Where(x => x != torso));
         Feet = Sides(feet.Components());
         Limb = Shape.Ellipsoid(Wings[0].Faces[0]);
+        Filler = Shape.Octahedron(Wings[0].Faces[0]);
         Speck = speck;
     }
 
