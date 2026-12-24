@@ -31,6 +31,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Creature likeness results](likeness-creatures.md): render check scores and before and after renders
 - [Zombie likeness](likeness-zombies.md): render check results for the regenerated zombie skins
 - [Texture](tim-uv.md): Pingu's texture regions, and how to check the colours of a skin
+- [TIM check](tim-check.md): check that a skin's TIM sizes and palettes are consistent
 - [Zombie sound audit](sound-audit.md): find which zombie sounds the skins do not replace ([report](sound-audit-report.md))
 - [Room zombie sound bank audit](zombie-room-bank-audit.md): the sound banks the zombies of your game rooms use
 - [Zombie sound bank override](zombie-sound-override.md): how the mode sets zombie banks in every room, and how to check it in game
