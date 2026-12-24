@@ -285,6 +285,7 @@ namespace IntelOrca.Biohazard.BioRand
             using (SuspendEvents())
             {
                 chkPlayer.IsChecked = _config.ChangePlayer;
+                chkXmasOnlyRandomPlayer.IsChecked = _config.XmasOnlyRandomPlayer;
                 dropdownPlayer0.SelectedIndex = Math.Min(_config.Player0, dropdownPlayer0.Items.Count - 1);
                 dropdownPlayer1.SelectedIndex = Math.Min(_config.Player1, dropdownPlayer1.Items.Count - 1);
                 chkSwapCharacters.IsChecked = _config.SwapCharacters;
@@ -508,6 +509,7 @@ namespace IntelOrca.Biohazard.BioRand
         private void UpdateConfig()
         {
             _config.ChangePlayer = chkPlayer.IsChecked == true;
+            _config.XmasOnlyRandomPlayer = chkXmasOnlyRandomPlayer.IsChecked == true;
             _config.Player0 = (byte)dropdownPlayer0.SelectedIndex;
             _config.Player1 = (byte)dropdownPlayer1.SelectedIndex;
             _config.SwapCharacters = chkSwapCharacters.IsChecked == true;

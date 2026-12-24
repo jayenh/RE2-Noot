@@ -64,6 +64,28 @@ public sealed class MainWindowLayoutTests
         Assert.Equal("[XMAS] only", (string?)xmasOnly.Attribute("Content"));
     }
 
+    [Fact]
+    public void Xmas_only_random_player_checkbox_sits_under_player_dropdowns()
+    {
+        var root = XDocument.Load(GetMainWindowXamlPath()).Root!;
+
+        var checkBox = FindNamed(root, "chkXmasOnlyRandomPlayer");
+        Assert.Equal("[XMAS] only when Random", (string?)checkBox.Attribute("Content"));
+
+        // It must be in the Change Player Character group, after the Claire dropdown.
+        var group = checkBox.Ancestors().First(x => x.Name.LocalName == "CheckGroupBox");
+        Assert.Equal("chkPlayer", (string?)group.Attribute(Xaml + "Name"));
+
+        var siblings = checkBox.Parent!.Elements().ToList();
+        var claireIndex = siblings.FindIndex(x => (string?)x.Attribute(Xaml + "Name") == "dropdownPlayer1Container");
+        Assert.True(claireIndex >= 0);
+        Assert.Equal(claireIndex + 1, siblings.IndexOf(checkBox));
+
+        // It is never hidden or disabled by default.
+        Assert.Null(checkBox.Attribute("Visibility"));
+        Assert.Null(checkBox.Attribute("IsEnabled"));
+    }
+
     private static XElement FindNamed(XElement scope, string name)
     {
         return scope.Descendants()
