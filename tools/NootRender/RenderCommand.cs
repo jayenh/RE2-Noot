@@ -11,13 +11,16 @@ public static class RenderCommand
         "Usage: NootRender --skin <skin folder> --out <directory> [--morph <part>]\n" +
         "       NootRender --coverage <skin folder> [--pingu-tim <TIM>]\n" +
         "       NootRender --coverage-bosses <emd directory> [--pingu-tim <TIM>]\n" +
-        "       NootRender --validate-bosses [--out <file>]";
+        "       NootRender --validate-bosses [--out <file>]\n" +
+        "       NootRender --birkin-repaint [--out <directory>]";
     public const string ReportFileName = "report.txt";
 
     public static int Run(string[] args)
     {
         if (args.Length > 0 && args[0] == "--validate-bosses")
             return RunValidation(args);
+        if (args.Length > 0 && args[0] == "--birkin-repaint")
+            return RunBirkinRepaint(args);
         var options = new Dictionary<string, string>();
         for (var i = 0; i + 1 < args.Length; i += 2)
             options[args[i]] = args[i + 1];
@@ -52,6 +55,27 @@ public static class RenderCommand
         try
         {
             return BossReport.Run(FindRepository(), args.Length == 3 ? args[2] : null, Console.Out);
+        }
+        catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+            return 1;
+        }
+    }
+
+    private static int RunBirkinRepaint(string[] args)
+    {
+        if (args is not ([_] or [_, "--out", _]))
+        {
+            Console.Error.WriteLine(Usage);
+            return 1;
+        }
+
+        try
+        {
+            var repository = FindRepository();
+            BirkinRepaint.Run(repository, args.Length == 3 ? args[2] : Path.Combine(repository, BirkinRepaint.ImageDirectory));
+            return 0;
         }
         catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException or InvalidDataException)
         {
