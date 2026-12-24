@@ -542,7 +542,7 @@
     {
       "id": "0x20",
       "name": "ZOMBIE DOG",
-      "sapNumber": 0,
+      "sapNumber": 6,
       "skeletonGroup": "G02",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Reindeer/EM020.EMD",
@@ -593,7 +593,7 @@
     {
       "id": "0x21",
       "name": "CROW",
-      "sapNumber": 0,
+      "sapNumber": 7,
       "skeletonGroup": "G03",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Robin/em021.EMD",
@@ -686,7 +686,7 @@
     {
       "id": "0x23",
       "name": "ALLIGATOR",
-      "sapNumber": 0,
+      "sapNumber": 17,
       "skeletonGroup": "G05",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Pigs In Blankets/EM023.EMD",
@@ -793,7 +793,7 @@
     {
       "id": "0x25",
       "name": "SPIDER",
-      "sapNumber": 0,
+      "sapNumber": 11,
       "skeletonGroup": "G06",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Turkey/EM025.EMD",
@@ -842,7 +842,7 @@
     {
       "id": "0x26",
       "name": "BABY SPIDER",
-      "sapNumber": 0,
+      "sapNumber": 11,
       "skeletonGroup": null,
       "model": null,
       "otherSources": []
@@ -941,7 +941,7 @@
     {
       "id": "0x29",
       "name": "COCKROACH",
-      "sapNumber": 0,
+      "sapNumber": 10,
       "skeletonGroup": null,
       "model": null,
       "otherSources": []
@@ -1084,7 +1084,7 @@
     {
       "id": "0x2D",
       "name": "ZOMBIE ARMS",
-      "sapNumber": 0,
+      "sapNumber": 15,
       "skeletonGroup": "G12",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Arms/EM02D.EMD",
@@ -1188,7 +1188,7 @@
     {
       "id": "0x2F",
       "name": "VINES",
-      "sapNumber": 0,
+      "sapNumber": 14,
       "skeletonGroup": "G14",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Elf 1/EM02F.EMD",
@@ -1574,7 +1574,7 @@
     {
       "id": "0x3A",
       "name": "GIANT MOTH",
-      "sapNumber": 0,
+      "sapNumber": 18,
       "skeletonGroup": "G21",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Fairy/EM03A.EMD",

@@ -3,15 +3,15 @@
     { "bank": 12, "ids": [32], "saps": [6] },
     { "bank": 13, "ids": [33], "saps": [7] },
     { "bank": 14, "ids": [36], "saps": [8] },
-    { "bank": 15, "ids": [41], "saps": [] },
-    { "bank": 16, "ids": [37, 38], "saps": [11] },
-    { "bank": 17, "ids": [45], "saps": [] },
+    { "bank": 15, "ids": [41], "saps": [10], "unconfirmed": [41] },
+    { "bank": 16, "ids": [37, 38], "saps": [11], "unconfirmed": [38] },
+    { "bank": 17, "ids": [45], "saps": [15], "unconfirmed": [45] },
     { "bank": 19, "ids": [46], "saps": [13] },
     { "bank": 23, "ids": [58], "saps": [18] },
     { "bank": 48, "ids": [57], "saps": [13] },
     { "bank": 51, "ids": [34], "saps": [9] },
-    { "bank": null, "ids": [35], "saps": [] },
-    { "bank": null, "ids": [47], "saps": [13, 14] }
+    { "bank": null, "ids": [35], "saps": [17], "unconfirmed": [35] },
+    { "bank": null, "ids": [47], "saps": [14], "unconfirmed": [47] }
   ],
   "saps": {
     "enemy06": { "slots": 12, "source": "unconfirmed: highest datapack slot + 1" },

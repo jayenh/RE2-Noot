@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using IntelOrca.Biohazard.Script.Opcodes;
+using IntelOrca.Biohazard.BioRand.RE2;
 using NootSoundAudit;
 using Xunit;
 
@@ -72,7 +73,31 @@ public sealed class NootCreatureSoundAuditTests : IDisposable
             if (match.Success && Table.Slots.TryGetValue(int.Parse(match.Groups[1].Value), out var count))
                 Assert.True(int.Parse(match.Groups[2].Value) < count, file);
         }
-        Assert.All(Table.Banks.SelectMany(x => x.Saps), x => Assert.Contains(x, Table.Slots.Keys));
+        // Guessed saps with no sound files have no slot count
+        Assert.All(Table.Banks.SelectMany(x => x.Saps).Except([10, 15, 17]), x => Assert.Contains(x, Table.Slots.Keys));
+    }
+
+    [Theory]
+    [InlineData(32, 6, false)]
+    [InlineData(33, 7, false)]
+    [InlineData(34, 9, false)]
+    [InlineData(35, 17, true)]
+    [InlineData(36, 8, false)]
+    [InlineData(37, 11, false)]
+    [InlineData(38, 11, true)]
+    [InlineData(41, 10, true)]
+    [InlineData(45, 15, true)]
+    [InlineData(46, 13, false)]
+    [InlineData(47, 14, true)]
+    [InlineData(57, 13, false)]
+    [InlineData(58, 18, false)]
+    public void Each_creature_has_a_sap(byte id, byte sap, bool unconfirmed)
+    {
+        var helper = new Re2EnemyHelper();
+
+        Assert.Equal(sap, helper.GetEnemySapNumber(id));
+        Assert.Equal(unconfirmed, helper.IsNootOnlySap(id));
+        Assert.Contains(sap, Table.Banks.Single(x => x.Ids.Contains(id)).Saps);
     }
 
     [Theory]
@@ -85,30 +110,30 @@ public sealed class NootCreatureSoundAuditTests : IDisposable
     }
 
     [Fact]
-    public void Missing_sap_is_reported_with_the_expected_sap_slots()
+    public void Creature_sap_is_reported_with_its_unreplaced_slots()
     {
         AddSkin("[NOOT] Dog", "EM020.EMD", "enemy06_0.wav", "enemy06_2.wav");
 
         var audit = SoundAudit.Create(_emd, creatureTable: Table);
         var dog = audit.Creatures.Single(x => x.Bank == 12);
 
-        Assert.Null(dog.CodeSap);
-        Assert.Equal(6, dog.Sap);
+        Assert.Equal(6, dog.CodeSap);
         Assert.Equal([0, 2], dog.Written);
         Assert.Equal([1, 3, 4, 5, 6, 7, 8, 9, 10, 11], dog.Unreplaced);
-        Assert.Contains("| **MISSING** | `enemy06` | 12 (unconfirmed) | 0, 2 | 1, 3-11 |", Report.ToMarkdown(audit));
+        Assert.Contains("| `enemy06` | `enemy06` | 12 (unconfirmed) | 0, 2 | 1, 3-11 |", Report.ToMarkdown(audit));
+        Assert.DoesNotContain("MISSING", Report.ToMarkdown(audit));
     }
 
     [Fact]
-    public void Missing_sap_with_no_expected_sap_is_unknown()
+    public void Sap_with_no_slot_count_is_unknown()
     {
         var audit = SoundAudit.Create(_emd, creatureTable: Table);
         var arms = audit.Creatures.Single(x => x.Bank == 17);
 
-        Assert.Null(arms.Sap);
+        Assert.Equal(15, arms.Sap);
         Assert.Null(arms.SlotCount);
         Assert.Null(arms.Unreplaced);
-        Assert.Contains("| **MISSING** | unknown | unknown | none | unknown |", Report.ToMarkdown(audit));
+        Assert.Contains("| `enemy15` | `enemy15` | unknown | none | unknown |", Report.ToMarkdown(audit));
     }
 
     [Fact]
