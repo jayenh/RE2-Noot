@@ -26,6 +26,7 @@ namespace IntelOrca.Biohazard.BioRand
         private const int NumExtendedEnemySkins = MaxEnemySkins - NumBaseEnemySkins;
         private const int NumExtendedEnemySkinDigits = (NumExtendedEnemySkins + 4) / 5;
         private const byte NootNootBossesDigit = 1;
+        private const byte XmasOnlyRandomPlayerDigit = 1;
 
         public byte Version { get; set; } = LatestVersion;
         public byte Game { get; set; } = 2;
@@ -56,6 +57,7 @@ namespace IntelOrca.Biohazard.BioRand
         public bool RandomEvents { get; set; }
         public bool NootNootMode { get; set; }
         public bool NootNootBosses { get; set; }
+        public bool XmasOnlyRandomPlayer { get; set; }
 
         // Numbers
         public byte Player0 { get; set; }
@@ -164,6 +166,9 @@ namespace IntelOrca.Biohazard.BioRand
 
                 // An optional digit after the block, see docs/noot/bosses-config.md
                 result.NootNootBosses = reader.ReadDigit() == NootNootBossesDigit;
+
+                // A second optional digit, after the NootNootBosses one
+                result.XmasOnlyRandomPlayer = reader.ReadDigit() == XmasOnlyRandomPlayerDigit;
             }
             result.EnabledEnemySkins = enemySkins;
 
@@ -270,13 +275,18 @@ namespace IntelOrca.Biohazard.BioRand
                 extendedEnemySkins[i - NumBaseEnemySkins] = EnabledEnemySkins[i];
             }
             extendedEnemySkins[NumExtendedEnemySkins] = NootNootMode;
-            if (NootNootBosses || Array.IndexOf(extendedEnemySkins, true) != -1)
+            if (NootNootBosses || XmasOnlyRandomPlayer || Array.IndexOf(extendedEnemySkins, true) != -1)
             {
                 writer.WriteArray(extendedEnemySkins.Length, extendedEnemySkins);
             }
-            if (NootNootBosses)
+            // Digits are read by position, so a later one needs those before it
+            if (NootNootBosses || XmasOnlyRandomPlayer)
             {
-                writer.WriteDigit(NootNootBossesDigit);
+                writer.WriteDigit(NootNootBosses ? NootNootBossesDigit : (byte)0);
+            }
+            if (XmasOnlyRandomPlayer)
+            {
+                writer.WriteDigit(XmasOnlyRandomPlayerDigit);
             }
 
             return writer.ToString();
