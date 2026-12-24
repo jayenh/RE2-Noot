@@ -1,4 +1,6 @@
+using System.Globalization;
 using IntelOrca.Biohazard.Model;
+using NootFit;
 using NootRender;
 using Xunit;
 
@@ -186,5 +188,78 @@ public sealed class NootUvCoverageTests : IDisposable
         Assert.Contains("| [NOOT] Pingu G Adult | 1 | 2 | 0 | 0 | 0 | pass |", text);
         Assert.Contains("| [NOOT] Pingu Tyrant 1 | 1 | 2 | 1 | 0 | 0 | **fail** |", text);
         Assert.DoesNotContain("Zombie", text);
+    }
+
+    /// <summary>
+    /// Every model in every boss [NOOT] folder passes the UV coverage check. Models whose ID is in
+    /// known-gaps.txt are skipped, as in the likeness gate. See docs/noot/boss-test.md.
+    /// </summary>
+    [Fact]
+    public void Every_boss_noot_skin_passes_uv_coverage()
+    {
+        var emds = RepoPath("Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd");
+        var pinguPath = RepoPath("Christmas Files", "DATAPACKS", "XmasEdition", "data", "re2", "emd",
+            "[XMAS] Pingu", "EM020.TIM");
+        var pingu = new TimImage(File.ReadAllBytes(pinguPath), pinguPath);
+        var gaps = NootLikenessGateTests.KnownGaps();
+
+        var skins = UvCoverage.BossFolders(emds);
+        Assert.NotEmpty(skins);
+
+        var failures = new List<string>();
+        foreach (var skin in skins)
+        {
+            foreach (var emdPath in Directory.GetFiles(skin).Order(StringComparer.Ordinal))
+            {
+                var name = Path.GetFileNameWithoutExtension(emdPath);
+                if (!Path.GetExtension(emdPath).Equals(".EMD", StringComparison.OrdinalIgnoreCase) ||
+                    !name.StartsWith("EM0", StringComparison.OrdinalIgnoreCase) ||
+                    !int.TryParse(name.AsSpan(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var id))
+                    continue;
+                if (gaps.Contains(id))
+                    continue;
+
+                var label = $"{Path.GetFileName(skin)} {name} (0x{id:X2})";
+                var timPath = Path.ChangeExtension(emdPath, ".TIM");
+                // A model that cannot be read fails, but the others are still checked.
+                try
+                {
+                    var result = UvCoverage.Read(emdPath, timPath, pingu);
+                    if (!result.Passed)
+                        failures.Add(Describe(label, result));
+                }
+                catch (Exception ex)
+                {
+                    failures.Add($"{label}: could not be checked: {ex.Message}");
+                }
+            }
+        }
+
+        Assert.True(failures.Count == 0,
+            $"{failures.Count} [NOOT] model(s) fail the UV coverage check:\n{string.Join("\n", failures)}");
+    }
+
+    /// <summary>One line for a failing model: its polygons outside by part, then other pixels.</summary>
+    private static string Describe(string label, ModelCoverage result)
+    {
+        var parts = result.Outside.Select(p =>
+        {
+            var found = new[] { ("triangles", p.Triangles), ("quads", p.Quads) }
+                .Where(x => x.Item2.Count != 0)
+                .Select(x => $"{x.Item1} {string.Join(", ", x.Item2)}");
+            var swap = p.SwapIn ? " (swap-in)" : "";
+            return $"part {p.Part}{swap}: {p.Triangles.Count + p.Quads.Count} polygons ({string.Join("; ", found)})";
+        });
+        var other = result.Other.Select(x => $"TIM page {x.Page}, palette {x.Palette}: {x.Pixels} pixels");
+        return $"{label}: {result.OutsidePolygons} of {result.Polygons} polygons outside; " +
+            string.Join("; ", parts.Concat(other));
+    }
+
+    private static string RepoPath(params string[] parts)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "biorand.sln")))
+            root = root.Parent!;
+        return Path.Combine([root.FullName, .. parts]);
     }
 }
