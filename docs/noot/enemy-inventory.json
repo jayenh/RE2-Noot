@@ -850,7 +850,7 @@
     {
       "id": "0x27",
       "name": "G EMBRYO",
-      "sapNumber": 0,
+      "sapNumber": 16,
       "skeletonGroup": "G07",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Presents/EM027.EMD",
@@ -889,7 +889,7 @@
     {
       "id": "0x28",
       "name": "G ADULT",
-      "sapNumber": 0,
+      "sapNumber": 59,
       "skeletonGroup": "G08",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] G Santa/em028.EMD",
@@ -999,7 +999,7 @@
     {
       "id": "0x2B",
       "name": "TYRANT 2",
-      "sapNumber": 0,
+      "sapNumber": 12,
       "skeletonGroup": "G10",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Super Santa/EM02B.EMD",
@@ -1049,7 +1049,7 @@
     {
       "id": "0x2C",
       "name": null,
-      "sapNumber": 0,
+      "sapNumber": 12,
       "skeletonGroup": "G11",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Super Santa/em02c.EMD",
@@ -1220,7 +1220,7 @@
     {
       "id": "0x30",
       "name": "BIRKIN 1",
-      "sapNumber": 0,
+      "sapNumber": 19,
       "skeletonGroup": "G15",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 1/em030.EMD",
@@ -1265,7 +1265,7 @@
     {
       "id": "0x31",
       "name": "BIRKIN 2",
-      "sapNumber": 0,
+      "sapNumber": 20,
       "skeletonGroup": "G16",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 2/em031.EMD",
@@ -1312,7 +1312,7 @@
     {
       "id": "0x32",
       "name": "BIRKIN 3",
-      "sapNumber": 0,
+      "sapNumber": 23,
       "skeletonGroup": null,
       "model": null,
       "otherSources": []
@@ -1320,7 +1320,7 @@
     {
       "id": "0x33",
       "name": "BIRKIN 4",
-      "sapNumber": 0,
+      "sapNumber": 23,
       "skeletonGroup": "G17",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 3/EM033.EMD",
@@ -1378,7 +1378,7 @@
     {
       "id": "0x34",
       "name": "BIRKIN 5",
-      "sapNumber": 0,
+      "sapNumber": 23,
       "skeletonGroup": "G18",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 4/em034.EMD",
@@ -1442,7 +1442,7 @@
     {
       "id": "0x36",
       "name": null,
-      "sapNumber": 0,
+      "sapNumber": 59,
       "skeletonGroup": "G19",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 5/em036.EMD",
@@ -1473,7 +1473,7 @@
     {
       "id": "0x37",
       "name": null,
-      "sapNumber": 0,
+      "sapNumber": 59,
       "skeletonGroup": "G20",
       "model": {
         "source": "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Mutant Santa 5/em037.EMD",

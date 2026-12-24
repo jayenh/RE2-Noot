@@ -32,10 +32,14 @@ if (repoRoot == null)
 }
 
 var emdDirectory = Path.Combine(repoRoot, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd");
+// Boss counts are only lower bounds, so they are kept apart from the zombie table the build reads.
+var expectedSlots = new[] { "zombie-sap-slots.json", "boss-sap-slots.json" }
+    .SelectMany(x => SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", x)))
+    .ToDictionary(x => x.Key, x => x.Value);
 var report = Report.ToMarkdown(SoundAudit.Create(
     emdDirectory,
     gameDir,
-    SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", "zombie-sap-slots.json"))));
+    expectedSlots));
 if (outFile == null)
 {
     Console.Write(report);
