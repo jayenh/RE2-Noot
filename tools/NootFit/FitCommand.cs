@@ -8,7 +8,7 @@ namespace NootFit;
 public static class FitCommand
 {
     private const string Usage =
-        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex>\n" +
+        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex> [--quads on|off]\n" +
         "       NootFit --audit <EMD> --tim <TIM> [--page <number>]";
 
     public static int Run(string[] args)
@@ -19,7 +19,9 @@ public static class FitCommand
             options[args[i]] = args[i + 1];
         if (options.ContainsKey("--audit"))
             return RunAudit(args, options);
-        if (args.Length != names.Length * 2 || !names.All(options.ContainsKey) || !TryParseId(options["--id"], out var id))
+        var quads = options.GetValueOrDefault("--quads", "on");
+        var count = names.Length + (options.ContainsKey("--quads") ? 1 : 0);
+        if (args.Length != count * 2 || quads is not ("on" or "off") || !names.All(options.ContainsKey) || !TryParseId(options["--id"], out var id))
         {
             Console.Error.WriteLine(Usage);
             return 1;
@@ -27,7 +29,7 @@ public static class FitCommand
 
         try
         {
-            Run(options["--pingu"], options["--pingu-tim"], options["--target"], options["--out"], id);
+            Run(options["--pingu"], options["--pingu-tim"], options["--target"], options["--out"], id, quads == "on");
             return 0;
         }
         catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
@@ -75,7 +77,7 @@ public static class FitCommand
         text.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? text[2..] : text,
         NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out id);
 
-    private static void Run(string pinguPath, string pinguTimPath, string targetPath, string outDir, byte id)
+    private static void Run(string pinguPath, string pinguTimPath, string targetPath, string outDir, byte id, bool quads)
     {
         var emdPath = Path.GetFullPath(Path.Combine(outDir, $"EM0{id:X2}.EMD"));
         var timPath = Path.ChangeExtension(emdPath, ".TIM");
@@ -92,7 +94,7 @@ public static class FitCommand
         // A few creatures are not in the inventory, so are measured here.
         size ??= EnemyModel.Read(targetPath, targetPath).BoundingSize
             ?? throw new FitException($"{targetPath} has no mesh to measure.");
-        Fitter.Fit(pingu, emd, size, id);
+        Fitter.Fit(pingu, emd, size, id, quads);
         var tim = Texture.Convert(
             File.ReadAllBytes(pinguTimPath), pinguTimPath, ReadLimits(targetPath, inventoryTim), emd.Md1);
 
@@ -103,7 +105,7 @@ public static class FitCommand
         var parts = emd.Md1.ToBuilder().Parts;
         Console.WriteLine(
             $"Wrote {emdPath} ({parts.Count} parts, {parts.Sum(x => x.Positions.Count)} vertices, " +
-            $"{parts.Sum(x => x.Triangles.Count)} polygons) and its TIM.");
+            $"{parts.Sum(x => x.Triangles.Count + x.Quads.Count)} polygons) and its TIM.");
     }
 
     /// <summary>The target's limits come from the TIM next to it, or else from the inventory.</summary>

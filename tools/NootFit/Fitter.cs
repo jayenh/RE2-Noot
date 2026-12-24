@@ -45,7 +45,8 @@ public static class Fitter
     /// Pingu is. The feet are on the floor of the target's unposed figure.
     /// </summary>
     /// <param name="id">The enemy ID. Those with a <see cref="BossPlan"/> are fitted by that.</param>
-    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size, int? id = null)
+    /// <param name="quads">Whether to merge flat pairs of a boss's triangles. Not used for other enemies.</param>
+    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size, int? id = null, bool quads = true)
     {
         var emr = Enumerable.Range(0, 3)
             .Select(target.GetEmr)
@@ -70,7 +71,7 @@ public static class Fitter
 
         var boxes = joints.Select((joint, i) => oldBoxes[i]?.Offset(joint)).ToArray();
         if (id is int boss && BossPlan.For(boss) is BossPlan bossPlan)
-            return FitBoss(pingu, bossPlan, target, size, joints, oldParts, oldBoxes, boxes);
+            return FitBoss(pingu, bossPlan, target, size, joints, oldParts, oldBoxes, boxes, quads);
 
         var plan = BodyPlan.Create(parents, boxes);
         var floor = Box.Around(boxes.OfType<Box>()).Max.Y;
@@ -108,7 +109,7 @@ public static class Fitter
 
     private static FitScale FitBoss(
         PinguModel pingu, BossPlan plan, EmdFile target, BoundingSize size,
-        Vector3[] joints, List<Md1.Builder.Part> oldParts, Box?[] oldBoxes, Box?[] boxes)
+        Vector3[] joints, List<Md1.Builder.Part> oldParts, Box?[] oldBoxes, Box?[] boxes, bool quads)
     {
         if (plan.Bones != joints.Length)
             throw new FitException($"The target has {joints.Length} bones, but this boss has {plan.Bones}.");
@@ -124,7 +125,10 @@ public static class Fitter
                 shape = oldBoxes[i] is Box box ? boss.Spare(box, oldBoxes[plan.Body]!.Value) : pingu.Speck;
             else if (figure.TryGetValue(i, out var piece))
                 shape = piece.Move(-joints[i]);
-            mesh.Parts.Add(boss.ToPart(shape, MorphVertices(target, oldParts, i, joints.Length)));
+            var part = boss.ToPart(shape, MorphVertices(target, oldParts, i, joints.Length));
+            if (quads)
+                QuadMerger.Merge(part);
+            mesh.Parts.Add(part);
         }
         CheckLimits(mesh);
         target.Md1 = mesh.ToMesh();
