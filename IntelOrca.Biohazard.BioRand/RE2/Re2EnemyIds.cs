@@ -1,4 +1,6 @@
-﻿namespace IntelOrca.Biohazard.BioRand.RE2
+﻿using System.Collections.Generic;
+
+namespace IntelOrca.Biohazard.BioRand.RE2
 {
     internal static class Re2EnemyIds
     {
@@ -24,6 +26,7 @@
         public const byte Cockroach = 41;
         public const byte Tyrant1 = 42;
         public const byte Tyrant2 = 43;
+        public const byte Tyrant3 = 44;
         public const byte ZombieArms = 45;
         public const byte Ivy = 46;
         public const byte Vines = 47;
@@ -32,6 +35,8 @@
         public const byte Birkin3 = 50;
         public const byte Birkin4 = 51;
         public const byte Birkin5 = 52;
+        public const byte G5 = 54;
+        public const byte G5Tentacle = 55;
         public const byte IvyPurple = 57;
         public const byte GiantMoth = 58;
         public const byte Maggots = 59;
@@ -55,5 +60,12 @@
         public const byte LeonKennedyCapTankTop = 88;
         public const byte ClaireRedfieldCowGirl = 89;
         public const byte LeonKennedyBlackLeather = 90;
+
+        /// <summary>The Tyrant, G and Birkin forms, which NootNootBosses covers.</summary>
+        public static readonly IReadOnlyList<byte> Bosses = new[]
+        {
+            GEmbryo, GAdult, Tyrant1, Tyrant2, Tyrant3,
+            Birkin1, Birkin2, Birkin3, Birkin4, Birkin5, G5, G5Tentacle
+        };
     }
 }

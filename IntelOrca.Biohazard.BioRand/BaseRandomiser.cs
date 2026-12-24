@@ -505,7 +505,7 @@ namespace IntelOrca.Biohazard.BioRand
                 }
 
                 if (config.RandomEnemySkins ||
-                    (config.NootNootMode && BiohazardVersion == BioVersion.Biohazard2))
+                    ((config.NootNootMode || config.NootNootBosses) && BiohazardVersion == BioVersion.Biohazard2))
                 {
                     using (progress.BeginTask(config.Player, "Randomizing enemy skins"))
                     {

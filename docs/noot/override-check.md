@@ -2,6 +2,7 @@
 
 A check that `NootNootMode` overrides the whole Enemy Skins selection (GitHub issue #60).
 The behaviour itself is described in `mode.md`.
+Since GitHub issue #65 the bosses also need `NootNootBosses`, see `bosses-mode.md`.
 
 ## Verified
 
