@@ -440,6 +440,8 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             // Rooms the enemy randomiser left alone still have their original banks
             if (config.NootNootMode)
                 OverrideZombieSoundBanks(gameData);
+            if (config.NootNootBosses)
+                OverrideBossSoundBanks(gameData, logger);
 
             if (config.NootNootMode && config.Player != 1)
                 SetBradSounds();
@@ -522,6 +524,24 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     {
                         opcode.SoundBank = Re2EnemyHelper.GetZombieSoundBank(opcode.Type);
                     }
+                }
+            }
+        }
+
+        private void OverrideBossSoundBanks(GameData gameData, RandoLogger logger)
+        {
+            foreach (var rdt in gameData.Rdts)
+            {
+                foreach (var opcode in rdt.AllOpcodes.OfType<SceEmSetOpcode>())
+                {
+                    // Bank 0 is muted
+                    if (opcode.SoundBank == 0 || !Re2EnemyIds.Bosses.Contains(opcode.Type))
+                        continue;
+
+                    if (Re2EnemyHelper.GetBossSoundBank(opcode.Type) is byte bank)
+                        opcode.SoundBank = bank;
+                    else
+                        logger.WriteLine($"  {rdt.RdtId}: no known sound bank for {EnemyHelper.GetEnemyName(opcode.Type)}, keeping bank {opcode.SoundBank}");
                 }
             }
         }

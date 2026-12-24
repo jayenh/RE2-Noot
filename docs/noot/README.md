@@ -34,3 +34,4 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Zombie sound audit](sound-audit.md): find which zombie sounds the skins do not replace ([report](sound-audit-report.md))
 - [Room zombie sound bank audit](zombie-room-bank-audit.md): the sound banks the zombies of your game rooms use
 - [Zombie sound bank override](zombie-sound-override.md): how the mode sets zombie banks in every room, and how to check it in game
+- [Boss room sound bank audit](boss-room-bank-audit.md): the sound banks the bosses of your game rooms use
