@@ -21,6 +21,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Likeness gate](likeness-gate.md): the test that runs the render check on every `[NOOT]` skin
 - [Boss likeness](likeness-bosses.md): render check results for the boss skins
 - [Tyrant skin regeneration](regen-tyrant.md): check results and renders for the rebuilt Tyrants
+- [G and Birkin skin regeneration](regen-g-birkin.md): check results and renders for the rebuilt G and Birkin skins
 - [Creature likeness results](likeness-creatures.md): render check scores and before and after renders
 - [Zombie likeness](likeness-zombies.md): render check results for the regenerated zombie skins
 - [Texture](tim-uv.md): Pingu's texture regions, and how to check the colours of a skin

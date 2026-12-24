@@ -148,7 +148,15 @@ public sealed class NootUvCoverageTests : IDisposable
     [InlineData("Tyrant 1")]
     [InlineData("Tyrant 2")]
     [InlineData("Tyrant 3")]
-    public void Committed_tyrant_skin_shows_only_pingu(string name)
+    [InlineData("G Embryo")]
+    [InlineData("G Adult")]
+    [InlineData("Birkin 1")]
+    [InlineData("Birkin 2")]
+    [InlineData("Birkin 4")]
+    [InlineData("Birkin 5")]
+    [InlineData("G5")]
+    [InlineData("G5 Tentacle")]
+    public void Committed_boss_skin_shows_only_pingu(string name)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(root.FullName, "biorand.sln")))
