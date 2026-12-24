@@ -8,6 +8,8 @@ those of the enemy being replaced. It applies to RE2 only.
 
 - Every creature ID from 0x10 to 0x3F gets a skin from a folder whose name starts with
   `[NOOT]`. The enemy skin selection is ignored for these IDs, including `Original`.
+- The exception is the dog (0x20), which gets `[XMAS] Pingu` and its sounds. Without that
+  folder it gets a `[NOOT]` skin like the others.
 - It applies even when random enemy skins are turned off.
 - If several `[NOOT]` folders have the same ID, the seed picks one.
 - An ID with no `[NOOT]` skin keeps its original look. The expected ones are listed in
@@ -16,6 +18,7 @@ those of the enemy being replaced. It applies to RE2 only.
   mode off. With random enemy skins turned off, they are left alone.
 - Sounds are the `enemyNN_i` files in the chosen folders, as for any other skin. See
   `sounds.md` for which folders have them.
+- A story character skin cannot take a sound bank that those folders have sounds for.
 
 ## With the mode off
 

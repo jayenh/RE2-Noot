@@ -15,11 +15,12 @@ public static class Pose
     /// <summary>
     /// The middle frame of the first animation that moves the creature. EMD files do not name
     /// their animations, so a walk or move is one whose key frames change their horizontal
-    /// speed. Falls back to animation 0, or null if the model has no animation to show.
+    /// speed. One that has the body upside down, such as the G Embryo's roll, is only used if there
+    /// is no other. Falls back to animation 0, or null if the model has no animation to show.
     /// </summary>
     public static Frame? Find(EmdFile emd)
     {
-        Frame? fallback = null;
+        Frame? fallback = null, inverted = null;
         for (var set = 0; set < Sets; set++)
         {
             var edd = (Edd1)emd.GetEdd(set);
@@ -32,21 +33,60 @@ public static class Pose
 
                 var middle = new Frame(set, animation, frames.Length / 2);
                 if (frames.Select(x => keyFrames[x.Index].Speed).Select(x => (x.x, x.z)).Distinct().Count() > 1)
-                    return middle;
+                {
+                    if (!IsInverted(emd, keyFrames[frames[middle.Time].Index]))
+                        return middle;
+                    inverted ??= middle;
+                }
                 fallback ??= middle;
             }
         }
-        return fallback;
+        return inverted ?? fallback;
+    }
+
+    /// <summary>Whether the largest part is upside down, to within 60 degrees.</summary>
+    private static bool IsInverted(EmdFile emd, Emr.KeyFrame key)
+    {
+        var skeleton = SkeletonOf(emd);
+        var parts = emd.Md1.ToBuilder().Parts;
+        var body = Enumerable.Range(0, skeleton.NumParts).MaxBy(x => LongestSide(parts[x]));
+        var parents = new Dictionary<int, int>();
+        for (var i = 0; i < skeleton.NumParts; i++)
+        {
+            foreach (var child in skeleton.GetArmatureParts(i))
+                parents[child] = i;
+        }
+        var up = Vector3.UnitY;
+        for (var bone = body; ; bone = parents[bone])
+        {
+            up = Vector3.TransformNormal(up, RotationOf(key, bone));
+            if (!parents.ContainsKey(bone))
+                return up.Y < -0.5f;
+        }
+    }
+
+    // Some armatures only hold key frames, so the bones come from the first one that lists them.
+    private static Emr SkeletonOf(EmdFile emd) => Enumerable.Range(0, Sets)
+        .Select(emd.GetEmr)
+        .FirstOrDefault(x => x.Data.Length >= 8 && x.NumArmatures > 0)
+        ?? throw new FitException("The model has no skeleton.");
+
+    private static Matrix4x4 RotationOf(Emr.KeyFrame key, int bone)
+    {
+        if (bone >= key.NumAngles)
+            return Matrix4x4.Identity;
+        // The same order as emdui: Z, then Y, then X. 4096 is a full turn.
+        var angle = key.GetAngle(bone);
+        const float Unit = MathF.Tau / 4096;
+        return Matrix4x4.CreateRotationZ(angle.z * Unit) *
+            Matrix4x4.CreateRotationY(angle.y * Unit) *
+            Matrix4x4.CreateRotationX(angle.x * Unit);
     }
 
     /// <summary>The mesh with each part placed on its bone, in the given frame or else at rest.</summary>
     public static Shape Apply(EmdFile emd, Frame? frame, IReadOnlyList<Md1.Vector>? offsets = null)
     {
-        // Some armatures only hold key frames, so the bones come from the first one that lists them.
-        var skeleton = Enumerable.Range(0, Sets)
-            .Select(emd.GetEmr)
-            .FirstOrDefault(x => x.Data.Length >= 8 && x.NumArmatures > 0)
-            ?? throw new FitException("The model has no skeleton.");
+        var skeleton = SkeletonOf(emd);
 
         Emr.KeyFrame? key = null;
         if (frame is Frame f)
@@ -74,15 +114,7 @@ public static class Pose
             {
                 if (bone == 0)
                     position = k.Offset;
-                if (bone < k.NumAngles)
-                {
-                    // The same order as emdui: Z, then Y, then X. 4096 is a full turn.
-                    var angle = k.GetAngle(bone);
-                    const float Unit = MathF.Tau / 4096;
-                    rotation = Matrix4x4.CreateRotationZ(angle.z * Unit) *
-                        Matrix4x4.CreateRotationY(angle.y * Unit) *
-                        Matrix4x4.CreateRotationX(angle.x * Unit);
-                }
+                rotation = RotationOf(k, bone);
             }
             var world = rotation * Matrix4x4.CreateTranslation(position.x, position.y, position.z) * parent;
 

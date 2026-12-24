@@ -45,8 +45,8 @@ public static class Report
         Line();
         Line("Bank `room` means the code leaves the room's own bank. See [boss-sounds.md](boss-sounds.md) for how sure each sap is.");
         Line();
-        Line("| ID | Boss | Bank | Sap | Slots in sap | Slots written by [NOOT] skins |");
-        Line("|---|---|---|---|---|---|");
+        Line("| ID | Boss | Bank | Sap | Slots in sap | Slots written by [NOOT] skins | Slots missing |");
+        Line("|---|---|---|---|---|---|---|");
         foreach (var boss in audit.Bosses)
         {
             var sap = boss.Sap is int number ? SapName(number) : "**NO SAP MAPPING**";
@@ -54,7 +54,13 @@ public static class Report
             var written = boss.Written.Count == 0
                 ? "none"
                 : string.Join("; ", boss.Written.Select(s => $"{SapName(s.Sap)}: {Ranges(s.Written)}"));
-            Line($"| 0x{boss.Id:X2} | {boss.Name} | {boss.SoundBank?.ToString() ?? "room"} | {sap} | {count} | {written} |");
+            var missing = boss.Written.Count == 0
+                ? "no [NOOT] skin"
+                : boss.Written.All(s => s.Missing is { Count: 0 })
+                    ? "none"
+                    : string.Join("; ", boss.Written.Select(s =>
+                        $"{SapName(s.Sap)}: {(s.Missing == null ? "unknown" : Ranges(s.Missing))}"));
+            Line($"| 0x{boss.Id:X2} | {boss.Name} | {boss.SoundBank?.ToString() ?? "room"} | {sap} | {count} | {written} | {missing} |");
         }
 
         foreach (var folder in audit.Folders)

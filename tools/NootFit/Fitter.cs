@@ -44,7 +44,8 @@ public static class Fitter
     /// Puts Pingu on the target's bones, as tall as <paramref name="size"/> and no thinner than
     /// Pingu is. The feet are on the floor of the target's unposed figure.
     /// </summary>
-    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size)
+    /// <param name="id">The enemy ID. Those with a <see cref="BossPlan"/> are fitted by that.</param>
+    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size, int? id = null)
     {
         var emr = Enumerable.Range(0, 3)
             .Select(target.GetEmr)
@@ -68,6 +69,9 @@ public static class Fitter
             .ToArray();
 
         var boxes = joints.Select((joint, i) => oldBoxes[i]?.Offset(joint)).ToArray();
+        if (id is int boss && BossPlan.For(boss) is BossPlan bossPlan)
+            return FitBoss(pingu, bossPlan, target, size, joints, oldParts, oldBoxes, boxes);
+
         var plan = BodyPlan.Create(parents, boxes);
         var floor = Box.Around(boxes.OfType<Box>()).Max.Y;
         var (figure, scale) = Assemble(pingu, plan, bone => boxes[bone]!.Value, size, floor);
@@ -97,6 +101,31 @@ public static class Fitter
         var mesh = new Md1.Builder();
         for (var i = 0; i < oldParts.Count; i++)
             mesh.Parts.Add(ShapeFor(i).ToPart(MorphVertices(target, oldParts, i, boneCount)));
+        CheckLimits(mesh);
+        target.Md1 = mesh.ToMesh();
+        return scale;
+    }
+
+    private static FitScale FitBoss(
+        PinguModel pingu, BossPlan plan, EmdFile target, BoundingSize size,
+        Vector3[] joints, List<Md1.Builder.Part> oldParts, Box?[] oldBoxes, Box?[] boxes)
+    {
+        if (plan.Bones != joints.Length)
+            throw new FitException($"The target has {joints.Length} bones, but this boss has {plan.Bones}.");
+
+        var boss = new BossFit(pingu, plan);
+        var (figure, scale) = boss.Assemble(
+            boxes, new Vector3(size.X, size.Y, size.Z), plan.Crouches ? BossFit.Crouch(target, joints[0].Y) : 0);
+        var mesh = new Md1.Builder();
+        for (var i = 0; i < oldParts.Count; i++)
+        {
+            var shape = pingu.Speck;
+            if (i >= joints.Length)
+                shape = oldBoxes[i] is Box box ? boss.Spare(box, oldBoxes[plan.Body]!.Value) : pingu.Speck;
+            else if (figure.TryGetValue(i, out var piece))
+                shape = piece.Move(-joints[i]);
+            mesh.Parts.Add(boss.ToPart(shape, MorphVertices(target, oldParts, i, joints.Length)));
+        }
         CheckLimits(mesh);
         target.Md1 = mesh.ToMesh();
         return scale;
@@ -209,10 +238,10 @@ public static class Fitter
     }
 
     /// <summary>Turns something lying on its front (head to +X) upright (head to -Y).</summary>
-    private static Vector3 StandUp(Vector3 v) => new(v.Y, -v.X, v.Z);
+    internal static Vector3 StandUp(Vector3 v) => new(v.Y, -v.X, v.Z);
 
     /// <summary>Turns a wing, which hangs down in the source model, to point along an axis.</summary>
-    private static Func<Vector3, Vector3> PointWing(int axis, bool positive) => (axis, positive) switch
+    internal static Func<Vector3, Vector3> PointWing(int axis, bool positive) => (axis, positive) switch
     {
         (0, true) => v => new Vector3(v.Y, -v.X, v.Z),
         (0, false) => v => new Vector3(-v.Y, v.X, v.Z),
@@ -222,7 +251,7 @@ public static class Fitter
         _ => v => v
     };
 
-    private static int LongestAxis(Vector3 size) =>
+    internal static int LongestAxis(Vector3 size) =>
         size.Y >= size.X && size.Y >= size.Z ? 1 : size.X >= size.Z ? 0 : 2;
 
     private static float Difference(Box a, Box b)

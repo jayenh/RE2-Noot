@@ -44,5 +44,31 @@ public sealed class NootBossSoundTests : IDisposable
         var report = Report.ToMarkdown(audit);
         Assert.Contains("| 0x28 | G ADULT | 21 | `enemy59` | 20 | `enemy59`: 1-2 |", report);
         Assert.DoesNotContain("NO SAP MAPPING", report);
+        Assert.Contains("| `enemy59`: 1-2 | `enemy59`: 0, 3-19 |", report);
+    }
+
+    [Fact]
+    public void Shipped_noot_boss_skins_fill_every_expected_slot_of_their_saps()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root!.FullName, "biorand.sln")))
+            root = root.Parent;
+        var expected = SoundAudit.ReadExpectedSlots(
+            Path.Combine(root.FullName, "tools", "noot", "boss-sap-slots.json"));
+
+        var audit = SoundAudit.Create(
+            Path.Combine(root.FullName, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd"),
+            expectedSlots: expected);
+
+        // Birkin 3 is the only boss without a [NOOT] skin.
+        Assert.Equal([0x32], audit.Bosses.Where(x => x.Written.Count == 0).Select(x => x.Id));
+        foreach (var boss in audit.Bosses.Where(x => x.Written.Count != 0))
+        {
+            Assert.Contains(boss.Written, x => x.Sap == boss.Sap);
+            foreach (var sap in boss.Written)
+            {
+                Assert.True(sap.Missing is { Count: 0 }, $"{boss.Name} enemy{sap.Sap:00} has uncovered slots");
+            }
+        }
     }
 }

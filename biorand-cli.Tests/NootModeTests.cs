@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using IntelOrca.Biohazard;
@@ -93,36 +94,144 @@ public sealed class NootModeTests : IDisposable
         Assert.Empty(CreaturesTheGameUses().Except(covered).Except(KnownGaps()));
     }
 
-    [Fact]
-    public void Mode_on_with_the_shipped_skins_uses_noot_models_and_sounds()
+    [Theory]
+    [InlineData(false, "all")]
+    [InlineData(true, "none")]
+    [InlineData(true, "other")]
+    [InlineData(true, "all")]
+    public void Mode_on_overrides_the_selection_of_shipped_skins(bool randomSkins, string ticked)
     {
-        var game = Path.Combine(_root, "game");
-        var sounds = Directory.CreateDirectory(Path.Combine(game, "common", "sound", "enemy")).FullName;
-        var silence = SilentSap();
-        for (var i = 0; i < 100; i++)
-            File.WriteAllBytes(Path.Combine(sounds, $"enemy{i:00}.sap"), silence);
+        WriteSilentSaps();
         var randomiser = new Re2Randomiser(new ReInstallConfig(), null);
         using var dataManager = randomiser.DataManager;
+        var skins = randomiser.GetEnemySkins();
         var config = new RandoConfig
         {
             Seed = 1,
             NootNootMode = true,
-            EnabledEnemySkins = Enumerable.Repeat(true, RandoConfig.MaxEnemySkins).ToArray()
+            RandomEnemySkins = randomSkins,
+            EnabledEnemySkins = skins
+                .Select(x => ticked == "all" || (ticked == "other" && !x.FileName.StartsWith("[NOOT]")))
+                .ToArray()
         };
         var mod = Path.Combine(_root, "mod");
         var logPath = Path.Combine(_root, "log.txt");
 
         using (var logger = new RandoLogger(new Progress(), logPath))
-            randomiser.RandomizeEnemySkins(config, logger, new GameData([]), new FileRepository(game, mod));
+            randomiser.RandomizeEnemySkins(config, logger, new GameData([]), new FileRepository(Path.Combine(_root, "game"), mod));
 
         var log = File.ReadAllLines(logPath).Select(x => x.Trim()).ToArray();
-        foreach (var id in CreaturesTheGameUses().Except(KnownGaps()))
-            Assert.Single(log, x => x.StartsWith($"Setting EM0{id:X2} to [NOOT] "));
+        var covered = skins
+            .Where(x => x.FileName.StartsWith("[NOOT]"))
+            .SelectMany(x => x.EnemyIds)
+            .Where(x => x is >= 0x10 and <= 0x3F)
+            .Distinct()
+            .ToArray();
+        Assert.Empty(CreaturesTheGameUses().Except(KnownGaps()).Except(covered.Select(x => (int)x)));
+        foreach (var id in covered)
+        {
+            var expected = id == 0x20 ? "[XMAS] Pingu" : "[NOOT] ";
+            var line = Assert.Single(log, x => x.StartsWith($"Setting EM0{id:X2} to "));
+            Assert.StartsWith($"Setting EM0{id:X2} to {expected}", line);
+        }
 
-        var soundLines = log.Where(x => x.StartsWith("Setting enemy06.sap#")).ToArray();
-        Assert.NotEmpty(soundLines);
-        Assert.All(soundLines, x => Assert.Contains("[NOOT] Pingu Quadruped", x));
-        Assert.NotEqual(silence, File.ReadAllBytes(Path.Combine(mod, "common", "sound", "enemy", "enemy06.sap")));
+        var dogSounds = log.Where(x => x.StartsWith("Setting enemy06.sap#")).ToArray();
+        Assert.Equal(12, dogSounds.Length);
+        Assert.All(dogSounds, x => Assert.Contains("[XMAS] Pingu", x));
+        Assert.NotEqual(SilentSap(), File.ReadAllBytes(Path.Combine(mod, "common", "sound", "enemy", "enemy06.sap")));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Mode_on_gives_the_dog_the_christmas_pingu(bool randomSkins)
+    {
+        WriteSkin(Path.Combine(_root, "data"), "[XMAS] Pingu", 0x20);
+
+        var actual = Run(noot: true, randomSkins, ticked: _ => false);
+
+        Assert.Contains("Setting EM020 to [XMAS] Pingu", actual);
+    }
+
+    [Fact]
+    public void Mode_on_keeps_creature_sounds_from_story_character_skins()
+    {
+        var data = Path.Combine(_root, "data");
+        WriteSkin(data, "[AAA] Story", 0x4B);
+        WriteSound(data, "[AAA] Story", "enemy06_0.wav");
+        WriteSound(data, "[AAA] Story", "enemy99_0.wav");
+        WriteSound(data, "[NOOT] Pingu Dog", "enemy06_1.wav");
+        WriteSilentSaps();
+
+        var actual = Run(
+            noot: true, randomSkins: true, prefix: "Setting ", ticked: x => x.FileName == "[AAA] Story");
+
+        Assert.Contains("Setting EM04B to [AAA] Story", actual);
+        var sounds = actual.Where(x => x.StartsWith("Setting enemy")).Select(x => x.Replace('\\', '/')).ToArray();
+        Assert.Equal(
+            [
+                "Setting enemy99.sap#0 to re2/emd/[AAA] Story/enemy99_0.wav",
+                "Setting enemy06.sap#1 to re2/emd/[NOOT] Pingu Dog/enemy06_1.wav"
+            ],
+            sounds);
+    }
+
+    // Captured from the code as it was before the dog was forced to [XMAS] Pingu.
+    [Fact]
+    public void Mode_off_writes_the_same_models_and_sounds_as_before()
+    {
+        var data = Path.Combine(_root, "data");
+        WriteSound(data, "[AAA] Two", "enemy06_0.wav");
+        WriteSound(data, "[NOOT] Pingu Dog", "enemy06_1.wav");
+        WriteSound(data, "[XMAS] Pingu", "enemy06_2.wav");
+        WriteSkin(data, "[XMAS] Pingu", 0x20);
+        WriteSilentSaps();
+
+        var hash = "";
+
+        var actual = Run(noot: false, randomSkins: true, seed: 1, prefix: "Setting ", inspect: mod => hash = HashFiles(mod));
+
+        string[] expected =
+        [
+            "Setting EM020 to [XMAS] Pingu",
+            "Setting enemy06.sap#2 to re2/emd/[XMAS] Pingu/enemy06_2.wav",
+            "Setting EM010 to [AAA] One",
+            "Setting EM050 to Leon",
+            "Setting EM011 to Original",
+            "Setting EM04B to Original",
+            "Setting EM026 to [AAA] One",
+            "Setting EM012 to Kendo",
+            "Setting EM051 to Original"
+        ];
+        Assert.Equal(expected, actual.Select(x => x.Replace('\\', '/')));
+        Assert.Equal("E8B5F23C8EEE4EE98A93FBBC5511457D1FDF493D7E075D26ED2998444C5C378F", hash);
+    }
+
+    // One hash over the names and contents of every file the run wrote.
+    private static string HashFiles(string directory)
+    {
+        var files = Directory.GetFiles(directory, "*", SearchOption.AllDirectories)
+            .Select(x => (name: Path.GetRelativePath(directory, x).Replace('\\', '/'), path: x))
+            .OrderBy(x => x.name, StringComparer.Ordinal)
+            .Select(x => $"{x.name} {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(x.path)))}");
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join('\n', files))));
+    }
+
+    private void WriteSilentSaps()
+    {
+        var sounds = Directory.CreateDirectory(Path.Combine(_root, "game", "common", "sound", "enemy")).FullName;
+        var silence = SilentSap();
+        for (var i = 0; i < 100; i++)
+            File.WriteAllBytes(Path.Combine(sounds, $"enemy{i:00}.sap"), silence);
+    }
+
+    private static void WriteSound(string data, string skin, string name)
+    {
+        var directory = Directory.CreateDirectory(Path.Combine(data, "re2", "emd", skin)).FullName;
+        File.Copy(
+            Path.Combine(AppContext.BaseDirectory, "datapacks", "XmasEdition", "re2", "emd", "[XMAS] Pingu", "enemy06_0.wav"),
+            Path.Combine(directory, name),
+            true);
     }
 
     private static int[] CreaturesTheGameUses()
@@ -184,7 +293,9 @@ public sealed class NootModeTests : IDisposable
     /// <summary>
     /// Runs enemy skin randomisation over a small made-up set of skins and returns the choices.
     /// </summary>
-    private string[] Run(bool noot, bool randomSkins, int seed = 1)
+    private string[] Run(
+        bool noot, bool randomSkins, int seed = 1, string prefix = "Setting EM", Func<EnemySkin, bool>? ticked = null,
+        Action<string>? inspect = null)
     {
         var run = Directory.CreateTempSubdirectory("nootmode-run").FullName;
         try
@@ -202,7 +313,9 @@ public sealed class NootModeTests : IDisposable
                 Seed = seed,
                 NootNootMode = noot,
                 RandomEnemySkins = randomSkins,
-                EnabledEnemySkins = Enumerable.Repeat(true, RandoConfig.MaxEnemySkins).ToArray()
+                EnabledEnemySkins = ticked == null
+                    ? Enumerable.Repeat(true, RandoConfig.MaxEnemySkins).ToArray()
+                    : randomiser.Value.GetEnemySkins().Select(ticked).ToArray()
             };
             var logPath = Path.Combine(run, "log.txt");
             using (var logger = new RandoLogger(new Progress(), logPath))
@@ -210,9 +323,10 @@ public sealed class NootModeTests : IDisposable
                 var repository = new FileRepository(Path.Combine(_root, "game"), Path.Combine(run, "mod"));
                 randomiser.Value.RandomizeEnemySkins(config, logger, new GameData([]), repository);
             }
+            inspect?.Invoke(Path.Combine(run, "mod"));
             return File.ReadAllLines(logPath)
                 .Select(x => x.Trim())
-                .Where(x => x.StartsWith("Setting EM"))
+                .Where(x => x.StartsWith(prefix))
                 .ToArray();
         }
         finally

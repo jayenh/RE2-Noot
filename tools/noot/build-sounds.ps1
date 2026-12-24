@@ -10,6 +10,7 @@ Push-Location -LiteralPath $root
 try {
     $map = Get-Content -LiteralPath 'tools/noot/sound-map.json' -Raw | ConvertFrom-Json
     $zombieSlots = Get-Content -LiteralPath 'tools/noot/zombie-sap-slots.json' -Raw | ConvertFrom-Json
+    $bossSlots = Get-Content -LiteralPath 'tools/noot/boss-sap-slots.json' -Raw | ConvertFrom-Json
 
     foreach ($folder in $map.folders.PSObject.Properties) {
         $out = "$noot/$($folder.Name)"
@@ -20,6 +21,15 @@ try {
             foreach ($slot in $map.saps.$sap.PSObject.Properties) {
                 Copy-Item -LiteralPath "$pingu/enemy06_$($slot.Value.clip).wav" `
                     -Destination "$out/${sap}_$($slot.Name).wav"
+            }
+        }
+        # Boss saps also get every slot the map leaves out, cycling through the 12 clips.
+        foreach ($sap in $folder.Value) {
+            for ($slot = 0; $slot -lt $bossSlots.$sap.slots; $slot++) {
+                $path = "$out/${sap}_$slot.wav"
+                if (-not (Test-Path -LiteralPath $path)) {
+                    Copy-Item -LiteralPath "$pingu/enemy06_$($slot % 12).wav" -Destination $path
+                }
             }
         }
         # Zombie folders (EM010 to EM01F) also get every slot the map leaves out.

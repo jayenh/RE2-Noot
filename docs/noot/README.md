@@ -3,15 +3,18 @@
 Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds.
 
 - [Noot Noot mode](mode.md): what the mode does with skins and sounds, on and off
+- [Override check](override-check.md): what was verified about the mode overriding the Enemy Skins selection
 - [Options panel and CLI toggle](ui.md): where the mode is switched on
 - [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
 - [Brad's zombie sounds](brad-sounds.md): Brad's sap number and the sap slot guard
 - [Boss sound banks and saps](boss-sounds.md): which sap each boss uses, and how sure that is
+- [Boss sound files](boss-sound-files.md): the Pingu clips in each boss skin
 - [Zombie sound coverage](zombie-sound-coverage.md): the slot count of each zombie sap and which clips fill it
 - [Known gaps](known-gaps.md): creature IDs with no `[NOOT]` skin
 - [Enemy inventory](enemy-inventory.md): the enemies and their IDs (data in `enemy-inventory.json`)
 - [Batch: creatures](batch-creatures.md), [batch: bosses](batch-bosses.md), [batch: zombies](batch-zombies.md): how each batch of skins was made
 - [Fitter](fitter.md): how the models were fitted to the enemies
+- [Boss fitter](boss-fitter.md): how the Tyrants, G and Birkin are fitted
 - [Render check](render-check.md): render a skin in a posed frame and score how Pingu-like it is
 - [UV coverage check](uv-coverage.md): find polygons and texture areas that could show something other than Pingu
 - [Likeness gate](likeness-gate.md): the test that runs the render check on every `[NOOT]` skin

@@ -28,15 +28,11 @@ These keep the game's own sounds, as nothing shows which slots are safe to write
 |---|---|
 | `[NOOT] Pingu Alligator` | Sap unknown: no Christmas skin of this ID has sounds |
 | `[NOOT] Pingu Arms` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu Birkin 2` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu Birkin 5` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu G5` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu G5 Tentacle` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu Tyrant 1` | Uses `enemy12`, but no skin shows its slots |
-| `[NOOT] Pingu Tyrant 2` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu Tyrant 3` | Sap unknown: no Christmas skin of this ID has sounds |
 
 Adding them needs the slot counts from the original game's sap files.
+
+Boss folders also get every slot of their saps in `tools/noot/boss-sap-slots.json`, beyond the
+tables below; see [boss-sound-files.md](boss-sound-files.md).
 
 ## Shared saps
 

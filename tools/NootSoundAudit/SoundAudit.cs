@@ -31,7 +31,7 @@ public sealed record CreatureSap(
 /// <summary>
 /// A boss. <see cref="SoundBank"/> is null where the code never sets one (the room's own is kept),
 /// and <see cref="Sap"/> where the code has no entry. <see cref="Written"/> holds the slots its
-/// [NOOT] skins write in each sap.
+/// [NOOT] skins write in each sap, including its own sap; it is empty if the boss has no skin.
 /// </summary>
 public sealed record Boss(int Id, string Name, int? SoundBank, int? Sap, IReadOnlyList<SapSlots> Written);
 
@@ -99,11 +99,13 @@ public sealed record SoundAudit(
                 .Where(x => Path.GetFileName(x).StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase))
                 .Where(x => Directory.EnumerateFiles(x)
                     .Any(f => Path.GetFileName(f).Equals($"EM0{id:X2}.EMD", StringComparison.OrdinalIgnoreCase)))
+                .ToArray());
+        var bossWritten = BossIds.ToDictionary(
+            id => id,
+            id => bossSkins[id]
                 .SelectMany(ReadWrittenSlots)
                 .GroupBy(x => x.Key, x => x.Value)
-                .OrderBy(x => x.Key)
-                .Select(x => new SapSlots(x.Key, x.SelectMany(s => s).Distinct().Order().ToArray(), null))
-                .ToArray());
+                .ToDictionary(x => x.Key, x => x.SelectMany(s => s).Distinct().Order().ToArray()));
         var bossSaps = BossIds.ToDictionary(
             id => id,
             id => helper.GetSapNumber((byte)id) is var sap && sap != 0 ? sap : (int?)null);
@@ -111,11 +113,18 @@ public sealed record SoundAudit(
         var soundDir = gameDir == null ? null : FindSoundDirectory(gameDir);
         var allSaps = saps
             .Concat(bossSaps.Values.OfType<int>())
-            .Concat(bossSkins.Values.SelectMany(x => x).Select(x => x.Sap))
+            .Concat(bossWritten.Values.SelectMany(x => x.Keys))
             .Distinct();
         var slotCounts = allSaps.ToDictionary(x => x, x => soundDir != null
             ? CountSlots(soundDir, x)
             : expectedSlots != null && expectedSlots.TryGetValue(x, out var expected) ? expected : (int?)null);
+
+        // A skin that writes nothing in its boss's own sap still lists it, as all missing.
+        foreach (var id in BossIds)
+        {
+            if (bossSkins[id].Length != 0 && bossSaps[id] is int sap)
+                bossWritten[id].TryAdd(sap, []);
+        }
 
         var covered = folders.SelectMany(x => x.Written.Keys).ToHashSet();
         var banks = ZombieBanks
@@ -134,10 +143,7 @@ public sealed record SoundAudit(
                 saps.Select(sap =>
                 {
                     var written = folder.Written.GetValueOrDefault(sap) ?? [];
-                    var missing = slotCounts[sap] is int count
-                        ? Unreplaced(count, written)
-                        : null;
-                    return new SapSlots(sap, written, missing);
+                    return Slots(sap, written, slotCounts[sap]);
                 }).ToArray())).ToArray(),
             gameDir == null && expectedSlots != null,
             BossIds.Select(id => new Boss(
@@ -145,7 +151,10 @@ public sealed record SoundAudit(
                 helper.GetName((byte)id),
                 BossBanks.TryGetValue(id, out var bank) ? bank : null,
                 bossSaps[id],
-                bossSkins[id])).ToArray())
+                bossWritten[id]
+                    .OrderBy(x => x.Key)
+                    .Select(x => Slots(x.Key, x.Value, slotCounts[x.Key]))
+                    .ToArray())).ToArray())
         {
             Creatures = creatureTable == null ? [] : AuditCreatures(emdDirectory, soundDir, creatureTable, helper)
         };
@@ -191,6 +200,9 @@ public sealed record SoundAudit(
     /// <summary>The slots of a sap with <paramref name="count"/> slots that nothing writes.</summary>
     public static int[] Unreplaced(int count, IEnumerable<int> written) =>
         Enumerable.Range(0, count).Except(written).ToArray();
+
+    private static SapSlots Slots(int sap, int[] written, int? count) =>
+        new(sap, written, count is int n ? Unreplaced(n, written) : null);
 
     /// <summary>Reads tools/noot/zombie-sap-slots.json.</summary>
     public static IReadOnlyDictionary<int, int> ReadExpectedSlots(string path)

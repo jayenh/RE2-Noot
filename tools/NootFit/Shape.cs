@@ -99,6 +99,35 @@ public sealed class Shape(IEnumerable<Face> faces)
 
     public Shape Move(Vector3 by) => Map(p => p + by, n => n);
 
+    public Shape Recolour(Func<Vector2, Vector2> uv)
+    {
+        Corner Apply(Corner c) => c with { Uv = uv(c.Uv) };
+        return new Shape(Faces.Select(x => x with { A = Apply(x.A), B = Apply(x.B), C = Apply(x.C) }));
+    }
+
+    /// <summary>
+    /// Lowers the detail by merging the vertices in each cell of a grid, other than those of the
+    /// faces that show Pingu's eyes.
+    /// </summary>
+    public Shape Merge(float cell)
+    {
+        var eyes = Faces
+            .Where(x => PinguTexture.ShowsEye(x.Corners.Select(c => c.Uv)))
+            .SelectMany(x => x.Corners)
+            .Select(x => x.Position)
+            .ToHashSet();
+        var merged = new Dictionary<Vector3, Vector3>();
+        Vector3 Snap(Vector3 position)
+        {
+            if (eyes.Contains(position))
+                return position;
+            var p = position / cell;
+            var key = new Vector3(MathF.Floor(p.X), MathF.Floor(p.Y), MathF.Floor(p.Z));
+            return merged.TryAdd(key, position) ? position : merged[key];
+        }
+        return Map(Snap, n => n);
+    }
+
     public Shape ClampHeight(float min, float max) =>
         Map(p => p with { Y = Math.Clamp(p.Y, min, max) }, n => n);
 

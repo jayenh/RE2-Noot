@@ -92,7 +92,7 @@ public static class FitCommand
         // A few creatures are not in the inventory, so are measured here.
         size ??= EnemyModel.Read(targetPath, targetPath).BoundingSize
             ?? throw new FitException($"{targetPath} has no mesh to measure.");
-        Fitter.Fit(pingu, emd, size);
+        Fitter.Fit(pingu, emd, size, id);
         var tim = Texture.Convert(
             File.ReadAllBytes(pinguTimPath), pinguTimPath, ReadLimits(targetPath, inventoryTim), emd.Md1);
 

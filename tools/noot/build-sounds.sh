@@ -12,6 +12,8 @@ with open("tools/noot/sound-map.json", encoding="utf-8") as f:
     sound_map = json.load(f)
 with open("tools/noot/zombie-sap-slots.json", encoding="utf-8") as f:
     zombie_slots = json.load(f)
+with open("tools/noot/boss-sap-slots.json", encoding="utf-8") as f:
+    boss_slots = json.load(f)
 
 for folder, saps in sound_map["folders"].items():
     out = os.path.join(noot, folder)
@@ -19,8 +21,14 @@ for folder, saps in sound_map["folders"].items():
     for stale in glob.glob(os.path.join(glob.escape(out), "enemy*.wav")):
         os.remove(stale)
     for sap in saps:
-        for slot, entry in sound_map["saps"][sap].items():
+        for slot, entry in sound_map["saps"].get(sap, {}).items():
             shutil.copyfile(f"{pingu}/enemy06_{entry['clip']}.wav", f"{out}/{sap}_{slot}.wav")
+    # Boss saps also get every slot the map leaves out, cycling through the 12 clips.
+    for sap in saps:
+        for slot in range(boss_slots.get(sap, {}).get("slots", 0)):
+            path = f"{out}/{sap}_{slot}.wav"
+            if not os.path.exists(path):
+                shutil.copyfile(f"{pingu}/enemy06_{slot % 12}.wav", path)
     # Zombie folders (EM010 to EM01F) also get every slot the map leaves out.
     if glob.glob(os.path.join(glob.escape(out), "EM01[0-9A-F].EMD")):
         for sap, table in zombie_slots.items():

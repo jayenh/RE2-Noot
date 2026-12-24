@@ -22,11 +22,19 @@ public class NootSoundTests
         foreach (var folder in folders.EnumerateObject())
         {
             var expected = folder.Value.EnumerateArray()
-                .SelectMany(sap => saps.GetProperty(sap.GetString()!).EnumerateObject()
-                    .Select(slot => (
-                        File: $"{sap.GetString()}_{slot.Name}.wav",
-                        Clip: slot.Value.GetProperty("clip").GetInt32())))
+                .SelectMany(sap => saps.TryGetProperty(sap.GetString()!, out var slots)
+                    ? slots.EnumerateObject()
+                        .Select(slot => (
+                            File: $"{sap.GetString()}_{slot.Name}.wav",
+                            Clip: slot.Value.GetProperty("clip").GetInt32()))
+                    : [])
                 .ToDictionary(x => x.File, x => x.Clip);
+            // Boss saps also get every slot in the boss slot table the map leaves out.
+            using var bossTable = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "boss-sap-slots.json")));
+            foreach (var sap in folder.Value.EnumerateArray())
+                if (bossTable.RootElement.TryGetProperty(sap.GetString()!, out var boss))
+                    for (var slot = 0; slot < boss.GetProperty("slots").GetInt32(); slot++)
+                        expected.TryAdd($"{sap.GetString()}_{slot}.wav", slot % 12);
             // Zombie folders also get every slot in the zombie slot table the map leaves out.
             if (Directory.GetFiles(Path.Combine(Noot, folder.Name))
                 .Any(x => Regex.IsMatch(Path.GetFileName(x), @"^EM01[0-9A-F]\.EMD$", RegexOptions.IgnoreCase)))
