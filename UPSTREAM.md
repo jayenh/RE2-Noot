@@ -45,6 +45,7 @@ The changes made after import are listed in [Divergences from upstream](#diverge
 |---|---|---|
 | Christmas datapack | The `Christmas Files/` packs are baked into every build and publish under `datapacks/`. | [docs/datapacks.md](docs/datapacks.md) |
 | `[NOOT]` datapack | The `Noot Files/` packs are baked in the same way. The folder is optional. | [docs/datapacks.md](docs/datapacks.md), [`Noot Files/`](Noot%20Files/) |
+| Datapack order and title pictures | Datapacks are loaded in alphabetical order, so the `[NOOT]` pack's title pictures replace the Christmas ones. | [docs/datapacks.md](docs/datapacks.md#which-pack-wins) |
 | Enemy skin limit | `RandoConfig.MaxEnemySkins` is raised from 35 to 64. Skins 35-63 are stored in an extra block at the end of the config string, which upstream ignores. | [docs/divergence-skin-limit.md](docs/divergence-skin-limit.md) |
 | Noot Noot mode setting | `RandoConfig.NootNootMode` is a new flag, off by default. Nothing reads it yet. It is stored as the last bit of the same extra block. | [docs/divergence-noot-config.md](docs/divergence-noot-config.md) |
 | Noot Noot mode skin selection | With the mode on, creature enemies use `[NOOT]` skins and ignore the enemy skin selection. Only RE2 is affected. | [docs/noot/mode.md](docs/noot/mode.md) |
