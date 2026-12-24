@@ -1,5 +1,6 @@
 using IntelOrca.Biohazard;
 using IntelOrca.Biohazard.Model;
+using NootRender;
 using Xunit;
 
 namespace IntelOrca.Biohazard.BioRand.Cli.Tests;
@@ -34,6 +35,8 @@ public class NootZombieSkinTests
 
             var tim = new TimFile(timPath);
             Assert.True(tim.Width > 0 && tim.Height > 0);
+
+            Assert.Empty(RenderCommand.Render(emdPath, timPath).Score.Failures());
         }
     }
 }
