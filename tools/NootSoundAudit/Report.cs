@@ -13,7 +13,7 @@ public static class Report
         Line();
         if (audit.CountsAreExpected)
         {
-            Line("Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json`, not measured from a game install.");
+            Line("Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json` and `boss-sap-slots.json` (boss counts are minimums), not measured from a game install.");
             Line();
         }
         Line("## Sound banks");
@@ -39,6 +39,23 @@ public static class Report
         }
         if (uncovered.Length == 0)
             Line("None.");
+
+        Line();
+        Line("## Bosses");
+        Line();
+        Line("Bank `room` means the code leaves the room's own bank. See [boss-sounds.md](boss-sounds.md) for how sure each sap is.");
+        Line();
+        Line("| ID | Boss | Bank | Sap | Slots in sap | Slots written by [NOOT] skins |");
+        Line("|---|---|---|---|---|---|");
+        foreach (var boss in audit.Bosses)
+        {
+            var sap = boss.Sap is int number ? SapName(number) : "**NO SAP MAPPING**";
+            var count = boss.Sap is int x ? Count(audit, x) : "unknown";
+            var written = boss.Written.Count == 0
+                ? "none"
+                : string.Join("; ", boss.Written.Select(s => $"{SapName(s.Sap)}: {Ranges(s.Written)}"));
+            Line($"| 0x{boss.Id:X2} | {boss.Name} | {boss.SoundBank?.ToString() ?? "room"} | {sap} | {count} | {written} |");
+        }
 
         foreach (var folder in audit.Folders)
         {

@@ -109,6 +109,22 @@ public sealed class NootBradSoundTests : IDisposable
         Assert.Equal([100, 0, 0], SampleSizes(50));
     }
 
+    [Theory]
+    [InlineData("[AAA] Birkin", false, 19)]
+    [InlineData("[NOOT] Pingu Birkin", true, 20)]
+    public void Boss_sap_numbers_only_apply_to_noot_skins(string name, bool noot, int written)
+    {
+        // Birkin 2 is guessed to use enemy20. Other skins still write the first sap they have.
+        WriteSkin(name, 0x31, ("enemy19_0", 100), ("enemy20_0", 100));
+        WriteSap(19, 1);
+        WriteSap(20, 1);
+
+        Run(noot);
+
+        Assert.True(File.Exists(ModSap(written)));
+        Assert.False(File.Exists(ModSap(written == 19 ? 20 : 19)));
+    }
+
     private string ModSap(int number) => Path.Combine(_root, "mod", "common", "sound", "enemy", $"enemy{number:00}.sap");
 
     private int[] SampleSizes(int number) => new SapFile(ModSap(number)).WavFiles

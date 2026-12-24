@@ -1,0 +1,7 @@
+{
+  "enemy16": { "slots": 2, "source": "Minimum: [XMAS] Presents replaces slot 1" },
+  "enemy19": { "slots": 3, "source": "Minimum: [XMAS] Mutant Santa 1 replaces slots 0 and 2" },
+  "enemy20": { "slots": 8, "source": "Minimum: [XMAS] Mutant Santa 1 replaces slots 0, 2 and 7" },
+  "enemy23": { "slots": 15, "source": "Minimum: [XMAS] Mutant Santa 3 replaces slots 0-14" },
+  "enemy59": { "slots": 20, "source": "Minimum: [XMAS] G Santa replaces slots 1, 10, 11 and 19" }
+}

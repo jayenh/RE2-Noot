@@ -34,23 +34,23 @@ over the EMD's three animation sets. Parents lists the parent of bone 0, 1, 2...
 | 0x24 | LICKER GREY | 8 | G04 | 22 | 26 | 659 × 3429 × 1023 | 256×256, 8bpp | `[XMAS] Elf 2/em024.emd` |
 | 0x25 | SPIDER | 0 | G06 | 20 | 16 | 1374 × 1841 × 2368 | 256×256, 8bpp | `[XMAS] Turkey/EM025.EMD` |
 | 0x26 | BABY SPIDER | 0 | - | - | - | - | - | - |
-| 0x27 | G EMBRYO | 0 | G07 | 10 | 21 | 1409 × 666 × 510 | 128×256, 8bpp | `[XMAS] Presents/EM027.EMD` |
-| 0x28 | G ADULT | 0 | G08 | 23 | 19 | 3210 × 6297 × 1937 | 512×256, 8bpp | `[XMAS] G Santa/em028.EMD` |
+| 0x27 | G EMBRYO | 16 | G07 | 10 | 21 | 1409 × 666 × 510 | 128×256, 8bpp | `[XMAS] Presents/EM027.EMD` |
+| 0x28 | G ADULT | 59 | G08 | 23 | 19 | 3210 × 6297 × 1937 | 512×256, 8bpp | `[XMAS] G Santa/em028.EMD` |
 | 0x29 | COCKROACH | 0 | - | - | - | - | - | - |
 | 0x2A | TYRANT 1 | 12 | G09 | 16 | 25 | 1133 × 3953 × 1648 | 256×256, 8bpp | `[XMAS] Giga Santa/em02a.EMD` |
-| 0x2B | TYRANT 2 | 0 | G10 | 21 | 20 | 1092 × 4227 × 2158 | 384×256, 8bpp | `[XMAS] Super Santa/EM02B.EMD` |
-| 0x2C | - | 0 | G11 | 6 | 4 | 560 × 2495 × 548 | 128×256, 8bpp | `[XMAS] Super Santa/em02c.EMD` |
+| 0x2B | TYRANT 2 | 12 | G10 | 21 | 20 | 1092 × 4227 × 2158 | 384×256, 8bpp | `[XMAS] Super Santa/EM02B.EMD` |
+| 0x2C | - | 12 | G11 | 6 | 4 | 560 × 2495 × 548 | 128×256, 8bpp | `[XMAS] Super Santa/em02c.EMD` |
 | 0x2D | ZOMBIE ARMS | 0 | G12 | 15 | 8 | 1743 × 818 × 401 | 128×256, 8bpp | `[XMAS] Arms/EM02D.EMD` |
 | 0x2E | IVY | 13 | G13 | 26 | 31 | 3915 × 5527 × 2946 | 256×256, 8bpp | `[XMAS] Christmas Tree/EM02E.EMD` |
 | 0x2F | VINES | 0 | G14 | 3 | 7 | 150 × 2581 × 174 | 128×256, 8bpp | `[XMAS] Elf 1/EM02F.EMD` |
-| 0x30 | BIRKIN 1 | 0 | G15 | 16 | 29 | 2161 × 3613 × 1876 | 384×256, 8bpp | `[XMAS] Mutant Santa 1/em030.EMD` |
-| 0x31 | BIRKIN 2 | 0 | G16 | 18 | 25 | 1181 × 3740 × 2089 | 384×256, 8bpp | `[XMAS] Mutant Santa 2/em031.EMD` |
-| 0x32 | BIRKIN 3 | 0 | - | - | - | - | - | - |
-| 0x33 | BIRKIN 4 | 0 | G17 | 29 | 28 | 1496 × 4878 × 2978 | 384×256, 8bpp | `[XMAS] Mutant Santa 3/EM033.EMD` |
-| 0x34 | BIRKIN 5 | 0 | G18 | 27 | 32 | 4469 × 3892 × 2328 | 384×256, 8bpp | `[XMAS] Mutant Santa 4/em034.EMD` |
+| 0x30 | BIRKIN 1 | 19 | G15 | 16 | 29 | 2161 × 3613 × 1876 | 384×256, 8bpp | `[XMAS] Mutant Santa 1/em030.EMD` |
+| 0x31 | BIRKIN 2 | 20 | G16 | 18 | 25 | 1181 × 3740 × 2089 | 384×256, 8bpp | `[XMAS] Mutant Santa 2/em031.EMD` |
+| 0x32 | BIRKIN 3 | 23 | - | - | - | - | - | - |
+| 0x33 | BIRKIN 4 | 23 | G17 | 29 | 28 | 1496 × 4878 × 2978 | 384×256, 8bpp | `[XMAS] Mutant Santa 3/EM033.EMD` |
+| 0x34 | BIRKIN 5 | 23 | G18 | 27 | 32 | 4469 × 3892 × 2328 | 384×256, 8bpp | `[XMAS] Mutant Santa 4/em034.EMD` |
 | 0x35 | - | 0 | - | - | - | - | - | - |
-| 0x36 | - | 0 | G19 | 2 | 12 | 5481 × 2488 × 3643 | 512×256, 8bpp | `[XMAS] Mutant Santa 5/em036.EMD` |
-| 0x37 | - | 0 | G20 | 4 | 30 | 9366 × 1007 × 1059 | 128×256, 8bpp | `[XMAS] Mutant Santa 5/em037.EMD` |
+| 0x36 | - | 59 | G19 | 2 | 12 | 5481 × 2488 × 3643 | 512×256, 8bpp | `[XMAS] Mutant Santa 5/em036.EMD` |
+| 0x37 | - | 59 | G20 | 4 | 30 | 9366 × 1007 × 1059 | 128×256, 8bpp | `[XMAS] Mutant Santa 5/em037.EMD` |
 | 0x38 | - | 0 | - | - | - | - | - | - |
 | 0x39 | IVY PURPLE | 13 | G13 | 26 | 31 | 3915 × 5527 × 2946 | 256×256, 8bpp | `[XMAS] Christmas Tree/EM039.EMD` |
 | 0x3A | GIANT MOTH | 0 | G21 | 13 | 15 | 3618 × 1943 × 4014 | 256×256, 8bpp | `[XMAS] Fairy/EM03A.EMD` |

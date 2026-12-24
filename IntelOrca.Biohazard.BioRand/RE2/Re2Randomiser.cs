@@ -379,6 +379,11 @@ namespace IntelOrca.Biohazard.BioRand.RE2
 
                 // Do not replace the same sap again
                 var relevantSapNumber = ((Re2EnemyHelper)EnemyHelper).GetEnemySapNumber(id);
+                if (((Re2EnemyHelper)EnemyHelper).IsNootOnlySap(id) &&
+                    !skin.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase))
+                {
+                    relevantSapNumber = 0;
+                }
                 foreach (var fileName in DataManager.GetFiles(enemyDir))
                 {
                     var file = Path.Combine(enemyDir, fileName);
