@@ -172,6 +172,12 @@ public static partial class BossReport
         Line();
         Line(Summary(results));
         Line();
+        if (!results.Any(x => x.Failed))
+        {
+            Line("**No error points at a fitter bug.** The structural EMD and TIM problems that these checks look " +
+                "for are ruled out as the cause of the graphics freeze; see [the boss fitter](boss-fitter.md#validator-findings).");
+            Line();
+        }
         Line("| Skin | Result | Errors | Warnings | Unexpected differences |");
         Line("|---|---|---|---|---|");
         foreach (var x in results)

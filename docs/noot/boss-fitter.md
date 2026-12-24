@@ -6,8 +6,7 @@ the shape is made differently. Regular enemies do not use any of this.
 
 ![Every boss from the front and the side, posed](../images/noot-bosses/boss-fitter.png)
 
-These are new fits, not the committed skins, which need regenerating with
-`tools/noot/build-bosses.sh` to match.
+The committed skins are these fits, made with `tools/noot/build-bosses.sh`.
 
 ## Method
 
@@ -73,3 +72,31 @@ the normal body rather than the old spare, and its face was distorted.
   which is why it looked tumbled; it now avoids upside-down frames (see
   [render check](render-check.md)).
 - G Adult's huge arm and tail, and Birkin 5's six limbs, still reach well past Pingu's body.
+
+## Validator findings
+
+The game's graphics freeze when a Birkin is in a scene. The
+[boss validator](boss-emd-validator.md) was run on every boss skin to find a fitter bug behind it,
+Birkin forms first. **It found no errors or warnings, so there was no bug to fix.** The fitter,
+the validator's checks and the skins are unchanged. See the
+[report](boss-emd-validation-report.md).
+
+This rules out the structural EMD and TIM problems that the validator checks for: bad polygon
+indices, morphs of missing vertices, misaligned or overlapping sections, bone and animation
+mismatches, and inconsistent TIMs. Two things outside the validator were also checked by hand:
+
+- Building every boss again gives the committed files byte for byte, so no skin is out of date.
+- Each polygon list's texture coordinates are inside the mesh section, and no polygon uses the
+  same vertex twice.
+
+What is left is limits in the game that the files do not show. The validator does not check
+these, and nothing here shows that they cause the freeze:
+
+| Skin | EMD bytes (Christmas) | Vertices (Christmas) | Polygons (Christmas) |
+|---|---|---|---|
+| Birkin 1 | 177924 (159772) | 1717 (833) | 1674 (1183) |
+| Birkin 2 | 211972 (193124) | 1553 (684) | 1650 (965) |
+| Birkin 4 | 236968 (204968) | 1866 (788) | 2024 (1065) |
+| Birkin 5 | 293324 (273812) | 2075 (1031) | 1964 (1427) |
+
+`NootBossReportTests` runs the validator on every boss skin and fails on any error.

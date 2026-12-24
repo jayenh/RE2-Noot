@@ -4,6 +4,8 @@ Made by `NootRender --validate-bosses`; see [the validator](boss-emd-validator.m
 
 11 passed, 0 failed, 1 with no skin.
 
+**No error points at a fitter bug.** The structural EMD and TIM problems that these checks look for are ruled out as the cause of the graphics freeze; see [the boss fitter](boss-fitter.md#validator-findings).
+
 | Skin | Result | Errors | Warnings | Unexpected differences |
 |---|---|---|---|---|
 | Birkin 1 | PASS | 0 | 0 | 0 |
