@@ -89,6 +89,27 @@ public sealed class Shape(IEnumerable<Face> faces)
         return new Shape(faces);
     }
 
+    /// <summary>A closed octahedron, the smallest shape used, textured with a single point of the TIM.</summary>
+    public static Shape Octahedron(Face colour)
+    {
+        Corner At(Vector3 p) => new(p, p * NormalLength, colour.A.Uv);
+
+        var faces = new List<Face>();
+        foreach (var x in new[] { Vector3.UnitX, -Vector3.UnitX })
+        {
+            foreach (var y in new[] { Vector3.UnitY, -Vector3.UnitY })
+            {
+                foreach (var z in new[] { Vector3.UnitZ, -Vector3.UnitZ })
+                {
+                    // Every other face is mirrored, so is turned to face outwards.
+                    var (b, c) = x.X * y.Y * z.Z > 0 ? (y, z) : (z, y);
+                    faces.Add(new Face(At(x), At(b), At(c), colour.Clut, colour.Page));
+                }
+            }
+        }
+        return new Shape(faces);
+    }
+
     private Shape Map(Func<Vector3, Vector3> position, Func<Vector3, Vector3> normal)
     {
         Corner Apply(Corner c) => c with { Position = position(c.Position), Normal = normal(c.Normal) };
@@ -222,12 +243,13 @@ public sealed class Shape(IEnumerable<Face> faces)
     }
 
     /// <summary>Converts to an MD1 part, which starts with <paramref name="reserved"/> unused vertices.</summary>
-    public Md1.Builder.Part ToPart(int reserved)
+    /// <param name="padding">Where to put the unused vertices, or null for the first corner.</param>
+    public Md1.Builder.Part ToPart(int reserved, Vector3? padding = null)
     {
         var part = new Md1.Builder.Part();
         var positions = new Dictionary<Md1.Vector, ushort>();
         var normals = new Dictionary<Md1.Vector, ushort>();
-        part.Positions.AddRange(Enumerable.Repeat(ToMd1(Faces[0].A.Position), reserved));
+        part.Positions.AddRange(Enumerable.Repeat(ToMd1(padding ?? Faces[0].A.Position), reserved));
 
         foreach (var face in Faces)
         {

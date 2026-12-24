@@ -8,7 +8,8 @@ the shape is made differently. Regular enemies do not use any of this.
 
 The committed skins are these fits, made with `tools/noot/build-bosses.sh`.
 They were made before the fitter could merge triangles into [quads](../noot-boss-fitter-quads.md), so
-use `--quads off` to get the same files.
+use `--quads off` to get the same files. Birkin 1 and G5 also differ in their
+[spare parts](#spare-parts), which were made smaller later.
 
 ## Method
 
@@ -56,8 +57,13 @@ used for the belly patch and the eyes.
 
 ## Spare parts
 
-A spare as big as the body is a whole Pingu of the spare's own size. Other spares are a black
-wing if long, or a black body if not. Specks stay specks.
+A spare as big as the body is a whole Pingu of the spare's own size. Only G5 has one. Other spares
+are a black octahedron of the spare's own size: 6 vertices and 8 triangles. Specks stay specks.
+Vertices reserved for morph data are unused, and are at the centre of the spare.
+
+Birkin 1 is the only Birkin with spares (parts 16 to 18). They used to be a wing or a body of about
+30 triangles each. The parts of 212 vertices and 384 triangles in every Birkin are not spares: they
+are its two feet, which are Pingu's own.
 
 **G5 (0x36)** swaps in a spare for its body while it morphs. The morph data moves the first 635
 vertices of that part, so they are kept unused, leaving 237 for Pingu. His feet and the back of

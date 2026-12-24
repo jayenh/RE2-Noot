@@ -199,14 +199,15 @@ public sealed class BossFit
 
     /// <summary>
     /// The mesh for a spare part that the game swaps in. One as big as the body, such as the part
-    /// that G5 morphs, is all of Pingu. Others are a wing or body of the old part's size.
+    /// that G5 morphs, is all of Pingu, as it is seen instead of the body. Others are an octahedron
+    /// of the old part's size, to keep the mesh small.
     /// </summary>
     public Shape Spare(Box box, Box body)
     {
         if (box.LongestSide < body.LongestSide * 0.02f)
             return _pingu.Speck;
         if (box.Volume < body.Volume)
-            return Extra(box);
+            return _pingu.Filler.FitTo(box);
         var scale = ScaleTo(box.Size);
         return Shape.Join([_body, HeadFor(scale), .. _wings, .. _feet])
             .Move(-(_natural.Centre with { Y = _natural.Max.Y }))
@@ -218,9 +219,10 @@ public sealed class BossFit
     /// Converts to a part, merging vertices of the feet and the back of the head if there are too
     /// many. The face, body and wings are kept as they are.
     /// </summary>
-    public Md1.Builder.Part ToPart(Shape shape, int reserved)
+    /// <param name="padding">Where to put the reserved vertices, or null for the first corner.</param>
+    public Md1.Builder.Part ToPart(Shape shape, int reserved, Vector3? padding = null)
     {
-        var part = shape.ToPart(reserved);
+        var part = shape.ToPart(reserved, padding);
         if (part.Positions.Count <= Fitter.MaxPartVertices)
             return part;
 
@@ -228,7 +230,7 @@ public sealed class BossFit
         var size = shape.Bounds.LongestSide;
         for (var cell = 0.01f; cell < 0.5f; cell *= 1.05f)
         {
-            part = Shape.Join([plain, .. smooth.Select(x => x.Merge(size * cell))]).ToPart(reserved);
+            part = Shape.Join([plain, .. smooth.Select(x => x.Merge(size * cell))]).ToPart(reserved, padding);
             if (part.Positions.Count <= Fitter.MaxPartVertices)
                 return part;
         }

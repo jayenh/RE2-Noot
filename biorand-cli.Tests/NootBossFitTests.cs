@@ -222,6 +222,57 @@ public sealed class NootBossFitTests(NootBossFitTests.Bosses bosses) : IClassFix
     }
 
     [Fact]
+    public void Birkin_1_spares_are_small_closed_shapes()
+    {
+        var target = Fitter.ReadEmd(Target(0x30));
+        var emd = Fitter.ReadEmd(bosses.Emd(0x30));
+        var (old, parts) = (target.Md1.ToBuilder().Parts, emd.Md1.ToBuilder().Parts);
+        var bones = emd.GetEmr(0).NumParts;
+
+        Assert.Equal(old.Count, parts.Count);
+        Assert.Equal(19, parts.Count);
+        for (var i = bones; i < parts.Count; i++)
+        {
+            var part = parts[i];
+            // All but the last 6 vertices are unused, and there are enough for the morph data.
+            var reserved = part.Positions.Count - 6;
+            Assert.Equal(8, part.Triangles.Count);
+            Assert.Empty(part.Quads);
+            Assert.True(reserved >= old[i].Positions.Count);
+            Assert.All(part.Triangles, x => Assert.True(Math.Min(x.v0, Math.Min(x.v1, x.v2)) >= reserved));
+
+            // The same size as the old part, with the vertices kept for the morph at its centre.
+            var shape = Shape.FromPart(part, Vector3.Zero);
+            var (box, was) = (shape.Bounds, Box.Around(old[i].Positions.Select(Shape.ToVector)));
+            Assert.True(Vector3.Distance(box.Min, was.Min) < 2 && Vector3.Distance(box.Max, was.Max) < 2);
+            Assert.All(part.Positions.Take(reserved), x => Assert.True(Vector3.Distance(Shape.ToVector(x), box.Centre) < 2));
+
+            // Closed: every edge is shared with one face that runs along it the other way.
+            var edges = shape.Faces
+                .SelectMany(x => new[] { (x.A.Position, x.B.Position), (x.B.Position, x.C.Position), (x.C.Position, x.A.Position) })
+                .ToHashSet();
+            Assert.Equal(24, edges.Count);
+            Assert.All(edges, x => Assert.Contains((x.Item2, x.Item1), edges));
+            Assert.All(shape.Faces, x => Assert.True(Vector3.Dot(
+                Vector3.Cross(x.B.Position - x.A.Position, x.C.Position - x.A.Position), x.A.Position - box.Centre) > 0));
+        }
+    }
+
+    [Fact]
+    public void Birkin_1_is_smaller_than_with_wings_and_bodies_as_spares_and_still_valid()
+    {
+        // The bytes of its mesh, with quads, when its spares were wings and bodies.
+        const int before = 60412;
+        var (emd, tim) = (bosses.Emd(0x30), bosses.Tim(0x30));
+
+        Assert.True(Fitter.ReadEmd(emd).Md1.Data.Length < before);
+        // This includes that the morph data only moves vertices that each part has.
+        Assert.Empty(EmdStructure.Validate(emd));
+        Assert.True(UvCoverage.Read(emd, tim, ReadTim(Path.ChangeExtension(PinguEmd, ".TIM"))).Passed);
+        Assert.Empty(RenderCommand.Render(emd, tim).Score.Failures());
+    }
+
+    [Fact]
     public void Claws_and_tails_are_shaped_pieces_as_big_as_the_old_ones()
     {
         foreach (var (id, bones) in new[] { (0x2B, BossPlan.For(0x2B)!.Claws), (0x28, BossPlan.For(0x28)!.Tail) })
