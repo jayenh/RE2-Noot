@@ -7,7 +7,7 @@ public sealed record Result(Frame? Frame, Image Side, Image Front, Score Score);
 
 public static class RenderCommand
 {
-    private const string Usage = "Usage: NootRender --skin <skin folder> --out <directory>";
+    private const string Usage = "Usage: NootRender --skin <skin folder> --out <directory> [--morph <part>]";
     public const string ReportFileName = "report.txt";
 
     public static int Run(string[] args)
@@ -15,7 +15,8 @@ public static class RenderCommand
         var options = new Dictionary<string, string>();
         for (var i = 0; i + 1 < args.Length; i += 2)
             options[args[i]] = args[i + 1];
-        if (args.Length != 4 || !options.TryGetValue("--skin", out var skin) || !options.TryGetValue("--out", out var outDir))
+        int? morph = options.TryGetValue("--morph", out var value) && int.TryParse(value, out var part) ? part : null;
+        if (args.Length != (morph == null ? 4 : 6) || !options.TryGetValue("--skin", out var skin) || !options.TryGetValue("--out", out var outDir))
         {
             Console.Error.WriteLine(Usage);
             return 1;
@@ -23,7 +24,7 @@ public static class RenderCommand
 
         try
         {
-            return Run(skin, outDir) ? 0 : 1;
+            return Run(skin, outDir, morph) ? 0 : 1;
         }
         catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
         {
@@ -37,7 +38,26 @@ public static class RenderCommand
     {
         var emd = Fitter.ReadEmd(emdPath);
         var frame = Pose.Find(emd);
-        var shape = Pose.Apply(emd, frame);
+        return Render(emd, timPath, frame, Pose.Apply(emd, frame));
+    }
+
+    /// <summary>
+    /// Renders a model part way through its morph: with the given part in place of the body, in
+    /// one of the morph sets. Later sets are shown later in the animation.
+    /// </summary>
+    public static Result RenderMorph(string emdPath, string timPath, int part, int set)
+    {
+        var emd = Fitter.ReadEmd(emdPath);
+        var morph = new Morph(emd);
+        var frame = Pose.Find(emd) ?? throw new FitException("The model has no animation.");
+        var length = ((Edd1)emd.GetEdd(frame.Set)).GetFrames(frame.Animation).ToArray().Length;
+        frame = frame with { Time = (length - 1) * set / (morph.Count - 1) };
+        var offsets = morph.Apply(emd, part, set);
+        return Render(emd, timPath, frame, Pose.Apply(emd, frame, offsets));
+    }
+
+    private static Result Render(EmdFile emd, string timPath, Frame? frame, Shape shape)
+    {
         var texture = new Texture(timPath);
         var side = Renderer.Render(shape, texture, View.Side);
         var front = Renderer.Render(shape, texture, View.Front);
@@ -45,7 +65,7 @@ public static class RenderCommand
     }
 
     /// <summary>Renders and scores every model in a skin folder. True if all of them pass.</summary>
-    private static bool Run(string skin, string outDir)
+    private static bool Run(string skin, string outDir, int? morph)
     {
         var files = Directory.GetFiles(skin).Order(StringComparer.OrdinalIgnoreCase).ToArray();
         var models = files.Where(x => Path.GetExtension(x).Equals(".emd", StringComparison.OrdinalIgnoreCase)).ToArray();
@@ -62,12 +82,23 @@ public static class RenderCommand
             // A model that cannot be read fails, but the others are still checked.
             try
             {
-                var result = Render(model, tim ?? throw new FitException($"There is no {name}.TIM."));
-                Png.Save(result.Side, Path.Combine(outDir, name + "-side.png"));
-                Png.Save(result.Front, Path.Combine(outDir, name + "-front.png"));
-                var failures = result.Score.Failures();
-                passed &= failures.Count == 0;
-                report.Add(Describe(name, result, failures));
+                var texturePath = tim ?? throw new FitException($"There is no {name}.TIM.");
+                void Add(string label, Result result)
+                {
+                    Png.Save(result.Side, Path.Combine(outDir, label + "-side.png"));
+                    Png.Save(result.Front, Path.Combine(outDir, label + "-front.png"));
+                    var failures = result.Score.Failures();
+                    passed &= failures.Count == 0;
+                    report.Add(Describe(label, result, failures));
+                }
+
+                Add(name, Render(model, texturePath));
+                if (morph is int part)
+                {
+                    var sets = new Morph(Fitter.ReadEmd(model)).Count;
+                    for (var set = 0; set < sets; set++)
+                        Add($"{name}-morph{set}", RenderMorph(model, texturePath, part, set));
+                }
             }
             catch (Exception ex)
             {

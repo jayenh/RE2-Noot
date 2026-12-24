@@ -40,7 +40,7 @@ public static class Pose
     }
 
     /// <summary>The mesh with each part placed on its bone, in the given frame or else at rest.</summary>
-    public static Shape Apply(EmdFile emd, Frame? frame)
+    public static Shape Apply(EmdFile emd, Frame? frame, IReadOnlyList<Md1.Vector>? offsets = null)
     {
         // Some armatures only hold key frames, so the bones come from the first one that lists them.
         var skeleton = Enumerable.Range(0, Sets)
@@ -67,6 +67,8 @@ public static class Pose
                 return;
 
             var position = skeleton.GetRelativePosition(bone);
+            if (offsets != null && bone < offsets.Count)
+                (position.x, position.y, position.z) = (offsets[bone].x, offsets[bone].y, offsets[bone].z);
             var rotation = Matrix4x4.Identity;
             if (key is Emr.KeyFrame k)
             {

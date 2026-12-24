@@ -5,6 +5,7 @@ using IntelOrca.Biohazard.Model;
 using NootBoss;
 using NootFit;
 using NootInventory;
+using NootRender;
 using Xunit;
 
 namespace IntelOrca.Biohazard.BioRand.Cli.Tests;
@@ -58,6 +59,52 @@ public class NootBossSkinTests
             var tim = new TimFile(timPath);
             Assert.True(tim.Width > 0 && tim.Height > 0);
         }
+    }
+
+    [Theory]
+    [InlineData("G Embryo", "27")]
+    [InlineData("G Adult", "28")]
+    [InlineData("Tyrant 1", "2A")]
+    [InlineData("Tyrant 2", "2B")]
+    [InlineData("Tyrant 3", "2C")]
+    [InlineData("Birkin 1", "30")]
+    [InlineData("Birkin 2", "31")]
+    [InlineData("Birkin 4", "33")]
+    [InlineData("Birkin 5", "34")]
+    [InlineData("G5", "36")]
+    [InlineData("G5 Tentacle", "37")]
+    public void Boss_skin_passes_the_render_check(string name, string id)
+    {
+        var (emd, tim) = BossSkin(name, id);
+
+        Assert.Empty(RenderCommand.Render(emd, tim).Score.Failures());
+    }
+
+    [Fact]
+    public void G5_morph_leaves_pingu_whole()
+    {
+        var (emdPath, timPath) = BossSkin("G5", "36");
+        var emd = new EmdFile(BioVersion.Biohazard2, emdPath);
+        var morph = new Morph(emd);
+        Assert.Equal(5, morph.Count);
+
+        // The 635 vertices that the morph moves belong to part 2, and Pingu uses none of them.
+        var part = emd.Md1.ToBuilder().Parts[2];
+        Assert.All(part.Triangles, t => Assert.True(Math.Min(t.v0, Math.Min(t.v1, t.v2)) >= 635));
+        Assert.All(part.Quads, q => Assert.True(Math.Min(Math.Min(q.v0, q.v1), Math.Min(q.v2, q.v3)) >= 635));
+
+        var results = Enumerable.Range(0, morph.Count)
+            .Select(set => RenderCommand.RenderMorph(emdPath, timPath, 2, set))
+            .ToArray();
+        Assert.All(results, x => Assert.Empty(x.Score.Failures()));
+        Assert.Equal(morph.Count, results.Select(x => x.Frame).Distinct().Count());
+    }
+
+    private static (string Emd, string Tim) BossSkin(string name, string id)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "datapacks", "NootEdition", "re2", "emd",
+            $"[NOOT] Pingu {name}", $"EM0{id}");
+        return (path + ".EMD", path + ".TIM");
     }
 
     [Fact]
