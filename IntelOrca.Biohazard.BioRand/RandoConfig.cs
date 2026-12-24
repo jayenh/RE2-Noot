@@ -25,6 +25,7 @@ namespace IntelOrca.Biohazard.BioRand
         private const int NumBaseEnemySkins = 35;
         private const int NumExtendedEnemySkins = MaxEnemySkins - NumBaseEnemySkins;
         private const int NumExtendedEnemySkinDigits = (NumExtendedEnemySkins + 4) / 5;
+        private const byte NootNootBossesDigit = 1;
 
         public byte Version { get; set; } = LatestVersion;
         public byte Game { get; set; } = 2;
@@ -54,6 +55,7 @@ namespace IntelOrca.Biohazard.BioRand
         public bool ReduceSilences { get; set; }
         public bool RandomEvents { get; set; }
         public bool NootNootMode { get; set; }
+        public bool NootNootBosses { get; set; }
 
         // Numbers
         public byte Player0 { get; set; }
@@ -159,6 +161,9 @@ namespace IntelOrca.Biohazard.BioRand
 
                 // The spare bit of the block, see docs/divergence-noot-config.md
                 result.NootNootMode = reader.ReadFlag();
+
+                // An optional digit after the block, see docs/noot/bosses-config.md
+                result.NootNootBosses = reader.ReadDigit() == NootNootBossesDigit;
             }
             result.EnabledEnemySkins = enemySkins;
 
@@ -265,9 +270,13 @@ namespace IntelOrca.Biohazard.BioRand
                 extendedEnemySkins[i - NumBaseEnemySkins] = EnabledEnemySkins[i];
             }
             extendedEnemySkins[NumExtendedEnemySkins] = NootNootMode;
-            if (Array.IndexOf(extendedEnemySkins, true) != -1)
+            if (NootNootBosses || Array.IndexOf(extendedEnemySkins, true) != -1)
             {
                 writer.WriteArray(extendedEnemySkins.Length, extendedEnemySkins);
+            }
+            if (NootNootBosses)
+            {
+                writer.WriteDigit(NootNootBossesDigit);
             }
 
             return writer.ToString();
