@@ -10,6 +10,8 @@ pingu = "Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS] Pingu"
 noot = "Noot Files/DATAPACKS/NootEdition/data/re2/emd"
 with open("tools/noot/sound-map.json", encoding="utf-8") as f:
     sound_map = json.load(f)
+with open("tools/noot/zombie-sap-slots.json", encoding="utf-8") as f:
+    zombie_slots = json.load(f)
 
 for folder, saps in sound_map["folders"].items():
     out = os.path.join(noot, folder)
@@ -19,4 +21,11 @@ for folder, saps in sound_map["folders"].items():
     for sap in saps:
         for slot, entry in sound_map["saps"][sap].items():
             shutil.copyfile(f"{pingu}/enemy06_{entry['clip']}.wav", f"{out}/{sap}_{slot}.wav")
+    # Zombie folders (EM010 to EM01F) also get every slot the map leaves out.
+    if glob.glob(os.path.join(glob.escape(out), "EM01[0-9A-F].EMD")):
+        for sap, table in zombie_slots.items():
+            for slot in range(table["slots"]):
+                path = f"{out}/{sap}_{slot}.wav"
+                if not os.path.exists(path):
+                    shutil.copyfile(f"{pingu}/enemy06_{slot % 12}.wav", path)
 PY

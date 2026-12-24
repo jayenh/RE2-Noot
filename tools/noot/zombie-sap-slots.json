@@ -1,0 +1,7 @@
+{
+  "enemy04": { "slots": 14, "source": "docs/noot/sounds.md: slots 0-13" },
+  "enemy05": { "slots": 14, "source": "docs/noot/sounds.md: slots 0-13" },
+  "enemy37": { "slots": 28, "source": "Brad's sap (GetNootSapNumber). Never measured: SetBradSounds writes the enemy50 slots into it, the largest zombie count" },
+  "enemy50": { "slots": 28, "source": "docs/noot/sounds.md: slots 0-27" },
+  "enemy52": { "slots": 28, "source": "docs/noot/sounds.md: slots 0-27" }
+}

@@ -27,6 +27,15 @@ public class NootSoundTests
                         File: $"{sap.GetString()}_{slot.Name}.wav",
                         Clip: slot.Value.GetProperty("clip").GetInt32())))
                 .ToDictionary(x => x.File, x => x.Clip);
+            // Zombie folders also get every slot in the zombie slot table the map leaves out.
+            if (Directory.GetFiles(Path.Combine(Noot, folder.Name))
+                .Any(x => Regex.IsMatch(Path.GetFileName(x), @"^EM01[0-9A-F]\.EMD$", RegexOptions.IgnoreCase)))
+            {
+                using var table = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "zombie-sap-slots.json")));
+                foreach (var sap in table.RootElement.EnumerateObject())
+                    for (var slot = 0; slot < sap.Value.GetProperty("slots").GetInt32(); slot++)
+                        expected.TryAdd($"{sap.Name}_{slot}.wav", slot % 12);
+            }
             var actual = Directory.GetFiles(Path.Combine(Noot, folder.Name))
                 .Where(x => Path.GetFileName(x).StartsWith("enemy", StringComparison.OrdinalIgnoreCase))
                 .ToArray();

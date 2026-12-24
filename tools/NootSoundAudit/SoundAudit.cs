@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using IntelOrca.Biohazard;
 
@@ -15,13 +16,18 @@ public sealed record SkinFolder(string Name, IReadOnlyList<SapSlots> Saps);
 public sealed record SoundAudit(
     IReadOnlyList<Bank> Banks,
     IReadOnlyDictionary<int, int?> SlotCounts,
-    IReadOnlyList<SkinFolder> Folders)
+    IReadOnlyList<SkinFolder> Folders,
+    bool CountsAreExpected)
 {
     public static readonly IReadOnlyList<int> ZombieBanks = [1, 9, 45, 46, 47];
 
     /// <param name="emdDirectory">The data/re2/emd folder of the [NOOT] datapack.</param>
-    /// <param name="gameDir">The RE2 install, or null to leave slot counts unknown.</param>
-    public static SoundAudit Create(string emdDirectory, string? gameDir = null)
+    /// <param name="gameDir">The RE2 install, or null to use the expected slot counts.</param>
+    /// <param name="expectedSlots">Sap number to slot count, used only without a game install.</param>
+    public static SoundAudit Create(
+        string emdDirectory,
+        string? gameDir = null,
+        IReadOnlyDictionary<int, int>? expectedSlots = null)
     {
         var helper = new EnemyHelper();
         var zombies = Enumerable.Range(0, 256).Select(x => (byte)x).Where(helper.IsZombie).ToArray();
@@ -29,7 +35,7 @@ public sealed record SoundAudit(
             bank => bank,
             bank => zombies
                 .Where(x => helper.GetSoundBank(x) == bank)
-                .Select(helper.GetSapNumber)
+                .Select(helper.GetNootSapNumber)
                 .Where(x => x != 0)
                 .Distinct()
                 .Select(x => (int?)x)
@@ -48,7 +54,9 @@ public sealed record SoundAudit(
             .Order()
             .ToArray();
         var soundDir = gameDir == null ? null : FindSoundDirectory(gameDir);
-        var slotCounts = saps.ToDictionary(x => x, x => CountSlots(soundDir, x));
+        var slotCounts = saps.ToDictionary(x => x, x => soundDir != null
+            ? CountSlots(soundDir, x)
+            : expectedSlots != null && expectedSlots.TryGetValue(x, out var expected) ? expected : (int?)null);
 
         var covered = folders.SelectMany(x => x.Written.Keys).ToHashSet();
         var banks = ZombieBanks
@@ -71,7 +79,17 @@ public sealed record SoundAudit(
                         ? Enumerable.Range(0, count).Except(written).ToArray()
                         : null;
                     return new SapSlots(sap, written, missing);
-                }).ToArray())).ToArray());
+                }).ToArray())).ToArray(),
+            gameDir == null && expectedSlots != null);
+    }
+
+    /// <summary>Reads tools/noot/zombie-sap-slots.json.</summary>
+    public static IReadOnlyDictionary<int, int> ReadExpectedSlots(string path)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(path));
+        return json.RootElement.EnumerateObject().ToDictionary(
+            x => int.Parse(x.Name.AsSpan("enemy".Length)),
+            x => x.Value.GetProperty("slots").GetInt32());
     }
 
     private static bool IsZombieSkin(string folder, EnemyHelper helper) =>
@@ -107,11 +125,8 @@ public sealed record SoundAudit(
         Directory.EnumerateDirectories(directory)
             .Where(x => Path.GetFileName(x).Equals(name, StringComparison.OrdinalIgnoreCase));
 
-    private static int? CountSlots(string? soundDir, int sap)
+    private static int? CountSlots(string soundDir, int sap)
     {
-        if (soundDir == null)
-            return null;
-
         var path = Directory.EnumerateFiles(soundDir)
             .FirstOrDefault(x => Path.GetFileName(x).Equals($"enemy{sap:00}.sap", StringComparison.OrdinalIgnoreCase));
         return path == null ? null : new SapFile(path).WavFiles.Count;
@@ -130,12 +145,12 @@ public sealed record SoundAudit(
 
         public string GetName(byte id) => ((string)Call("GetEnemyName", id)).Trim();
 
-        public byte GetSapNumber(byte id) => (byte)Call("GetEnemySapNumber", id);
+        public byte GetNootSapNumber(byte id) => (byte)Call("GetNootSapNumber", id, true);
 
         public byte GetSoundBank(byte id) => (byte)Call("GetZombieSoundBank", id);
 
-        private object Call(string method, byte id) =>
+        private object Call(string method, params object[] args) =>
             _type.GetMethod(method, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static)!
-                .Invoke(_instance, [id])!;
+                .Invoke(_instance, args)!;
     }
 }

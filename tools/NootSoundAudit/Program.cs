@@ -32,7 +32,10 @@ if (repoRoot == null)
 }
 
 var emdDirectory = Path.Combine(repoRoot, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd");
-var report = Report.ToMarkdown(SoundAudit.Create(emdDirectory, gameDir));
+var report = Report.ToMarkdown(SoundAudit.Create(
+    emdDirectory,
+    gameDir,
+    SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", "zombie-sap-slots.json"))));
 if (outFile == null)
 {
     Console.Write(report);
