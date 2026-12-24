@@ -144,6 +144,24 @@ public sealed class NootUvCoverageTests : IDisposable
         Assert.DoesNotContain("page 0", text);
     }
 
+    [Theory]
+    [InlineData("Tyrant 1")]
+    [InlineData("Tyrant 2")]
+    [InlineData("Tyrant 3")]
+    public void Committed_tyrant_skin_shows_only_pingu(string name)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "biorand.sln")))
+            root = root.Parent!;
+        var skin = Path.Combine(root.FullName, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd",
+            $"[NOOT] Pingu {name}");
+        var pingu = Path.Combine(root.FullName, "Christmas Files", "DATAPACKS", "XmasEdition", "data", "re2", "emd",
+            "[XMAS] Pingu", "EM020.TIM");
+        var output = new StringWriter();
+
+        Assert.True(UvCoverage.RunSkin(skin, pingu, output), output.ToString());
+    }
+
     [Fact]
     public void Boss_mode_tables_only_boss_folders()
     {
