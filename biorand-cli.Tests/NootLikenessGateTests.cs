@@ -120,7 +120,8 @@ public class NootLikenessGateTests
         File.WriteAllBytes(Path.Combine(skin, model + ".TIM"), tim);
     }
 
-    private static IReadOnlySet<int> KnownGaps() =>
+    /// <summary>The IDs in tools/noot/known-gaps.txt, which every [NOOT] gate test skips.</summary>
+    internal static IReadOnlySet<int> KnownGaps() =>
         new HashSet<int>(File.ReadAllLines(RepoPath("tools", "noot", "known-gaps.txt"))
             .Where(x => !string.IsNullOrWhiteSpace(x))
             .Select(x => int.Parse(x.Trim()[2..], NumberStyles.HexNumber)));

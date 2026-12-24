@@ -94,11 +94,8 @@ public static class UvCoverage
     /// <summary>Checks every boss [NOOT] folder and prints a summary table. True if nothing is found.</summary>
     public static bool RunBosses(string emdDirectory, string pinguTim, TextWriter output)
     {
-        var skins = Directory.GetDirectories(emdDirectory)
-            .Where(x => s_bossFolder.IsMatch(Path.GetFileName(x)))
-            .Order(StringComparer.OrdinalIgnoreCase)
-            .ToArray();
-        if (skins.Length == 0)
+        var skins = BossFolders(emdDirectory);
+        if (skins.Count == 0)
             throw new FitException($"There are no boss [NOOT] folders in {emdDirectory}.");
 
         var pingu = ReadPingu(pinguTim);
@@ -114,6 +111,13 @@ public static class UvCoverage
         }
         return results.All(x => x.Result.Passed);
     }
+
+    /// <summary>The boss [NOOT] folders in an EMD directory, in name order.</summary>
+    public static IReadOnlyList<string> BossFolders(string emdDirectory) =>
+        Directory.GetDirectories(emdDirectory)
+            .Where(x => s_bossFolder.IsMatch(Path.GetFileName(x)))
+            .Order(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
 
     private sealed record SkinTotal(int Models, int Polygons, int Outside, int Other, int Errors)
     {
