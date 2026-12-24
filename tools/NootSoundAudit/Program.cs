@@ -35,7 +35,8 @@ var emdDirectory = Path.Combine(repoRoot, "Noot Files", "DATAPACKS", "NootEditio
 var report = Report.ToMarkdown(SoundAudit.Create(
     emdDirectory,
     gameDir,
-    SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", "zombie-sap-slots.json"))));
+    SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", "zombie-sap-slots.json")),
+    CreatureTable.Read(Path.Combine(repoRoot, "tools", "noot", "creature-sound-banks.json"))));
 if (outFile == null)
 {
     Console.Write(report);

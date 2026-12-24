@@ -58,6 +58,26 @@ public static class Report
             Line();
             Line("No [NOOT] zombie skin folders found.");
         }
+
+        if (audit.Creatures.Count != 0)
+        {
+            Line();
+            Line("## Creature sound banks");
+            Line();
+            Line("| Bank | Creatures | Sap in code | Sap checked | Slots in sap | Slots written | Slots unreplaced |");
+            Line("|---|---|---|---|---|---|---|");
+            foreach (var row in audit.Creatures)
+            {
+                var bank = row.Bank?.ToString() ?? "none";
+                var codeSap = row.CodeSap is int code ? SapName(code) : "**MISSING**";
+                var sap = row.Sap is int number ? SapName(number) : "unknown";
+                var count = row.SlotCount?.ToString() ?? "unknown";
+                if (row.Unconfirmed)
+                    count += " (unconfirmed)";
+                var unreplaced = row.Unreplaced == null ? "unknown" : Ranges(row.Unreplaced);
+                Line($"| {bank} | {string.Join(", ", row.Creatures)} | {codeSap} | {sap} | {count} | {Ranges(row.Written)} | {unreplaced} |");
+            }
+        }
         return text.ToString();
     }
 
