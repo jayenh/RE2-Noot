@@ -11,7 +11,9 @@ dotnet build tools/NootFit -c Release
 dotnet build tools/NootBoss -c Release
 
 fit() { # <tool> <group folder> <id> <target EMD under the Christmas emd folder>
-    dotnet run --project "tools/$1" -c Release --no-build -- \
+    local budget=off
+    case "$2" in Birkin*) budget=on ;; esac
+    dotnet run --project "tools/$1" -c Release --no-build -- --budget "$budget" \
         --pingu "$pingu/EM020.EMD" --pingu-tim "$pingu/EM020.TIM" \
         --target "$xmas/$4" --out "$noot/[NOOT] Pingu $2" --id "$3"
 }

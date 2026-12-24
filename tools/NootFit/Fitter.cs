@@ -45,8 +45,13 @@ public static class Fitter
     /// Pingu is. The feet are on the floor of the target's unposed figure.
     /// </summary>
     /// <param name="id">The enemy ID. Those with a <see cref="BossPlan"/> are fitted by that.</param>
-    /// <param name="quads">Whether to merge flat pairs of a boss's triangles. Not used for other enemies.</param>
-    public static FitScale Fit(PinguModel pingu, EmdFile target, BoundingSize size, int? id = null, bool quads = true)
+    /// <param name="quads">Whether to merge flat pairs of triangles, of a boss or a budgeted enemy.</param>
+    /// <param name="budgeted">
+    /// Whether the mesh has a size budget, so that an enemy which is not a boss gets quads and
+    /// small spare parts too.
+    /// </param>
+    public static FitScale Fit(
+        PinguModel pingu, EmdFile target, BoundingSize size, int? id = null, bool quads = true, bool budgeted = false)
     {
         var emr = Enumerable.Range(0, 3)
             .Select(target.GetEmr)
@@ -99,9 +104,20 @@ public static class Fitter
             return segments[part];
         }
 
+        // A spare smaller than the body is a small shape of its size, instead of a copy of a bone's mesh.
+        var body = oldBoxes[plan.Torso[0]]!.Value;
         var mesh = new Md1.Builder();
         for (var i = 0; i < oldParts.Count; i++)
-            mesh.Parts.Add(ShapeFor(i).ToPart(MorphVertices(target, oldParts, i, boneCount)));
+        {
+            var shape = ShapeFor(i);
+            var small = budgeted && i >= boneCount && shape != pingu.Speck && oldBoxes[i]!.Value.Volume < body.Volume;
+            if (small)
+                shape = pingu.Filler.FitTo(oldBoxes[i]!.Value);
+            var part = shape.ToPart(MorphVertices(target, oldParts, i, boneCount), small ? shape.Bounds.Centre : null);
+            if (budgeted && quads)
+                QuadMerger.Merge(part);
+            mesh.Parts.Add(part);
+        }
         CheckLimits(mesh);
         target.Md1 = mesh.ToMesh();
         return scale;

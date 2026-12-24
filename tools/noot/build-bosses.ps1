@@ -7,7 +7,8 @@ $pingu = "$xmas/[XMAS] Pingu"
 $noot = 'Noot Files/DATAPACKS/NootEdition/data/re2/emd'
 
 function Fit($tool, $group, $id, $target) {
-    dotnet run --project "tools/$tool" -c Release --no-build -- `
+    $budget = if ($group -like 'Birkin*') { 'on' } else { 'off' }
+    dotnet run --project "tools/$tool" -c Release --no-build -- --budget $budget `
         --pingu "$pingu/EM020.EMD" --pingu-tim "$pingu/EM020.TIM" `
         --target "$xmas/$target" --out "$noot/[NOOT] Pingu $group" --id $id
     if ($LASTEXITCODE -ne 0) { throw "$tool failed for 0x$id." }
