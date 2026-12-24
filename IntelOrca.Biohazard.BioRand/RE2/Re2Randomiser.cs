@@ -296,7 +296,21 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             var nootSkins = config.NootNootMode
                 ? allSkins.Where(x => x.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase)).ToArray()
                 : new EnemySkin[0];
+            // The dog is the exception: it gets the Christmas Pingu when that pack is present
+            var dogSkins = config.NootNootMode
+                ? allSkins.Where(x => x.FileName.Equals("[XMAS] Pingu", StringComparison.OrdinalIgnoreCase)).ToArray()
+                : new EnemySkin[0];
+            // Saps the forced skins have sounds for, which story character skins must not take
+            var nootSapNumbers = nootSkins
+                .Concat(dogSkins)
+                .Select(x => DataManager.GetPath(BiohazardVersion, Path.Combine("emd", x.FileName)))
+                .SelectMany(x => DataManager.GetFiles(x))
+                .Select(x => soundRegex.Match(Path.GetFileName(x)))
+                .Where(x => x.Success)
+                .Select(x => byte.Parse(x.Groups[1].Value))
+                .ToHashSet();
             var nootIds = nootSkins
+                .Concat(dogSkins)
                 .SelectMany(x => x.EnemyIds)
                 .Where(IsNootCreature)
                 .Distinct()
@@ -319,7 +333,9 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     if (selected is EnemySkin replaced && IsNpcOverwrite(replaced, id))
                         pldBag.Next();
 
-                    var candidates = nootSkins.Where(x => x.EnemyIds.Contains(id)).ToArray();
+                    var candidates = id == Re2EnemyIds.ZombieDog && dogSkins.Length != 0
+                        ? dogSkins
+                        : nootSkins.Where(x => x.EnemyIds.Contains(id)).ToArray();
                     selected = candidates.Length == 0 ? null : candidates[nootRng.Next(0, candidates.Length)];
                 }
 
@@ -402,6 +418,9 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                             continue;
 
                         if (replacedSapNumbers.Contains(enemySapNumber))
+                            continue;
+
+                        if (!IsNootCreature(id) && nootSapNumbers.Contains(enemySapNumber))
                             continue;
 
                         relevantSapNumber = enemySapNumber;
