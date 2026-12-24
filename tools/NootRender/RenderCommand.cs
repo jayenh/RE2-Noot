@@ -10,11 +10,14 @@ public static class RenderCommand
     private const string Usage =
         "Usage: NootRender --skin <skin folder> --out <directory> [--morph <part>]\n" +
         "       NootRender --coverage <skin folder> [--pingu-tim <TIM>]\n" +
-        "       NootRender --coverage-bosses <emd directory> [--pingu-tim <TIM>]";
+        "       NootRender --coverage-bosses <emd directory> [--pingu-tim <TIM>]\n" +
+        "       NootRender --validate-bosses [--out <file>]";
     public const string ReportFileName = "report.txt";
 
     public static int Run(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--validate-bosses")
+            return RunValidation(args);
         var options = new Dictionary<string, string>();
         for (var i = 0; i + 1 < args.Length; i += 2)
             options[args[i]] = args[i + 1];
@@ -36,6 +39,36 @@ public static class RenderCommand
             Console.Error.WriteLine($"Error: {ex.Message}");
             return 1;
         }
+    }
+
+    private static int RunValidation(string[] args)
+    {
+        if (args is not ([_] or [_, "--out", _]))
+        {
+            Console.Error.WriteLine(Usage);
+            return 1;
+        }
+
+        try
+        {
+            return BossReport.Run(FindRepository(), args.Length == 3 ? args[2] : null, Console.Out);
+        }
+        catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+            return 1;
+        }
+    }
+
+    /// <summary>The repository that holds the current directory.</summary>
+    private static string FindRepository()
+    {
+        for (var dir = new DirectoryInfo(Directory.GetCurrentDirectory()); dir != null; dir = dir.Parent)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "tools", "noot", "build-bosses.sh")))
+                return dir.FullName;
+        }
+        throw new FitException("The boss build script was not found. Run from inside the repository.");
     }
 
     private static int RunCoverage(string[] args, Dictionary<string, string> options)

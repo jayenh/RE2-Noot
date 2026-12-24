@@ -26,6 +26,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Likeness gate](likeness-gate.md): the test that runs the render check on every `[NOOT]` skin
 - [EMD structure check](emd-structure.md): find structural errors in an EMD without running the game
 - [EMD comparison](emd-compare.md): compare a skin's sizes and counts with its Christmas reference EMD
+- [Boss EMD and TIM validator](boss-emd-validator.md): run all three checks on every boss skin ([report](boss-emd-validation-report.md))
 - [Boss UV coverage test](boss-test.md): the test that runs the UV coverage check on every boss `[NOOT]` skin
 - [Boss likeness](likeness-bosses.md): render check results for the boss skins
 - [Tyrant skin regeneration](regen-tyrant.md): check results and renders for the rebuilt Tyrants
