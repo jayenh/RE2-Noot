@@ -38,17 +38,47 @@ public static partial class EmdCompare
                 var id = Convert.ToInt32(x.Groups[2].Value, 16);
                 return new BossReference(
                     id,
-                    Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD"),
-                    Path.Combine(repository, folders["xmas"], x.Groups[3].Value));
+                    Path.GetFullPath(Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD")),
+                    Path.GetFullPath(Path.Combine(repository, folders["xmas"], x.Groups[3].Value)));
             })
             .ToArray();
     }
+
+    /// <summary>
+    /// The creature skins and their references, as <see cref="Bosses"/>. Empty without their script.
+    /// </summary>
+    public static IReadOnlyList<BossReference> Creatures(string repository)
+    {
+        var path = Path.Combine(repository, "tools", "noot", "build-creatures.sh");
+        if (!File.Exists(path))
+            return [];
+
+        var script = File.ReadAllText(path);
+        var folders = FolderLine().Matches(script).ToDictionary(x => x.Groups[1].Value, x => x.Groups[2].Value);
+        return CreatureFitLine().Matches(script)
+            .Select(x =>
+            {
+                var id = Convert.ToInt32(x.Groups[2].Value, 16);
+                return new BossReference(
+                    id,
+                    Path.GetFullPath(Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD")),
+                    Path.GetFullPath(Path.Combine(repository, folders["xmas"], x.Groups[3].Value)));
+            })
+            .ToArray();
+    }
+
+    /// <summary>The bytes of an EMD's mesh section, or null if it cannot be found.</summary>
+    public static int? MeshBytes(string path) =>
+        EmdStructure.ReadSections(File.ReadAllBytes(path), [])[Array.IndexOf(EmdStructure.SectionNames.ToArray(), "mesh")]?.Length;
 
     [GeneratedRegex("""^(xmas|noot)="([^"]*)"\r?$""", RegexOptions.Multiline)]
     private static partial Regex FolderLine();
 
     [GeneratedRegex("""^fit \w+ "([^"]*)" ([0-9A-Fa-f]{2}) "([^"]*)"\r?$""", RegexOptions.Multiline)]
     private static partial Regex FitLine();
+
+    [GeneratedRegex("""^fit (\w+) ([0-9A-Fa-f]{2}) "([^"]*)"(?: "[^"]*")?\r?$""", RegexOptions.Multiline)]
+    private static partial Regex CreatureFitLine();
 
     public static IReadOnlyList<Difference> Compare(string referencePath, string skinPath) =>
         Compare(File.ReadAllBytes(referencePath), File.ReadAllBytes(skinPath));
