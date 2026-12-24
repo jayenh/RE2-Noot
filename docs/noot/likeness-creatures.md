@@ -13,9 +13,9 @@ unchanged. `NootCreatureSkinTests` checks that every one of them passes.
 | 0x24 | Licker grey | Pass | 80.7% | 3.8% | 15.3% | Pass |
 | 0x25 | Spider | Fail: white, orange | 70.0% | 6.6% | 23.4% | Pass |
 | 0x2D | Zombie arms | Fail: white, orange | 90.4% | 5.6% | 4.0% | Pass |
-| 0x2E | Ivy | Fail: orange | 63.0% | 3.3% | 33.6% | Pass |
+| 0x2E | Ivy | Fail: orange | 67.3% | 3.5% | 29.2% | Pass |
 | 0x2F | Vines | Fail: white | 73.3% | 13.1% | 13.3% | Pass |
-| 0x39 | Ivy purple | Fail: orange | 63.0% | 3.3% | 33.6% | Pass |
+| 0x39 | Ivy purple | Fail: orange | 67.3% | 3.5% | 29.2% | Pass |
 | 0x3A | Giant moth | Pass | 89.6% | 6.0% | 4.1% | Pass |
 
 Baby spider, cockroach and maggots have no reference model: see [known gaps](known-gaps.md).

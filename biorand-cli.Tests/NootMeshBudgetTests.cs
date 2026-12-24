@@ -124,6 +124,26 @@ public sealed class NootMeshBudgetTests : IDisposable
         });
     }
 
+    [Fact]
+    public void Committed_Alligator_and_Ivy_skins_fit_their_references_and_show_only_pingu()
+    {
+        var skins = EmdCompare.Creatures(Reference.Split("Christmas Files")[0])
+            .Where(x => Path.GetFileName(Path.GetDirectoryName(x.Skin)!) is "[NOOT] Pingu Alligator" or "[NOOT] Pingu Ivy")
+            .ToArray();
+
+        // The Alligator, and the green and purple Ivy.
+        Assert.Equal(3, skins.Length);
+        var path = Path.ChangeExtension(PinguEmd, ".TIM");
+        var pingu = new TimImage(File.ReadAllBytes(path), path);
+        Assert.All(skins, x =>
+        {
+            var (skin, reference) = (EmdCompare.MeshBytes(x.Skin), EmdCompare.MeshBytes(x.Reference));
+            Assert.True(skin <= reference, $"{x.Skin}: mesh is {skin} bytes, over the reference's {reference}.");
+            // The boss UV coverage test does not reach these two folders.
+            Assert.True(UvCoverage.Read(x.Skin, Path.ChangeExtension(x.Skin, ".TIM"), pingu).Passed, x.Skin);
+        });
+    }
+
     [Theory]
     [InlineData("build-bosses.sh", "Birkin*) budget=on")]
     [InlineData("build-bosses.ps1", "-like 'Birkin*'")]
