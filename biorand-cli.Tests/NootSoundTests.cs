@@ -35,6 +35,12 @@ public class NootSoundTests
                 if (bossTable.RootElement.TryGetProperty(sap.GetString()!, out var boss))
                     for (var slot = 0; slot < boss.GetProperty("slots").GetInt32(); slot++)
                         expected.TryAdd($"{sap.GetString()}_{slot}.wav", slot % 12);
+            // Creature saps in the audit table (Arms and Alligator) also get every slot in it.
+            using var creatureTable = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "creature-sound-banks.json")));
+            foreach (var sap in folder.Value.EnumerateArray())
+                if (creatureTable.RootElement.GetProperty("saps").TryGetProperty(sap.GetString()!, out var creature))
+                    for (var slot = 0; slot < creature.GetProperty("slots").GetInt32(); slot++)
+                        expected.TryAdd($"{sap.GetString()}_{slot}.wav", slot % 12);
             // Zombie folders also get every slot in the zombie slot table the map leaves out.
             if (Directory.GetFiles(Path.Combine(Noot, folder.Name))
                 .Any(x => Regex.IsMatch(Path.GetFileName(x), @"^EM01[0-9A-F]\.EMD$", RegexOptions.IgnoreCase)))
@@ -79,6 +85,21 @@ public class NootSoundTests
         foreach (var sap in map.RootElement.GetProperty("saps").EnumerateObject())
         {
             Assert.Equal(christmas[sap.Name], sap.Value.EnumerateObject().Select(x => int.Parse(x.Name)).Order());
+        }
+    }
+
+    [Fact]
+    public void Arms_and_alligator_have_a_file_for_every_slot_of_their_sap()
+    {
+        foreach (var (folder, sap) in new[] { ("[NOOT] Pingu Arms", "enemy15"), ("[NOOT] Pingu Alligator", "enemy17") })
+        {
+            using var table = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "creature-sound-banks.json")));
+            var slots = table.RootElement.GetProperty("saps").GetProperty(sap).GetProperty("slots").GetInt32();
+            var files = Directory.GetFiles(Path.Combine(Noot, folder), $"{sap}_*.wav")
+                .Select(x => Path.GetFileName(x)).Order(StringComparer.Ordinal);
+            Assert.Equal(
+                Enumerable.Range(0, slots).Select(i => $"{sap}_{i}.wav").Order(StringComparer.Ordinal),
+                files);
         }
     }
 

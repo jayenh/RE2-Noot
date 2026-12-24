@@ -21,6 +21,8 @@
     "enemy11": { "slots": 11, "source": "unconfirmed: highest datapack slot + 1" },
     "enemy13": { "slots": 14, "source": "unconfirmed: highest datapack slot + 1" },
     "enemy14": { "slots": 14, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy15": { "slots": 28, "source": "unconfirmed: largest count known for any enemy sap (Arms, see docs/noot/arms-alligator-sounds.md)" },
+    "enemy17": { "slots": 28, "source": "unconfirmed: largest count known for any enemy sap (Alligator, see docs/noot/arms-alligator-sounds.md)" },
     "enemy18": { "slots": 8, "source": "unconfirmed: highest datapack slot + 1" }
   }
 }

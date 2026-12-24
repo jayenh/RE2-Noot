@@ -11,6 +11,7 @@ try {
     $map = Get-Content -LiteralPath 'tools/noot/sound-map.json' -Raw | ConvertFrom-Json
     $zombieSlots = Get-Content -LiteralPath 'tools/noot/zombie-sap-slots.json' -Raw | ConvertFrom-Json
     $bossSlots = Get-Content -LiteralPath 'tools/noot/boss-sap-slots.json' -Raw | ConvertFrom-Json
+    $creatureSlots = (Get-Content -LiteralPath 'tools/noot/creature-sound-banks.json' -Raw | ConvertFrom-Json).saps
 
     foreach ($folder in $map.folders.PSObject.Properties) {
         $out = "$noot/$($folder.Name)"
@@ -29,6 +30,18 @@ try {
                 $path = "$out/${sap}_$slot.wav"
                 if (-not (Test-Path -LiteralPath $path)) {
                     Copy-Item -LiteralPath "$pingu/enemy06_$($slot % 12).wav" -Destination $path
+                }
+            }
+        }
+        # Creature saps in the audit table (Arms and Alligator) also get every slot the map leaves out.
+        foreach ($sap in $folder.Value) {
+            $count = $creatureSlots.PSObject.Properties[$sap]
+            if ($count) {
+                for ($slot = 0; $slot -lt $count.Value.slots; $slot++) {
+                    $path = "$out/${sap}_$slot.wav"
+                    if (-not (Test-Path -LiteralPath $path)) {
+                        Copy-Item -LiteralPath "$pingu/enemy06_$($slot % 12).wav" -Destination $path
+                    }
                 }
             }
         }
