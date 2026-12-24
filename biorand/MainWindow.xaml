@@ -249,6 +249,9 @@
                                     <Border x:Name="dropdownPlayer1Container">
                                         <ComboBox x:Name="dropdownPlayer1" />
                                     </Border>
+                                    <CheckBox Margin="0,4,0,0" x:Name="chkXmasOnlyRandomPlayer"
+                                        ToolTip="When a player character is set to Random, choose only characters whose name starts with [XMAS]. Applies to both Leon's and Claire's slots."
+                                        Content="[XMAS] only when Random" />
                                     <CheckBox Margin="0,4,0,0" x:Name="chkSwapCharacters"
                                         ToolTip="Allow male characters to play Claire's scenario, and female characters to play Leon's scenario."
                                         Content="Swap characters" />
