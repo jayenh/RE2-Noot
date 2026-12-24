@@ -109,6 +109,7 @@ public sealed class NootModeTests : IDisposable
         {
             Seed = 1,
             NootNootMode = true,
+            NootNootBosses = true,
             RandomEnemySkins = randomSkins,
             EnabledEnemySkins = skins
                 .Select(x => ticked == "all" || (ticked == "other" && !x.FileName.StartsWith("[NOOT]")))
@@ -207,6 +208,85 @@ public sealed class NootModeTests : IDisposable
         Assert.Equal("E8B5F23C8EEE4EE98A93FBBC5511457D1FDF493D7E075D26ED2998444C5C378F", hash);
     }
 
+    // Captured from the code as it was before NootNootBosses changed skin selection.
+    [Theory]
+    [InlineData(1,
+        "Setting EM020 to Original; Setting EM010 to [AAA] One; Setting EM051 to Original; Setting EM026 to Original; Setting EM02A to Original; Setting EM04B to Santa; Setting EM032 to [AAA] Boss; Setting enemy12.sap#0 to re2/emd/[AAA] Boss/enemy12_0.wav; Setting EM050 to Kendo; Setting EM011 to [AAA] One; Setting EM012 to Original",
+        "13CA849A46152866CF945148552F95FCA9E5219AE4E4CACE477D2AEBAF6C5589")]
+    [InlineData(23,
+        "Setting EM010 to [AAA] One; Setting EM04B to [AAA] One; Setting EM051 to Original; Setting EM011 to [AAA] One; Setting EM050 to Kendo; Setting EM020 to Original; Setting EM032 to Original; Setting EM02A to Original; Setting EM026 to [AAA] One; Setting EM012 to Original",
+        "1B3D45FD96F72049ED5876A5FED67E8A5B9AC7F7805E8359F4466393C216F57D")]
+    public void Both_off_gives_the_same_output_as_before(int seed, string expected, string expectedHash)
+    {
+        var (lines, hash) = RunWithBosses(noot: false, bosses: false, seed);
+
+        Assert.Equal(expected, string.Join("; ", lines));
+        Assert.Equal(expectedHash, hash);
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public void Mode_covers_creatures_and_bosses_setting_covers_bosses(bool noot, bool bosses)
+    {
+        for (var seed = 0; seed < 10; seed++)
+        {
+            var off = RunWithBosses(noot: false, bosses: false, seed).Lines;
+
+            var actual = RunWithBosses(noot, bosses, seed).Lines;
+
+            // The choice logged for an enemy, or null if it was not touched
+            static string? Choice(string[] lines, string id) =>
+                lines.SingleOrDefault(x => x.StartsWith($"Setting EM0{id} to "))?[17..];
+
+            Assert.Equal(bosses ? "[NOOT] Pingu Tyrant" : Choice(off, "2A"), Choice(actual, "2A"));
+            // Birkin 3 has no [NOOT] skin
+            Assert.Equal(bosses ? "Original" : Choice(off, "32"), Choice(actual, "32"));
+            foreach (var id in new[] { "10", "11", "12" })
+                Assert.Equal(noot ? "[NOOT] Pingu Zombie" : Choice(off, id), Choice(actual, id));
+            Assert.Equal(noot ? "[XMAS] Pingu" : Choice(off, "20"), Choice(actual, "20"));
+            foreach (var id in new[] { "4B", "50", "51" })
+                Assert.Equal(Choice(off, id), Choice(actual, id));
+            Assert.Equal(bosses, actual.Contains("Setting enemy12.sap#1 to re2/emd/[NOOT] Pingu Tyrant/enemy12_1.wav"));
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Bosses_setting_alone_without_random_skins_only_changes_bosses(bool randomSkins)
+    {
+        var (lines, _) = RunWithBosses(noot: false, bosses: true, seed: 1, randomSkins, ticked: _ => false);
+
+        Assert.Equal(
+            [
+                "Setting EM02A to [NOOT] Pingu Tyrant",
+                "Setting enemy12.sap#1 to re2/emd/[NOOT] Pingu Tyrant/enemy12_1.wav"
+            ],
+            lines);
+    }
+
+    // Adds boss skins to the made-up set. No [NOOT] or Pingu skin is ticked by default.
+    private (string[] Lines, string Hash) RunWithBosses(
+        bool noot, bool bosses, int seed, bool randomSkins = true, Func<EnemySkin, bool>? ticked = null)
+    {
+        var data = Path.Combine(_root, "data");
+        WriteSkin(data, "[AAA] Boss", 0x2A, 0x32);
+        WriteSkin(data, "[NOOT] Pingu Tyrant", 0x2A);
+        WriteSkin(data, "[XMAS] Pingu", 0x20);
+        WriteSound(data, "[AAA] Boss", "enemy12_0.wav");
+        WriteSound(data, "[NOOT] Pingu Tyrant", "enemy12_1.wav");
+        WriteSilentSaps();
+        var hash = "";
+        var lines = Run(
+            noot, randomSkins, seed, prefix: "Setting ",
+            ticked: ticked ?? (x => !x.FileName.StartsWith("[NOOT]") && !x.FileName.StartsWith("[XMAS]")),
+            inspect: mod => hash = HashFiles(mod), bosses: bosses);
+        return (lines.Select(x => x.Replace('\\', '/')).ToArray(), hash);
+    }
+
     // One hash over the names and contents of every file the run wrote.
     private static string HashFiles(string directory)
     {
@@ -295,7 +375,7 @@ public sealed class NootModeTests : IDisposable
     /// </summary>
     private string[] Run(
         bool noot, bool randomSkins, int seed = 1, string prefix = "Setting EM", Func<EnemySkin, bool>? ticked = null,
-        Action<string>? inspect = null)
+        Action<string>? inspect = null, bool bosses = false)
     {
         var run = Directory.CreateTempSubdirectory("nootmode-run").FullName;
         try
@@ -312,6 +392,7 @@ public sealed class NootModeTests : IDisposable
             {
                 Seed = seed,
                 NootNootMode = noot,
+                NootNootBosses = bosses,
                 RandomEnemySkins = randomSkins,
                 EnabledEnemySkins = ticked == null
                     ? Enumerable.Repeat(true, RandoConfig.MaxEnemySkins).ToArray()

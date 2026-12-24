@@ -244,7 +244,9 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             var sapLock = new object();
 
             // Change bank 5 to bank 9 (This means we don't need to override enemy41.sap)
-            SwapSoundBank(gameData, 5, 9);
+            // Noot bosses on its own must leave the zombies as they are
+            if (config.RandomEnemySkins || config.NootNootMode)
+                SwapSoundBank(gameData, 5, 9);
 
             var replacedSapNumbers = new HashSet<byte>();
             var sapSlotCounts = new Dictionary<byte, int>();
@@ -290,12 +292,16 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                 .Distinct()
                 .Shuffle(rng);
 
-            // Noot mode gives creatures a [NOOT] skin whatever is selected. It draws from its
-            // own RNG, so the choices for everything else do not change.
+            // Noot mode (creatures) and Noot bosses give a [NOOT] skin whatever is selected. They
+            // draw from their own RNG, so the choices for everything else do not change.
+            bool IsNootForced(byte id) => Re2EnemyIds.Bosses.Contains(id)
+                ? config.NootNootBosses
+                : config.NootNootMode && IsNootCreature(id);
             var nootRng = new Rng(config.Seed);
-            var nootSkins = config.NootNootMode
-                ? allSkins.Where(x => x.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase)).ToArray()
-                : new EnemySkin[0];
+            var nootSkins = allSkins
+                .Where(x => x.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase))
+                .Where(x => x.EnemyIds.Any(IsNootForced))
+                .ToArray();
             // The dog is the exception: it gets the Christmas Pingu when that pack is present
             var dogSkins = config.NootNootMode
                 ? allSkins.Where(x => x.FileName.Equals("[XMAS] Pingu", StringComparison.OrdinalIgnoreCase)).ToArray()
@@ -312,7 +318,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             var nootIds = nootSkins
                 .Concat(dogSkins)
                 .SelectMany(x => x.EnemyIds)
-                .Where(IsNootCreature)
+                .Where(IsNootForced)
                 .Distinct()
                 .OrderBy(x => x);
 
@@ -327,7 +333,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                         .First(x => x.EnemyIds.Contains(id));
                 }
 
-                if (config.NootNootMode && IsNootCreature(id))
+                if (IsNootForced(id))
                 {
                     // Still take the NPC that would have been used, so later NPC choices do not change
                     if (selected is EnemySkin replaced && IsNpcOverwrite(replaced, id))
@@ -420,7 +426,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                         if (replacedSapNumbers.Contains(enemySapNumber))
                             continue;
 
-                        if (!IsNootCreature(id) && nootSapNumbers.Contains(enemySapNumber))
+                        if (!IsNootForced(id) && nootSapNumbers.Contains(enemySapNumber))
                             continue;
 
                         relevantSapNumber = enemySapNumber;

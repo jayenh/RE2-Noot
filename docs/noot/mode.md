@@ -1,12 +1,13 @@
 # Noot Noot mode
 
-`RandoConfig.NootNootMode` (see `ui.md` for the controls) turns every creature enemy into a
-Pingu with Pingu sounds. It only changes models and sounds, so animations and behaviour are
+`RandoConfig.NootNootMode` (see `ui.md` for the controls) turns every creature enemy except the
+bosses into a Pingu with Pingu sounds. Bosses have their own setting, see
+[bosses-mode.md](bosses-mode.md). It only changes models and sounds, so animations and behaviour are
 those of the enemy being replaced. It applies to RE2 only.
 
 ## With the mode on
 
-- Every creature ID from 0x10 to 0x3F gets a skin from a folder whose name starts with
+- Every creature ID from 0x10 to 0x3F, apart from the bosses, gets a skin from a folder whose name starts with
   `[NOOT]`. The enemy skin selection is ignored for these IDs, including `Original`.
 - The exception is the dog (0x20), which gets `[XMAS] Pingu` and its sounds. Without that
   folder it gets a `[NOOT]` skin like the others.

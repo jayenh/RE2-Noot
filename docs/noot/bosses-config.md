@@ -1,8 +1,8 @@
 # Noot Noot bosses setting
 
 `RandoConfig.NootNootBosses` is the setting for the "NOOT NOOT BOSSES" checkbox. It is off by
-default. Nothing reads it yet, so it does not change what the randomiser does, and there is no
-GUI or CLI control for it. It is independent of `NootNootMode`.
+default. What it does is described in [bosses-mode.md](bosses-mode.md). There is no GUI or CLI
+control for it. It is independent of `NootNootMode`.
 
 ## Format
 

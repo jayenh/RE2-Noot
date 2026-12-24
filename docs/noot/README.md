@@ -3,6 +3,7 @@
 Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds.
 
 - [Noot Noot mode](mode.md): what the mode does with skins and sounds, on and off
+- [Noot Noot bosses](bosses-mode.md): what the bosses setting does, alone and with the mode
 - [Override check](override-check.md): what was verified about the mode overriding the Enemy Skins selection
 - [Options panel and CLI toggle](ui.md): where the mode is switched on
 - [Bosses setting](bosses-config.md): how `NootNootBosses` is stored in a config string
