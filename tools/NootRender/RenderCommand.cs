@@ -7,7 +7,10 @@ public sealed record Result(Frame? Frame, Image Side, Image Front, Score Score);
 
 public static class RenderCommand
 {
-    private const string Usage = "Usage: NootRender --skin <skin folder> --out <directory> [--morph <part>]";
+    private const string Usage =
+        "Usage: NootRender --skin <skin folder> --out <directory> [--morph <part>]\n" +
+        "       NootRender --coverage <skin folder> [--pingu-tim <TIM>]\n" +
+        "       NootRender --coverage-bosses <emd directory> [--pingu-tim <TIM>]";
     public const string ReportFileName = "report.txt";
 
     public static int Run(string[] args)
@@ -15,6 +18,8 @@ public static class RenderCommand
         var options = new Dictionary<string, string>();
         for (var i = 0; i + 1 < args.Length; i += 2)
             options[args[i]] = args[i + 1];
+        if (args.Length > 0 && args[0] is "--coverage" or "--coverage-bosses")
+            return RunCoverage(args, options);
         int? morph = options.TryGetValue("--morph", out var value) && int.TryParse(value, out var part) ? part : null;
         if (args.Length != (morph == null ? 4 : 6) || !options.TryGetValue("--skin", out var skin) || !options.TryGetValue("--out", out var outDir))
         {
@@ -31,6 +36,43 @@ public static class RenderCommand
             Console.Error.WriteLine($"Error: {ex.Message}");
             return 1;
         }
+    }
+
+    private static int RunCoverage(string[] args, Dictionary<string, string> options)
+    {
+        var hasTim = options.TryGetValue("--pingu-tim", out var pinguTim);
+        if (args.Length != (hasTim ? 4 : 2))
+        {
+            Console.Error.WriteLine(Usage);
+            return 1;
+        }
+
+        try
+        {
+            pinguTim ??= FindPinguTim();
+            var passed = args[0] == "--coverage"
+                ? UvCoverage.RunSkin(args[1], pinguTim, Console.Out)
+                : UvCoverage.RunBosses(args[1], pinguTim, Console.Out);
+            return passed ? 0 : 1;
+        }
+        catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+            return 1;
+        }
+    }
+
+    /// <summary>The Pingu dog's TIM in the repository that holds the current directory.</summary>
+    private static string FindPinguTim()
+    {
+        for (var dir = new DirectoryInfo(Directory.GetCurrentDirectory()); dir != null; dir = dir.Parent)
+        {
+            var path = Path.Combine(dir.FullName, "Christmas Files", "DATAPACKS", "XmasEdition",
+                "data", "re2", "emd", "[XMAS] Pingu", "EM020.TIM");
+            if (File.Exists(path))
+                return path;
+        }
+        throw new FitException("The Pingu TIM was not found. Run from inside the repository or give --pingu-tim.");
     }
 
     /// <summary>Renders a model in its posed frame and scores both views together.</summary>

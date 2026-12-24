@@ -12,6 +12,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Batch: creatures](batch-creatures.md), [batch: bosses](batch-bosses.md), [batch: zombies](batch-zombies.md): how each batch of skins was made
 - [Fitter](fitter.md): how the models were fitted to the enemies
 - [Render check](render-check.md): render a skin in a posed frame and score how Pingu-like it is
+- [UV coverage check](uv-coverage.md): find polygons and texture areas that could show something other than Pingu
 - [Likeness gate](likeness-gate.md): the test that runs the render check on every `[NOOT]` skin
 - [Boss likeness](likeness-bosses.md): render check results for the boss skins
 - [Creature likeness results](likeness-creatures.md): render check scores and before and after renders
