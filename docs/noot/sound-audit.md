@@ -1,0 +1,34 @@
+# Zombie sound audit
+
+`tools/NootSoundAudit` shows why a [NOOT] zombie can still make normal zombie noises. It
+reports the sap file behind each zombie sound bank (1, 9, 45, 46 and 47), how many slots
+each sap has, and which slots the [NOOT] zombie skin folders write. It changes nothing in
+your game install.
+
+## Running it on Windows
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and a clone of this
+repository with its submodules (`git submodule update --init --recursive`). In PowerShell, from
+the repository folder, give it the folder RE2 is installed in (the one you give BioRand):
+
+```powershell
+dotnet run --project tools/NootSoundAudit -- --game-dir "C:\path\to\Resident Evil 2" --out sound-audit.md
+```
+
+Without `--out` the report is printed instead. It looks for `common\sound\enemy` in the
+`data` folder of the install, then in the install itself.
+
+Without `--game-dir`, slot counts and missing slots are `unknown`. That report, made from the
+repository's data, is in [sound-audit-report.md](sound-audit-report.md):
+
+```powershell
+dotnet run --project tools/NootSoundAudit -- --out docs/noot/sound-audit-report.md
+```
+
+## Reading the report
+
+- **Uncovered banks** keep the game's own sounds as far as the code shows. Bank 1 (Brad) has
+  no sap number in `Re2EnemyHelper`, so the audit cannot tell which file it uses.
+- **Slots missing** are slots in your sap that no file in the skin folder writes, so they keep
+  their normal sound.
+- A slot count of `unknown` with `--game-dir` means that sap file was not found.

@@ -20,5 +20,6 @@
     <ProjectReference Include="..\tools\NootFit\NootFit.csproj" />
     <ProjectReference Include="..\tools\NootBoss\NootBoss.csproj" />
     <ProjectReference Include="..\tools\NootRender\NootRender.csproj" />
+    <ProjectReference Include="..\tools\NootSoundAudit\NootSoundAudit.csproj" />
   </ItemGroup>
 </Project>
