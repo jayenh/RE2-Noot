@@ -14,13 +14,17 @@ cp "$pingu/EM020.EMD" "$pingu/EM020.TIM" "$dog/"
 
 dotnet build tools/NootFit -c Release
 
-fit() { # <group folder> <id> <target EMD under the Christmas emd folder>
+fit() { # <group folder> <id> <target EMD under the Christmas emd folder> [Pingu EMD]
     dotnet run --project tools/NootFit -c Release --no-build -- \
-        --pingu "$pingu/EM020.EMD" --pingu-tim "$pingu/EM020.TIM" \
+        --pingu "${4:-$pingu/EM020.EMD}" --pingu-tim "$pingu/EM020.TIM" \
         --target "$xmas/$3" --out "$noot/[NOOT] Pingu $1" --id "$2"
 }
 
-fit Crow 21 "[XMAS] Robin/em021.EMD"
+# The crow's long wings leave too little orange showing, so it gets a larger beak.
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+python3 tools/noot/enlarge-beak.py "$pingu/EM020.EMD" "$work/EM020.EMD" 1.2
+fit Crow 21 "[XMAS] Robin/em021.EMD" "$work/EM020.EMD"
 fit Licker 22 "[XMAS] Yeti/EM022.EMD"
 fit Licker 24 "[XMAS] Elf 2/em024.emd"
 fit Alligator 23 "[XMAS] Pigs In Blankets/EM023.EMD"

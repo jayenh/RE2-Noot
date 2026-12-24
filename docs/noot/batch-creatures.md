@@ -5,6 +5,8 @@ skeleton group under `Noot Files/DATAPACKS/NootEdition/data/re2/emd`. The build 
 into `datapacks/NootEdition` (see `docs/datapacks.md`).
 
 To regenerate them, run `tools/noot/build-creatures.sh` or `tools/noot/build-creatures.ps1`.
+The crow is made from a copy of Pingu with a larger beak, so the scripts need Python too.
+Scores and renders are in `likeness-creatures.md`.
 The fitting method is described in `fitter.md`. Sounds are covered in `sounds.md`.
 
 ## IDs covered
@@ -31,7 +33,7 @@ The fitting method is described in `fitter.md`. Sounds are covered in `sounds.md
   is still fitted to its own EMD, because that holds its own animations and proportions. The
   two ivy results are identical; the lickers differ.
 - **G embryo and G adult.** 0x27 and 0x28 are left out, as part of the G bosses.
-- **Looks.** The spider and ivy are not good likenesses (see `fitter.md`).
+- **Looks.** See `likeness-creatures.md`.
 - **Not tried in the game.** The files have only been checked by reading them back.
 
 ## Effect on skin settings
