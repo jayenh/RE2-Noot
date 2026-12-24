@@ -40,6 +40,30 @@ public sealed class MainWindowLayoutTests
         Assert.Equal("NOOT NOOT BOSSES", (string?)bosses.Attribute("Content"));
     }
 
+    [Fact]
+    public void Npc_column_scrolls_and_keeps_xmas_only_checkbox_visible()
+    {
+        var root = XDocument.Load(GetMainWindowXamlPath()).Root!;
+
+        var container = FindNamed(root, "listNPCs").Ancestors()
+            .First(x => x.Name.LocalName == "GrowlessContainer");
+
+        var grid = Assert.Single(container.Elements());
+        Assert.Equal("Grid", grid.Name.LocalName);
+
+        var rowDefinitions = grid.Elements().Single(x => x.Name.LocalName == "Grid.RowDefinitions")
+            .Elements().Select(x => (string?)x.Attribute("Height")).ToList();
+        Assert.Equal(new[] { "*", "Auto" }, rowDefinitions);
+
+        var npcs = FindNamed(grid, "chkRngChars");
+        Assert.Equal("0", (string?)npcs.Attribute("Grid.Row"));
+        Assert.Equal("listNPCs", (string?)Assert.Single(npcs.Elements()).Attribute(Xaml + "Name"));
+
+        var xmasOnly = FindNamed(grid, "chkNpcXmasOnly");
+        Assert.Equal("1", (string?)xmasOnly.Attribute("Grid.Row"));
+        Assert.Equal("[XMAS] only", (string?)xmasOnly.Attribute("Content"));
+    }
+
     private static XElement FindNamed(XElement scope, string name)
     {
         return scope.Descendants()
