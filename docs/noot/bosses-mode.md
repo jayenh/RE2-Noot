@@ -24,6 +24,8 @@ options on to get that result.
 - It applies even when random enemy skins are turned off, and to bosses set to `Original`.
 - A boss with no `[NOOT]` skin keeps its original look. Birkin 3 (0x32) is the only one, see
   [known-gaps.md](known-gaps.md).
+- Bosses in every room get their [known sound bank](boss-sounds.md). A boss without one keeps the
+  room's bank and is logged. Muted bosses (bank 0) stay muted.
 - Story characters and NPCs are chosen as they would be with it off.
 
 With both options off, the same seed and settings give the same result as before.

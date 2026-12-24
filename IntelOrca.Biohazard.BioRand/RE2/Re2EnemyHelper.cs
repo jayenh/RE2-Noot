@@ -207,6 +207,24 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             }
         }
 
+        /// <summary>The boss's bank from docs/noot/boss-sounds.md, or null if it is not known.</summary>
+        internal static byte? GetBossSoundBank(byte type)
+        {
+            switch (type)
+            {
+                case Re2EnemyIds.GEmbryo:
+                    return 20;
+                case Re2EnemyIds.GAdult:
+                    return 21;
+                case Re2EnemyIds.Tyrant1:
+                    return 18;
+                case Re2EnemyIds.Birkin1:
+                    return 24;
+                default:
+                    return null;
+            }
+        }
+
         internal static byte GetZombieSoundBank(byte type)
         {
             switch (type)
