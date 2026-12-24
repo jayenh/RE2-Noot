@@ -124,6 +124,31 @@ public sealed class NootMeshBudgetTests : IDisposable
         });
     }
 
+    [Theory]
+    [InlineData("build-bosses.sh")]
+    [InlineData("build-bosses.ps1")]
+    public void Boss_scripts_do_not_fit_Birkin(string script)
+    {
+        var lines = File.ReadAllLines(Path.Combine(Reference.Split("Christmas Files")[0], "tools", "noot", script));
+
+        Assert.DoesNotContain(lines, x => x.TrimStart().StartsWith("fit ", StringComparison.OrdinalIgnoreCase) && x.Contains("Birkin"));
+    }
+
+    [Fact]
+    public void Committed_Birkin_skins_are_the_Christmas_meshes()
+    {
+        var birkins = EmdCompare.Bosses(Reference.Split("Christmas Files")[0])
+            .Where(x => Path.GetFileName(Path.GetDirectoryName(x.Skin)!).StartsWith("[NOOT] Pingu Birkin", StringComparison.Ordinal))
+            .ToArray();
+
+        Assert.Equal([0x30, 0x31, 0x33, 0x34], birkins.Select(x => x.Id));
+        Assert.All(birkins, x =>
+        {
+            Assert.Equal(File.ReadAllBytes(x.Reference), File.ReadAllBytes(x.Skin));
+            Assert.DoesNotContain(EmdStructure.Validate(x.Skin), f => f.Severity == Severity.Error);
+        });
+    }
+
     [Fact]
     public void Committed_Alligator_and_Ivy_skins_fit_their_references_and_show_only_pingu()
     {
@@ -145,8 +170,6 @@ public sealed class NootMeshBudgetTests : IDisposable
     }
 
     [Theory]
-    [InlineData("build-bosses.sh", "Birkin*) budget=on")]
-    [InlineData("build-bosses.ps1", "-like 'Birkin*'")]
     [InlineData("build-creatures.sh", "Alligator | Ivy) budget=on")]
     [InlineData("build-creatures.ps1", "-in 'Alligator', 'Ivy'")]
     public void Build_scripts_turn_the_budget_on(string script, string rule)

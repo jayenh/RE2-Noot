@@ -54,7 +54,9 @@ public class NootBossSkinTests
             var emd = new EmdFile(BioVersion.Biohazard2, emdPath);
             Assert.Equal(8, emd.NumChunks);
             Assert.NotEmpty(emd.Md1.ToBuilder().Parts);
-            Assert.All(emd.Md1.ToBuilder().Parts, x => Assert.NotEmpty(x.Triangles));
+            // The Birkin uses the Christmas mesh, which has parts with only quads.
+            if (id is not (0x30 or 0x31 or 0x33 or 0x34))
+                Assert.All(emd.Md1.ToBuilder().Parts, x => Assert.NotEmpty(x.Triangles));
 
             var tim = new TimFile(timPath);
             Assert.True(tim.Width > 0 && tim.Height > 0);
@@ -67,10 +69,7 @@ public class NootBossSkinTests
     [InlineData("Tyrant 1", "2A")]
     [InlineData("Tyrant 2", "2B")]
     [InlineData("Tyrant 3", "2C")]
-    [InlineData("Birkin 1", "30")]
-    [InlineData("Birkin 2", "31")]
-    [InlineData("Birkin 4", "33")]
-    [InlineData("Birkin 5", "34")]
+    // Birkin 1, 2, 4 and 5 are not listed: the Birkin uses the Christmas mesh.
     [InlineData("G5", "36")]
     [InlineData("G5 Tentacle", "37")]
     public void Boss_skin_passes_the_render_check(string name, string id)
