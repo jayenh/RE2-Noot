@@ -75,6 +75,33 @@ public sealed class NootBossReportTests : IDisposable
         Assert.Contains("Birkin 1: PASS", console.ToString());
     }
 
+    [Fact]
+    public void Every_committed_boss_skin_has_no_errors()
+    {
+        var results = BossReport.Check(NootEmdStructureTests.Repository());
+
+        // Birkin 3 is a known gap.
+        Assert.Equal(["Birkin 3"], results.Where(x => x.Missing).Select(x => x.Name));
+        Assert.Equal(11, results.Count(x => !x.Missing));
+        Assert.Empty(results.SelectMany(x => x.Problems.Where(p => p.IsError).Select(p => p.Message)
+            .Concat(x.Differences.Where(d => d.Verdict == Verdict.Error).Select(d => d.Message))
+            .Select(message => $"{x.Name}: {message}")));
+    }
+
+    [Fact]
+    public void The_Markdown_only_clears_the_fitter_when_no_skin_fails()
+    {
+        Repository();
+        var file = Path.Combine(_root, "report.md");
+
+        BossReport.Run(_root, file, TextWriter.Null);
+        Assert.Contains("No error points at a fitter bug", File.ReadAllText(file));
+
+        File.Delete(Path.Combine(Skin("Birkin 2"), "EM033.TIM"));
+        BossReport.Run(_root, file, TextWriter.Null);
+        Assert.DoesNotContain("No error points at a fitter bug", File.ReadAllText(file));
+    }
+
     [Theory]
     [InlineData("EM030.EMD")]
     [InlineData("EM030.TIM")]
