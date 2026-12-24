@@ -134,6 +134,22 @@ public sealed class NootBossReportTests : IDisposable
         Assert.All(results, x => Assert.False(x.Failed));
     }
 
+    /// <summary>
+    /// As on Windows, where the script's slashes are not those of the paths that are found.
+    /// </summary>
+    [Fact]
+    public void Skins_find_their_references_when_the_script_writes_paths_differently()
+    {
+        Repository();
+        var script = Path.Combine(_root, "tools", "noot", "build-bosses.sh");
+        File.WriteAllText(script, File.ReadAllText(script).Replace("noot=\"noot\"", "noot=\".//noot\""));
+
+        var meshes = BossReport.Check(_root).SelectMany(x => x.Meshes).ToArray();
+
+        Assert.Equal(Names.Length, meshes.Length);
+        Assert.All(meshes, x => Assert.True(x.HasReference, x.File));
+    }
+
     [Fact]
     public void Good_skins_exit_with_zero()
     {

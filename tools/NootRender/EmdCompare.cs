@@ -38,8 +38,8 @@ public static partial class EmdCompare
                 var id = Convert.ToInt32(x.Groups[2].Value, 16);
                 return new BossReference(
                     id,
-                    Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD"),
-                    Path.Combine(repository, folders["xmas"], x.Groups[3].Value));
+                    Path.GetFullPath(Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD")),
+                    Path.GetFullPath(Path.Combine(repository, folders["xmas"], x.Groups[3].Value)));
             })
             .ToArray();
     }
@@ -61,8 +61,8 @@ public static partial class EmdCompare
                 var id = Convert.ToInt32(x.Groups[2].Value, 16);
                 return new BossReference(
                     id,
-                    Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD"),
-                    Path.Combine(repository, folders["xmas"], x.Groups[3].Value));
+                    Path.GetFullPath(Path.Combine(repository, folders["noot"], $"[NOOT] Pingu {x.Groups[1].Value}", $"EM0{id:X2}.EMD")),
+                    Path.GetFullPath(Path.Combine(repository, folders["xmas"], x.Groups[3].Value)));
             })
             .ToArray();
     }
