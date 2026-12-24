@@ -33,7 +33,7 @@ try {
                 }
             }
         }
-        # Creature saps in the audit table (Arms and Alligator) also get every slot the map leaves out.
+        # Creature saps in the audit table also get every slot the map leaves out.
         foreach ($sap in $folder.Value) {
             $count = $creatureSlots.PSObject.Properties[$sap]
             if ($count) {
