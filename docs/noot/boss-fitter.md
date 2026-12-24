@@ -4,6 +4,8 @@ How `tools/NootFit` fits Pingu to the Tyrants, G and Birkin. Everything in
 [Pingu fitter](fitter.md) about running it, its limits and its texture also applies here. Only
 the shape is made differently. Regular enemies do not use any of this.
 
+Birkin forms are no longer fitted: they use the unchanged Christmas meshes ([fallback](birkin-christmas-mesh.md)).
+
 ![Every boss from the front and the side, posed](../images/noot-bosses/boss-fitter.png)
 
 The committed skins are these fits, made with `tools/noot/build-bosses.sh`.
