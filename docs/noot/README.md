@@ -34,6 +34,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Tyrant skin regeneration](regen-tyrant.md): check results and renders for the rebuilt Tyrants
 - [G and Birkin skin regeneration](regen-g-birkin.md): check results and renders for the rebuilt G and Birkin skins
 - [Repainted Birkin renders](birkin-repaint-renders.md): the repainted Pingu Birkin skins next to the Christmas originals
+- [Birkin Christmas-mesh fallback](birkin-christmas-mesh.md): why the Birkin forms use the unchanged Christmas meshes, and what that changes
 - [Creature likeness results](likeness-creatures.md): render check scores and before and after renders
 - [Zombie likeness](likeness-zombies.md): render check results for the regenerated zombie skins
 - [Texture](tim-uv.md): Pingu's texture regions, and how to check the colours of a skin
