@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -12,12 +13,20 @@ public sealed record BossResult(
     string Name, bool Missing, IReadOnlyList<BossProblem> Problems, IReadOnlyList<Difference> Differences)
 {
     public bool Failed => Problems.Any(x => x.IsError) || Differences.Any(x => x.Verdict == Verdict.Error);
+
+    /// <summary>The mesh size of each EMD in the folder.</summary>
+    public IReadOnlyList<MeshSize> Meshes { get; init; } = [];
 }
+
+/// <param name="Skin">The mesh section's bytes, or null if it cannot be read.</param>
+/// <param name="Reference">The same for the reference, or null if there is none.</param>
+public sealed record MeshSize(string File, int? Skin, int? Reference, bool HasReference);
 
 public sealed record BossProblem(bool IsError, string Message);
 
 /// <summary>
-/// Runs the EMD structure check, the TIM check and the reference comparison on every boss skin.
+/// Runs the EMD structure check, the TIM check and the reference comparison on every boss skin,
+/// and on the Alligator and Ivy skins.
 /// </summary>
 public static partial class BossReport
 {
@@ -37,7 +46,7 @@ public static partial class BossReport
         return results.Any(x => x.Failed) ? 1 : 0;
     }
 
-    /// <summary>Every boss skin, in the order that they are reported.</summary>
+    /// <summary>Every checked skin, in the order that they are reported.</summary>
     public static IReadOnlyList<BossResult> Check(string repository)
     {
         // The build script says where the skins are, and which EMD each was fitted to.
@@ -45,19 +54,25 @@ public static partial class BossReport
         if (bosses.Count == 0)
             throw new InvalidDataException("No boss skins were found in tools/noot/build-bosses.sh.");
 
+        // Of the other creatures, only these are checked.
+        var skins = bosses.Concat(EmdCompare.Creatures(repository)
+            .Where(x => CheckedFolder().IsMatch(Path.GetFileName(Path.GetDirectoryName(x.Skin)!))))
+            .ToArray();
+
         var root = Path.GetDirectoryName(Path.GetDirectoryName(bosses[0].Skin))!;
         // A skin that the script builds is checked even if its folder is gone, so that it fails.
         var folders = Directory.GetDirectories(root)
-            .Union(bosses.Select(x => Path.GetDirectoryName(x.Skin)!))
-            .Where(x => BossFolder().IsMatch(Path.GetFileName(x)))
+            .Union(skins.Select(x => Path.GetDirectoryName(x.Skin)!))
+            .Where(x => CheckedFolder().IsMatch(Path.GetFileName(x)))
             .ToArray();
 
-        var results = folders.Select(x => CheckSkin(x, bosses)).ToList();
+        var results = folders.Select(x => CheckSkin(x, skins)).ToList();
         if (results.All(x => x.Name != KnownGap))
             results.Add(new(KnownGap, true, [], []));
 
         return results
-            .OrderBy(x => x.Name.StartsWith("Birkin", StringComparison.Ordinal) ? 0 : x.Name[0] == 'G' ? 1 : 2)
+            .OrderBy(x => x.Name.StartsWith("Birkin", StringComparison.Ordinal) ? 0 : x.Name[0] == 'G' ? 1
+                : x.Name.StartsWith("Tyrant", StringComparison.Ordinal) ? 2 : 3)
             .ThenBy(x => x.Failed ? 0 : x.Missing ? 2 : 1)
             .ThenBy(x => x.Name, StringComparer.Ordinal)
             .ToArray();
@@ -67,6 +82,7 @@ public static partial class BossReport
     {
         var problems = new List<BossProblem>();
         var differences = new List<Difference>();
+        var meshes = new List<MeshSize>();
         var name = Path.GetFileName(folder)["[NOOT] Pingu ".Length..];
 
         var models = Directory.Exists(folder)
@@ -121,12 +137,41 @@ public static partial class BossReport
 
             if (reference != null)
                 differences.AddRange(EmdCompare.Compare(reference, model));
+
+            var size = new MeshSize(file, EmdCompare.MeshBytes(model),
+                reference == null ? null : EmdCompare.MeshBytes(reference), reference != null);
+            meshes.Add(size);
+            if (size is { Skin: int ours, Reference: > 0 and int theirs } && ours > theirs)
+            {
+                Add(false, string.Create(CultureInfo.InvariantCulture,
+                    $"mesh size {ours} bytes > reference {theirs} (+{(ours - theirs) * 100.0 / theirs:F1}%)"));
+            }
         }
-        return new(name, false, problems, differences);
+        return new(name, false, problems, differences) { Meshes = meshes };
     }
 
     private static string? FindFile(string folder, string name) =>
         Directory.GetFiles(folder).FirstOrDefault(x => Path.GetFileName(x).Equals(name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Ours, the reference's and the difference, for each EMD.</summary>
+    private static string MeshColumn(BossResult result)
+    {
+        static string Cell(MeshSize x)
+        {
+            var reference = !x.HasReference ? "no reference" : x.Reference?.ToString() ?? "unreadable";
+            var difference = x.Skin is int ours && x.Reference is int theirs
+                ? (ours - theirs).ToString("+#;-#;0", CultureInfo.InvariantCulture)
+                : "-";
+            return $"{x.Skin?.ToString() ?? "unreadable"} / {reference} / {difference}";
+        }
+
+        return result.Meshes.Count switch
+        {
+            0 => "-",
+            1 => Cell(result.Meshes[0]),
+            _ => string.Join("<br>", result.Meshes.Select(x => $"{x.File}: {Cell(x)}"))
+        };
+    }
 
     private static string Status(BossResult result) => result.Missing ? "NO SKIN" : result.Failed ? "FAIL" : "PASS";
 
@@ -178,13 +223,13 @@ public static partial class BossReport
                 "for are ruled out as the cause of the graphics freeze; see [the boss fitter](boss-fitter.md#validator-findings).");
             Line();
         }
-        Line("| Skin | Result | Errors | Warnings | Unexpected differences |");
-        Line("|---|---|---|---|---|");
+        Line("| Skin | Result | Errors | Warnings | Unexpected differences | Mesh bytes (ours / reference / difference) |");
+        Line("|---|---|---|---|---|---|");
         foreach (var x in results)
         {
             var errors = x.Problems.Count(p => p.IsError) + x.Differences.Count(d => d.Verdict == Verdict.Error);
             Line($"| {x.Name} | {Status(x)} | {errors} | {x.Problems.Count(p => !p.IsError)} | " +
-                $"{x.Differences.Count(d => d.Verdict == Verdict.Unexpected)} |");
+                $"{x.Differences.Count(d => d.Verdict == Verdict.Unexpected)} | {MeshColumn(x)} |");
         }
 
         foreach (var result in results)
@@ -221,6 +266,6 @@ public static partial class BossReport
         return text.ToString();
     }
 
-    [GeneratedRegex(@"^\[NOOT\] Pingu (Birkin|G5?|Tyrant)\b")]
-    private static partial Regex BossFolder();
+    [GeneratedRegex(@"^\[NOOT\] Pingu (Birkin|G5?|Tyrant|Alligator|Ivy)\b")]
+    private static partial Regex CheckedFolder();
 }

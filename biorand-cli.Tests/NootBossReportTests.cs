@@ -1,3 +1,4 @@
+using System.Globalization;
 using NootRender;
 using Xunit;
 
@@ -65,6 +66,74 @@ public sealed class NootBossReportTests : IDisposable
         Assert.True(results[2].Missing);
     }
 
+    /// <summary>Adds unused bytes to the end of the mesh, which is the last section.</summary>
+    private static void GrowMesh(string path, int bytes)
+    {
+        var data = File.ReadAllBytes(path);
+        var directory = BitConverter.ToInt32(data);
+        File.WriteAllBytes(path,
+            [.. BitConverter.GetBytes(directory + bytes), .. data[4..directory], .. new byte[bytes], .. data[directory..]]);
+    }
+
+    [Fact]
+    public void A_mesh_bigger_than_the_reference_is_a_warning_and_still_passes()
+    {
+        Repository();
+        var reference = EmdCompare.MeshBytes(Path.Combine(_root, "xmas", "Birkin 1", "EM032.EMD"))!.Value;
+        GrowMesh(Path.Combine(Skin("Birkin 1"), "EM032.EMD"), reference / 4 * 4);
+        var ours = reference + reference / 4 * 4;
+        var file = Path.Combine(_root, "report.md");
+
+        Assert.Equal(0, BossReport.Run(_root, file, TextWriter.Null));
+        var result = Assert.Single(BossReport.Check(_root), x => x.Name == "Birkin 1");
+
+        Assert.False(result.Failed);
+        var warning = Assert.Single(result.Problems);
+        Assert.False(warning.IsError);
+        var percent = ((ours - reference) * 100.0 / reference).ToString("F1", CultureInfo.InvariantCulture);
+        Assert.Equal($"EM032.EMD: mesh size {ours} bytes > reference {reference} (+{percent}%)", warning.Message);
+        Assert.Contains($"| {ours} / {reference} / +{ours - reference} |", File.ReadAllText(file));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(8)]
+    public void A_mesh_no_bigger_than_the_reference_has_no_warning(int extra)
+    {
+        Repository();
+        GrowMesh(Path.Combine(_root, "xmas", "Birkin 1", "EM032.EMD"), extra);
+
+        var result = Assert.Single(BossReport.Check(_root), x => x.Name == "Birkin 1");
+
+        Assert.Empty(result.Problems);
+    }
+
+    [Fact]
+    public void A_skin_without_a_reference_is_listed_and_does_not_fail()
+    {
+        Repository();
+        Directory.CreateDirectory(Skin("Ivy"));
+        foreach (var file in new[] { "EM030.EMD", "EM030.TIM" })
+            File.Copy(Path.Combine(Skin("Tyrant 1"), file), Path.Combine(Skin("Ivy"), file));
+        var report = Path.Combine(_root, "report.md");
+
+        Assert.Equal(0, BossReport.Run(_root, report, TextWriter.Null));
+        Assert.Contains("/ no reference / - |", File.ReadAllText(report));
+    }
+
+    [Fact]
+    public void The_Alligator_and_Ivy_skins_are_validated_against_their_references()
+    {
+        var results = BossReport.Check(NootEmdStructureTests.Repository())
+            .Where(x => x.Name is "Alligator" or "Ivy")
+            .ToArray();
+
+        Assert.Equal(["Alligator", "Ivy"], results.Select(x => x.Name));
+        Assert.Equal(["EM023.EMD", "EM02E.EMD", "EM039.EMD"], results.SelectMany(x => x.Meshes).Select(x => x.File));
+        Assert.All(results.SelectMany(x => x.Meshes), x => Assert.True(x is { Skin: > 0, Reference: > 0 }));
+        Assert.All(results, x => Assert.False(x.Failed));
+    }
+
     [Fact]
     public void Good_skins_exit_with_zero()
     {
@@ -82,7 +151,7 @@ public sealed class NootBossReportTests : IDisposable
 
         // Birkin 3 is a known gap.
         Assert.Equal(["Birkin 3"], results.Where(x => x.Missing).Select(x => x.Name));
-        Assert.Equal(11, results.Count(x => !x.Missing));
+        Assert.Equal(13, results.Count(x => !x.Missing));
         Assert.Empty(results.SelectMany(x => x.Problems.Where(p => p.IsError).Select(p => p.Message)
             .Concat(x.Differences.Where(d => d.Verdict == Verdict.Error).Select(d => d.Message))
             .Select(message => $"{x.Name}: {message}")));

@@ -2,28 +2,30 @@
 
 Made by `NootRender --validate-bosses`; see [the validator](boss-emd-validator.md).
 
-11 passed, 0 failed, 1 with no skin.
+13 passed, 0 failed, 1 with no skin.
 
 **No error points at a fitter bug.** The structural EMD and TIM problems that these checks look for are ruled out as the cause of the graphics freeze; see [the boss fitter](boss-fitter.md#validator-findings).
 
-| Skin | Result | Errors | Warnings | Unexpected differences |
-|---|---|---|---|---|
-| Birkin 1 | PASS | 0 | 0 | 0 |
-| Birkin 2 | PASS | 0 | 0 | 0 |
-| Birkin 4 | PASS | 0 | 0 | 0 |
-| Birkin 5 | PASS | 0 | 0 | 0 |
-| Birkin 3 | NO SKIN | 0 | 0 | 0 |
-| G Adult | PASS | 0 | 0 | 0 |
-| G Embryo | PASS | 0 | 0 | 0 |
-| G5 | PASS | 0 | 0 | 0 |
-| G5 Tentacle | PASS | 0 | 0 | 0 |
-| Tyrant 1 | PASS | 0 | 0 | 0 |
-| Tyrant 2 | PASS | 0 | 0 | 0 |
-| Tyrant 3 | PASS | 0 | 0 | 0 |
+| Skin | Result | Errors | Warnings | Unexpected differences | Mesh bytes (ours / reference / difference) |
+|---|---|---|---|---|---|
+| Birkin 1 | PASS | 0 | 1 | 0 | 64028 / 45876 / +18152 |
+| Birkin 2 | PASS | 0 | 1 | 0 | 61996 / 43148 / +18848 |
+| Birkin 4 | PASS | 0 | 1 | 0 | 75828 / 43828 / +32000 |
+| Birkin 5 | PASS | 0 | 1 | 0 | 75668 / 56156 / +19512 |
+| Birkin 3 | NO SKIN | 0 | 0 | 0 | - |
+| G Adult | PASS | 0 | 1 | 0 | 67940 / 37564 / +30376 |
+| G Embryo | PASS | 0 | 1 | 0 | 48548 / 8380 / +40168 |
+| G5 | PASS | 0 | 1 | 0 | 85452 / 46980 / +38472 |
+| G5 Tentacle | PASS | 0 | 1 | 0 | 46572 / 3660 / +42912 |
+| Tyrant 1 | PASS | 0 | 0 | 0 | 54076 / 60148 / -6072 |
+| Tyrant 2 | PASS | 0 | 1 | 0 | 64836 / 37172 / +27664 |
+| Tyrant 3 | PASS | 0 | 1 | 0 | 93196 / 7020 / +86176 |
+| Alligator | PASS | 0 | 0 | 0 | 39612 / 91620 / -52008 |
+| Ivy | PASS | 0 | 2 | 0 | EM02E.EMD: 70852 / 31084 / +39768<br>EM039.EMD: 70852 / 31084 / +39768 |
 
 ## Birkin 1: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM030.EMD: mesh size 64028 bytes > reference 45876 (+39.6%)
 
 ### Reference comparison
 
@@ -87,7 +89,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## Birkin 2: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM031.EMD: mesh size 61996 bytes > reference 43148 (+43.7%)
 
 ### Reference comparison
 
@@ -149,7 +151,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## Birkin 4: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM033.EMD: mesh size 75828 bytes > reference 43828 (+73.0%)
 
 ### Reference comparison
 
@@ -244,7 +246,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## Birkin 5: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM034.EMD: mesh size 75668 bytes > reference 56156 (+34.7%)
 
 ### Reference comparison
 
@@ -337,7 +339,7 @@ There is no skin folder, so nothing was checked; see [known gaps](known-gaps.md)
 
 ## G Adult: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM028.EMD: mesh size 67940 bytes > reference 37564 (+80.9%)
 
 ### Reference comparison
 
@@ -413,7 +415,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## G Embryo: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM027.EMD: mesh size 48548 bytes > reference 8380 (+479.3%)
 
 ### Reference comparison
 
@@ -451,7 +453,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## G5: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM036.EMD: mesh size 85452 bytes > reference 46980 (+81.9%)
 
 ### Reference comparison
 
@@ -479,7 +481,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## G5 Tentacle: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM037.EMD: mesh size 46572 bytes > reference 3660 (+1172.5%)
 
 ### Reference comparison
 
@@ -539,7 +541,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## Tyrant 2: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM02B.EMD: mesh size 64836 bytes > reference 37172 (+74.4%)
 
 ### Reference comparison
 
@@ -610,7 +612,7 @@ No errors or warnings from the structure and TIM checks.
 
 ## Tyrant 3: PASS
 
-No errors or warnings from the structure and TIM checks.
+- Warning: EM02C.EMD: mesh size 93196 bytes > reference 7020 (+1227.6%)
 
 ### Reference comparison
 
@@ -632,3 +634,228 @@ No errors or warnings from the structure and TIM checks.
 - mesh part 5: vertices is 196, and 12 in the reference.
 - mesh part 5: triangles is 384, and 8 in the reference.
 - mesh part 5: quads is 0, and 6 in the reference.
+
+## Alligator: PASS
+
+No errors or warnings from the structure and TIM checks.
+
+### Reference comparison
+
+- mesh: bytes is 39612, and 91620 in the reference.
+- mesh part 0: vertices is 26, and 134 in the reference.
+- mesh part 0: triangles is 48, and 252 in the reference.
+- mesh part 1: vertices is 37, and 134 in the reference.
+- mesh part 1: triangles is 64, and 252 in the reference.
+- mesh part 2: vertices is 13, and 33 in the reference.
+- mesh part 2: quads is 0, and 20 in the reference.
+- mesh part 3: vertices is 13, and 26 in the reference.
+- mesh part 3: triangles is 22, and 16 in the reference.
+- mesh part 3: quads is 0, and 16 in the reference.
+- mesh part 4: vertices is 13, and 26 in the reference.
+- mesh part 4: triangles is 22, and 18 in the reference.
+- mesh part 4: quads is 0, and 13 in the reference.
+- mesh part 5: vertices is 37, and 134 in the reference.
+- mesh part 5: triangles is 64, and 252 in the reference.
+- mesh part 6: vertices is 13, and 6 in the reference.
+- mesh part 6: triangles is 22, and 2 in the reference.
+- mesh part 7: vertices is 190, and 134 in the reference.
+- mesh part 7: triangles is 372, and 252 in the reference.
+- mesh part 8: vertices is 13, and 33 in the reference.
+- mesh part 8: quads is 0, and 20 in the reference.
+- mesh part 9: vertices is 13, and 26 in the reference.
+- mesh part 9: triangles is 22, and 16 in the reference.
+- mesh part 9: quads is 0, and 16 in the reference.
+- mesh part 10: vertices is 13, and 26 in the reference.
+- mesh part 10: triangles is 22, and 18 in the reference.
+- mesh part 10: quads is 0, and 13 in the reference.
+- mesh part 11: vertices is 34, and 134 in the reference.
+- mesh part 11: triangles is 64, and 252 in the reference.
+- mesh part 12: vertices is 42, and 134 in the reference.
+- mesh part 12: triangles is 80, and 252 in the reference.
+- mesh part 13: vertices is 26, and 134 in the reference.
+- mesh part 13: triangles is 48, and 252 in the reference.
+- mesh part 14: vertices is 10, and 134 in the reference.
+- mesh part 14: triangles is 16, and 252 in the reference.
+- mesh part 15: vertices is 35, and 134 in the reference.
+- mesh part 15: triangles is 64, and 252 in the reference.
+- mesh part 16: vertices is 13, and 10 in the reference.
+- mesh part 16: triangles is 22, and 8 in the reference.
+- mesh part 16: quads is 0, and 4 in the reference.
+- mesh part 17: vertices is 13, and 9 in the reference.
+- mesh part 17: triangles is 22, and 4 in the reference.
+- mesh part 17: quads is 0, and 5 in the reference.
+- mesh part 18: vertices is 13, and 14 in the reference.
+- mesh part 18: triangles is 22, and 6 in the reference.
+- mesh part 18: quads is 0, and 9 in the reference.
+- mesh part 19: vertices is 13, and 10 in the reference.
+- mesh part 19: triangles is 22, and 8 in the reference.
+- mesh part 19: quads is 0, and 4 in the reference.
+- mesh part 20: vertices is 13, and 9 in the reference.
+- mesh part 20: triangles is 22, and 4 in the reference.
+- mesh part 20: quads is 0, and 5 in the reference.
+- mesh part 21: vertices is 13, and 14 in the reference.
+- mesh part 21: triangles is 22, and 6 in the reference.
+- mesh part 21: quads is 0, and 9 in the reference.
+- mesh part 22: vertices is 13, and 4 in the reference.
+- mesh part 22: triangles is 22, and 0 in the reference.
+- mesh part 22: quads is 0, and 1 in the reference.
+
+## Ivy: PASS
+
+- Warning: EM02E.EMD: mesh size 70852 bytes > reference 31084 (+127.9%)
+- Warning: EM039.EMD: mesh size 70852 bytes > reference 31084 (+127.9%)
+
+### Reference comparison
+
+- mesh: bytes is 70852, and 31084 in the reference.
+- mesh part 0: vertices is 13, and 27 in the reference.
+- mesh part 0: quads is 0, and 14 in the reference.
+- mesh part 1: vertices is 13, and 22 in the reference.
+- mesh part 1: triangles is 22, and 8 in the reference.
+- mesh part 1: quads is 0, and 16 in the reference.
+- mesh part 2: vertices is 13, and 19 in the reference.
+- mesh part 2: triangles is 22, and 8 in the reference.
+- mesh part 2: quads is 0, and 12 in the reference.
+- mesh part 3: vertices is 13, and 12 in the reference.
+- mesh part 3: triangles is 22, and 14 in the reference.
+- mesh part 3: quads is 0, and 3 in the reference.
+- mesh part 4: triangles is 22, and 4 in the reference.
+- mesh part 4: quads is 0, and 8 in the reference.
+- mesh part 5: vertices is 13, and 22 in the reference.
+- mesh part 5: triangles is 22, and 8 in the reference.
+- mesh part 5: quads is 0, and 16 in the reference.
+- mesh part 6: vertices is 13, and 19 in the reference.
+- mesh part 6: triangles is 22, and 8 in the reference.
+- mesh part 6: quads is 0, and 12 in the reference.
+- mesh part 7: vertices is 13, and 12 in the reference.
+- mesh part 7: triangles is 22, and 14 in the reference.
+- mesh part 7: quads is 0, and 3 in the reference.
+- mesh part 8: triangles is 22, and 4 in the reference.
+- mesh part 8: quads is 0, and 8 in the reference.
+- mesh part 9: vertices is 13, and 16 in the reference.
+- mesh part 9: triangles is 22, and 20 in the reference.
+- mesh part 9: quads is 0, and 4 in the reference.
+- mesh part 10: vertices is 18, and 73 in the reference.
+- mesh part 10: triangles is 32, and 72 in the reference.
+- mesh part 10: quads is 0, and 29 in the reference.
+- mesh part 11: vertices is 190, and 65 in the reference.
+- mesh part 11: triangles is 372, and 44 in the reference.
+- mesh part 11: quads is 0, and 38 in the reference.
+- mesh part 12: vertices is 13, and 57 in the reference.
+- mesh part 12: triangles is 22, and 44 in the reference.
+- mesh part 12: quads is 0, and 31 in the reference.
+- mesh part 13: vertices is 13, and 57 in the reference.
+- mesh part 13: triangles is 22, and 44 in the reference.
+- mesh part 13: quads is 0, and 31 in the reference.
+- mesh part 14: vertices is 34, and 25 in the reference.
+- mesh part 14: triangles is 64, and 20 in the reference.
+- mesh part 14: quads is 0, and 13 in the reference.
+- mesh part 15: vertices is 35, and 17 in the reference.
+- mesh part 15: triangles is 64, and 4 in the reference.
+- mesh part 15: quads is 0, and 13 in the reference.
+- mesh part 16: vertices is 35, and 13 in the reference.
+- mesh part 16: triangles is 64, and 4 in the reference.
+- mesh part 16: quads is 0, and 9 in the reference.
+- mesh part 17: vertices is 196, and 14 in the reference.
+- mesh part 17: triangles is 384, and 8 in the reference.
+- mesh part 17: quads is 0, and 8 in the reference.
+- mesh part 18: vertices is 35, and 9 in the reference.
+- mesh part 18: triangles is 64, and 4 in the reference.
+- mesh part 18: quads is 0, and 4 in the reference.
+- mesh part 19: vertices is 37, and 9 in the reference.
+- mesh part 19: triangles is 64, and 4 in the reference.
+- mesh part 19: quads is 0, and 4 in the reference.
+- mesh part 20: vertices is 34, and 25 in the reference.
+- mesh part 20: triangles is 64, and 20 in the reference.
+- mesh part 20: quads is 0, and 13 in the reference.
+- mesh part 21: vertices is 35, and 17 in the reference.
+- mesh part 21: triangles is 64, and 4 in the reference.
+- mesh part 21: quads is 0, and 13 in the reference.
+- mesh part 22: vertices is 35, and 13 in the reference.
+- mesh part 22: triangles is 64, and 4 in the reference.
+- mesh part 22: quads is 0, and 9 in the reference.
+- mesh part 23: vertices is 196, and 14 in the reference.
+- mesh part 23: triangles is 384, and 8 in the reference.
+- mesh part 23: quads is 0, and 8 in the reference.
+- mesh part 24: vertices is 37, and 9 in the reference.
+- mesh part 24: triangles is 64, and 4 in the reference.
+- mesh part 24: quads is 0, and 4 in the reference.
+- mesh part 25: vertices is 35, and 9 in the reference.
+- mesh part 25: triangles is 64, and 4 in the reference.
+- mesh part 25: quads is 0, and 4 in the reference.
+- mesh: bytes is 70852, and 31084 in the reference.
+- mesh part 0: vertices is 13, and 27 in the reference.
+- mesh part 0: quads is 0, and 14 in the reference.
+- mesh part 1: vertices is 13, and 22 in the reference.
+- mesh part 1: triangles is 22, and 8 in the reference.
+- mesh part 1: quads is 0, and 16 in the reference.
+- mesh part 2: vertices is 13, and 19 in the reference.
+- mesh part 2: triangles is 22, and 8 in the reference.
+- mesh part 2: quads is 0, and 12 in the reference.
+- mesh part 3: vertices is 13, and 12 in the reference.
+- mesh part 3: triangles is 22, and 14 in the reference.
+- mesh part 3: quads is 0, and 3 in the reference.
+- mesh part 4: triangles is 22, and 4 in the reference.
+- mesh part 4: quads is 0, and 8 in the reference.
+- mesh part 5: vertices is 13, and 22 in the reference.
+- mesh part 5: triangles is 22, and 8 in the reference.
+- mesh part 5: quads is 0, and 16 in the reference.
+- mesh part 6: vertices is 13, and 19 in the reference.
+- mesh part 6: triangles is 22, and 8 in the reference.
+- mesh part 6: quads is 0, and 12 in the reference.
+- mesh part 7: vertices is 13, and 12 in the reference.
+- mesh part 7: triangles is 22, and 14 in the reference.
+- mesh part 7: quads is 0, and 3 in the reference.
+- mesh part 8: triangles is 22, and 4 in the reference.
+- mesh part 8: quads is 0, and 8 in the reference.
+- mesh part 9: vertices is 13, and 16 in the reference.
+- mesh part 9: triangles is 22, and 20 in the reference.
+- mesh part 9: quads is 0, and 4 in the reference.
+- mesh part 10: vertices is 18, and 73 in the reference.
+- mesh part 10: triangles is 32, and 72 in the reference.
+- mesh part 10: quads is 0, and 29 in the reference.
+- mesh part 11: vertices is 190, and 65 in the reference.
+- mesh part 11: triangles is 372, and 44 in the reference.
+- mesh part 11: quads is 0, and 38 in the reference.
+- mesh part 12: vertices is 13, and 57 in the reference.
+- mesh part 12: triangles is 22, and 44 in the reference.
+- mesh part 12: quads is 0, and 31 in the reference.
+- mesh part 13: vertices is 13, and 57 in the reference.
+- mesh part 13: triangles is 22, and 44 in the reference.
+- mesh part 13: quads is 0, and 31 in the reference.
+- mesh part 14: vertices is 34, and 25 in the reference.
+- mesh part 14: triangles is 64, and 20 in the reference.
+- mesh part 14: quads is 0, and 13 in the reference.
+- mesh part 15: vertices is 35, and 17 in the reference.
+- mesh part 15: triangles is 64, and 4 in the reference.
+- mesh part 15: quads is 0, and 13 in the reference.
+- mesh part 16: vertices is 35, and 13 in the reference.
+- mesh part 16: triangles is 64, and 4 in the reference.
+- mesh part 16: quads is 0, and 9 in the reference.
+- mesh part 17: vertices is 196, and 14 in the reference.
+- mesh part 17: triangles is 384, and 8 in the reference.
+- mesh part 17: quads is 0, and 8 in the reference.
+- mesh part 18: vertices is 35, and 9 in the reference.
+- mesh part 18: triangles is 64, and 4 in the reference.
+- mesh part 18: quads is 0, and 4 in the reference.
+- mesh part 19: vertices is 37, and 9 in the reference.
+- mesh part 19: triangles is 64, and 4 in the reference.
+- mesh part 19: quads is 0, and 4 in the reference.
+- mesh part 20: vertices is 34, and 25 in the reference.
+- mesh part 20: triangles is 64, and 20 in the reference.
+- mesh part 20: quads is 0, and 13 in the reference.
+- mesh part 21: vertices is 35, and 17 in the reference.
+- mesh part 21: triangles is 64, and 4 in the reference.
+- mesh part 21: quads is 0, and 13 in the reference.
+- mesh part 22: vertices is 35, and 13 in the reference.
+- mesh part 22: triangles is 64, and 4 in the reference.
+- mesh part 22: quads is 0, and 9 in the reference.
+- mesh part 23: vertices is 196, and 14 in the reference.
+- mesh part 23: triangles is 384, and 8 in the reference.
+- mesh part 23: quads is 0, and 8 in the reference.
+- mesh part 24: vertices is 37, and 9 in the reference.
+- mesh part 24: triangles is 64, and 4 in the reference.
+- mesh part 24: quads is 0, and 4 in the reference.
+- mesh part 25: vertices is 35, and 9 in the reference.
+- mesh part 25: triangles is 64, and 4 in the reference.
+- mesh part 25: quads is 0, and 4 in the reference.
