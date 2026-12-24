@@ -37,3 +37,4 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Boss sound bank override](boss-sound-bank-override.md): how Noot bosses sets boss banks, and what to check in game
 - [Boss room sound bank audit](boss-room-bank-audit.md): the sound banks the bosses of your game rooms use
 - [Tyrant sap check](tyrant-sap-check.md): test the Tyrant 2 and 3 sap guess against your game's saps
+- [XMAS only when Random](xmas-random-player.md): how the random player option picks from `[XMAS]` characters, and how its seed digit is stored
