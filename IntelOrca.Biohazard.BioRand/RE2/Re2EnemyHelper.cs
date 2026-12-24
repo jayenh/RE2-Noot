@@ -207,7 +207,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             }
         }
 
-        private static byte GetZombieSoundBank(byte type)
+        internal static byte GetZombieSoundBank(byte type)
         {
             switch (type)
             {
