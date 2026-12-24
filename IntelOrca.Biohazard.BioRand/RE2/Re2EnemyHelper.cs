@@ -359,6 +359,18 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             }
         }
 
+        public byte GetNootSapNumber(byte enemyType, bool nootNootMode)
+        {
+            // Brad is the only zombie on sound bank 1. Banks 9, 45, 46 and 47 use saps 50, 52, 5
+            // and 4, which follow no formula. The nearest low bank we know is 5, which uses
+            // enemy41.sap (see the bank swap in Re2Randomiser), so bank + 36 puts bank 1 in
+            // enemy37.sap. This is inferred and has not been checked against the game.
+            // Only Noot mode uses it, so other runs are unchanged.
+            if (nootNootMode && enemyType == Re2EnemyIds.ZombieBrad)
+                return 37;
+            return GetEnemySapNumber(enemyType);
+        }
+
         public byte[] GetRequiredEsps(byte enemyType)
         {
             if (enemyType == Re2EnemyIds.Spider ||
