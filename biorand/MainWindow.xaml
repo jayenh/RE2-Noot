@@ -501,9 +501,20 @@
                                 </local:CheckGroupBox>
                             </local:GrowlessContainer>
                             <local:GrowlessContainer Grid.Column="2">
-                                <local:CheckGroupBox x:Name="chkRngChars" Header="Randomize NPCs">
-                                    <local:CheckBoxList x:Name="listNPCs" />
-                                </local:CheckGroupBox>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <local:CheckGroupBox Grid.Row="0" x:Name="chkRngChars" Header="Randomize NPCs">
+                                        <local:CheckBoxList x:Name="listNPCs" />
+                                    </local:CheckGroupBox>
+                                    <CheckBox Grid.Row="1" Margin="0,4,0,0" x:Name="chkNpcXmasOnly"
+                                        ToolTip="Tick only the Christmas pack NPCs. Untick to restore your previous selection."
+                                        Content="[XMAS] only"
+                                        Checked="chkNpcXmasOnly_Changed"
+                                        Unchecked="chkNpcXmasOnly_Changed" />
+                                </Grid>
                             </local:GrowlessContainer>
                         </Grid>
                     </local:LeftPriorityContainer>

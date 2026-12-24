@@ -34,6 +34,7 @@ namespace IntelOrca.Biohazard.BioRand
         private RandoAppSettings _settings = new RandoAppSettings();
         private RandoConfig _config = new RandoConfig();
         private bool _suspendEvents;
+        private readonly XmasOnlySelection _npcXmasOnly = new XmasOnlySelection();
 
         public MainWindow()
         {
@@ -723,6 +724,7 @@ namespace IntelOrca.Biohazard.BioRand
                 }
             }
 
+            ResetNpcXmasOnly();
             _config = RandoConfig.FromString(txt);
             var caretIndex = txtSeed.CaretIndex;
 
@@ -1379,8 +1381,42 @@ namespace IntelOrca.Biohazard.BioRand
                 .ToArray();
         }
 
+        private void chkNpcXmasOnly_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_suspendEvents)
+                return;
+
+            var names = listNPCs.Names;
+            var values = listNPCs.Values;
+            var current = new Dictionary<string, bool>();
+            for (var i = 0; i < names.Length; i++)
+                current[names[i]] = values[i];
+
+            var result = chkNpcXmasOnly.IsChecked == true ?
+                _npcXmasOnly.Select(current) :
+                _npcXmasOnly.Restore(current);
+
+            // The handler added by InitializeEvents runs next and updates the config
+            using (SuspendEvents())
+            {
+                listNPCs.Values = names.Select(x => result[x]).ToArray();
+            }
+        }
+
+        private void ResetNpcXmasOnly()
+        {
+            _npcXmasOnly.Clear();
+
+            // Callers may already have events suspended, so put back the previous state
+            var wasSuspended = _suspendEvents;
+            _suspendEvents = true;
+            chkNpcXmasOnly.IsChecked = false;
+            _suspendEvents = wasSuspended;
+        }
+
         private void UpdateNPCList()
         {
+            ResetNpcXmasOnly();
             var randomizer = GetRandomizer();
             listNPCs.Names = randomizer
                 .GetNPCs()

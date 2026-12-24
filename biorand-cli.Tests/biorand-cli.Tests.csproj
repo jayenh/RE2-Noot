@@ -15,6 +15,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The GUI project is net472 WPF and cannot be referenced, so compile its UI-free helpers here. -->
+    <Compile Include="..\biorand\XmasOnlySelection.cs" Link="XmasOnlySelection.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\biorand-cli\biorand-cli.csproj" />
     <ProjectReference Include="..\tools\NootInventory\NootInventory.csproj" />
     <ProjectReference Include="..\tools\NootFit\NootFit.csproj" />
