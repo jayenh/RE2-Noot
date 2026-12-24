@@ -29,7 +29,7 @@ public static class EmdStructure
     // The third animation set can be the player's, for when the creature grabs them.
     private const int PlayerBones = 15;
 
-    private static readonly string[] s_sections = ["morph", "edd0", "emr0", "edd1", "emr1", "edd2", "emr2", "mesh"];
+    internal static readonly string[] SectionNames = ["morph", "edd0", "emr0", "edd1", "emr1", "edd2", "emr2", "mesh"];
 
     public static IReadOnlyList<Finding> Validate(string path) => Validate(File.ReadAllBytes(path));
 
@@ -68,9 +68,9 @@ public static class EmdStructure
     }
 
     /// <summary>The bytes of each section, or null for one that cannot be found.</summary>
-    private static byte[]?[] ReadSections(byte[] data, List<Finding> findings)
+    internal static byte[]?[] ReadSections(byte[] data, List<Finding> findings)
     {
-        var sections = new byte[]?[s_sections.Length];
+        var sections = new byte[]?[SectionNames.Length];
         void Add(string message, Severity severity = Severity.Error) =>
             findings.Add(new("offset", "header", null, message, severity));
 
@@ -82,9 +82,9 @@ public static class EmdStructure
 
         var directory = Int(data, 0);
         var count = Int(data, 4);
-        if (count != s_sections.Length)
+        if (count != SectionNames.Length)
         {
-            Add($"There are {count} sections, but an RE2 EMD has {s_sections.Length}.");
+            Add($"There are {count} sections, but an RE2 EMD has {SectionNames.Length}.");
             return sections;
         }
         if (directory < 8 || directory > data.Length - count * 4)
@@ -101,7 +101,7 @@ public static class EmdStructure
         var previous = 8;
         for (var i = 0; i < count; i++)
         {
-            var (name, offset) = (s_sections[i], offsets[i]);
+            var (name, offset) = (SectionNames[i], offsets[i]);
             void Fault(string message) => findings.Add(new("offset", name, null, message, Severity.Error));
 
             if (offset < 0 || offset > directory)
@@ -297,19 +297,13 @@ public static class EmdStructure
                 Add("morph-reference", null, "The bone positions are not inside the section.");
         }
 
-        var record = 12;
-        for (; mask != 0; mask &= mask - 1)
+        foreach (var (part, offset, length, sets) in MorphRecords(data))
         {
-            var part = BitOperations.TrailingZeroCount(mask);
-            var sets = Inside(record, 12) ? Int(data, record + 8) : -1;
-            if (sets < 0 || !Inside(record + 12, sets * 4L))
+            if (sets < 0)
             {
                 Add("morph-reference", part, "The record for this part is not inside the section.");
                 return;
             }
-            var offset = Int(data, record);
-            var length = Int(data, record + 4);
-            record += 12 + sets * 4;
 
             if (vertices != null && part >= vertices.Length)
                 Add("morph-reference", part, $"The part is morphed, but the mesh has {vertices.Length} parts.");
@@ -322,6 +316,29 @@ public static class EmdStructure
             }
             if (!Inside(offset, (sets + 1L) * length))
                 Add("morph-reference", part, $"The {sets + 1L} sets of positions at {offset} are not inside the section.");
+        }
+    }
+
+    /// <summary>
+    /// The record of each part that morphs, lowest first. <c>Sets</c> is the number of sets less
+    /// one, or -1 for a record that is not inside the section, which is the last returned.
+    /// </summary>
+    internal static IEnumerable<(int Part, int Offset, int Length, int Sets)> MorphRecords(byte[] data)
+    {
+        bool Inside(long offset, long length) => offset + length <= data.Length;
+
+        var record = 12;
+        for (var mask = data.Length >= 12 ? (uint)Int(data, 0) : 0; mask != 0; mask &= mask - 1)
+        {
+            var part = BitOperations.TrailingZeroCount(mask);
+            var sets = Inside(record, 12) ? Int(data, record + 8) : -1;
+            if (sets < 0 || !Inside(record + 12, sets * 4L))
+            {
+                yield return (part, 0, 0, -1);
+                yield break;
+            }
+            yield return (part, Int(data, record), Int(data, record + 4), sets);
+            record += 12 + sets * 4;
         }
     }
 
