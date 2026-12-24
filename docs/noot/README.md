@@ -15,3 +15,4 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Creature likeness results](likeness-creatures.md): render check scores and before and after renders
 - [Zombie likeness](likeness-zombies.md): render check results for the regenerated zombie skins
 - [Texture](tim-uv.md): Pingu's texture regions, and how to check the colours of a skin
+- [Zombie sound audit](sound-audit.md): find which zombie sounds the skins do not replace ([report](sound-audit-report.md))

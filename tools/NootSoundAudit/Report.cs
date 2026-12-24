@@ -1,0 +1,76 @@
+using System.Text;
+
+namespace NootSoundAudit;
+
+public static class Report
+{
+    public static string ToMarkdown(SoundAudit audit)
+    {
+        var text = new StringBuilder();
+        void Line(string line = "") => text.Append(line).Append('\n');
+
+        Line("# Zombie sound audit");
+        Line();
+        Line("## Sound banks");
+        Line();
+        Line("| Bank | Zombies | Sap | Slots in sap | Written by a [NOOT] skin |");
+        Line("|---|---|---|---|---|");
+        foreach (var bank in audit.Banks)
+        {
+            var sap = bank.Sap is int number ? SapName(number) : "unmapped";
+            var count = bank.Sap is int x ? Count(audit, x) : "unknown";
+            Line($"| {bank.Number} | {string.Join(", ", bank.Zombies)} | {sap} | {count} | {(bank.Covered ? "yes" : "**NO**")} |");
+        }
+        Line();
+        Line("## Uncovered banks");
+        Line();
+        var uncovered = audit.Banks.Where(x => !x.Covered).ToArray();
+        foreach (var bank in uncovered)
+        {
+            var reason = bank.Sap is int sap
+                ? $"no [NOOT] zombie skin writes {SapName(sap)}"
+                : "the code maps it to no sap";
+            Line($"- Bank {bank.Number} ({string.Join(", ", bank.Zombies)}): {reason}.");
+        }
+        if (uncovered.Length == 0)
+            Line("None.");
+
+        foreach (var folder in audit.Folders)
+        {
+            Line();
+            Line($"## {folder.Name}");
+            Line();
+            Line("| Sap | Slots in sap | Slots written | Slots missing |");
+            Line("|---|---|---|---|");
+            foreach (var sap in folder.Saps)
+            {
+                var missing = sap.Missing == null ? "unknown" : Ranges(sap.Missing);
+                Line($"| {SapName(sap.Sap)} | {Count(audit, sap.Sap)} | {Ranges(sap.Written)} | {missing} |");
+            }
+        }
+        if (audit.Folders.Count == 0)
+        {
+            Line();
+            Line("No [NOOT] zombie skin folders found.");
+        }
+        return text.ToString();
+    }
+
+    private static string SapName(int sap) => $"`enemy{sap:00}`";
+
+    private static string Count(SoundAudit audit, int sap) => audit.SlotCounts[sap]?.ToString() ?? "unknown";
+
+    /// <summary>Sorted indices, with runs shortened, such as "0-3, 7".</summary>
+    private static string Ranges(IReadOnlyList<int> indices)
+    {
+        var parts = new List<string>();
+        for (var i = 0; i < indices.Count; i++)
+        {
+            var first = indices[i];
+            while (i + 1 < indices.Count && indices[i + 1] == indices[i] + 1)
+                i++;
+            parts.Add(first == indices[i] ? $"{first}" : $"{first}-{indices[i]}");
+        }
+        return parts.Count == 0 ? "none" : string.Join(", ", parts);
+    }
+}
