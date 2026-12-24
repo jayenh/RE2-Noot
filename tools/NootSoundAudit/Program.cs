@@ -56,6 +56,7 @@ else
         gameDir,
         expectedSlots,
         CreatureTable.Read(Path.Combine(repoRoot, "tools", "noot", "creature-sound-banks.json"))));
+    report += BossRoomReport.ToMarkdown(BossRoomAudit.Create(gameDir));
 }
 if (outFile == null)
 {

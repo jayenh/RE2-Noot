@@ -23,6 +23,13 @@ public sealed record RoomBankAudit(IReadOnlyList<RoomZombie> Zombies, int RoomsR
     /// <param name="gameDir">The RE2 install.</param>
     public static RoomBankAudit Create(string emdDirectory, string gameDir)
     {
+        var (enemies, roomsRead, unreadable) = ReadRooms(gameDir);
+        return Aggregate(emdDirectory, enemies) with { RoomsRead = roomsRead, Unreadable = unreadable };
+    }
+
+    /// <summary>The SceEmSet opcodes of every main game room in the install.</summary>
+    internal static (List<RoomEnemy> Enemies, int RoomsRead, List<string> Unreadable) ReadRooms(string gameDir)
+    {
         var enemies = new List<RoomEnemy>();
         var unreadable = new List<string>();
         var roomsRead = 0;
@@ -43,7 +50,7 @@ public sealed record RoomBankAudit(IReadOnlyList<RoomZombie> Zombies, int RoomsR
                 unreadable.Add(Path.GetFileName(path));
             }
         }
-        return Aggregate(emdDirectory, enemies) with { RoomsRead = roomsRead, Unreadable = unreadable };
+        return (enemies, roomsRead, unreadable);
     }
 
     public static IEnumerable<RoomEnemy> Enemies(string room, int player, IEnumerable<OpcodeBase> opcodes) =>
