@@ -437,6 +437,10 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     replacedSapNumbers.Add(relevantSapNumber);
             }
 
+            // Rooms the enemy randomiser left alone still have their original banks
+            if (config.NootNootMode)
+                OverrideZombieSoundBanks(gameData);
+
             if (config.NootNootMode && config.Player != 1)
                 SetBradSounds();
 
@@ -501,6 +505,22 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     if (opcode.Type == enemyType)
                     {
                         opcode.SoundBank = bank;
+                    }
+                }
+            }
+        }
+
+        private void OverrideZombieSoundBanks(GameData gameData)
+        {
+            var helper = (Re2EnemyHelper)EnemyHelper;
+            foreach (var rdt in gameData.Rdts)
+            {
+                foreach (var opcode in rdt.AllOpcodes.OfType<SceEmSetOpcode>())
+                {
+                    // Bank 0 is a muted dead zombie
+                    if (opcode.SoundBank != 0 && helper.IsZombie(opcode.Type))
+                    {
+                        opcode.SoundBank = Re2EnemyHelper.GetZombieSoundBank(opcode.Type);
                     }
                 }
             }
