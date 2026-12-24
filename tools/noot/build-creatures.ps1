@@ -6,9 +6,9 @@ $xmas = 'Christmas Files/DATAPACKS/XmasEdition/data/re2/emd'
 $pingu = "$xmas/[XMAS] Pingu"
 $noot = 'Noot Files/DATAPACKS/NootEdition/data/re2/emd'
 
-function Fit($group, $id, $target) {
+function Fit($group, $id, $target, $source = "$pingu/EM020.EMD") {
     dotnet run --project tools/NootFit -c Release --no-build -- `
-        --pingu "$pingu/EM020.EMD" --pingu-tim "$pingu/EM020.TIM" `
+        --pingu $source --pingu-tim "$pingu/EM020.TIM" `
         --target "$xmas/$target" --out "$noot/[NOOT] Pingu $group" --id $id
     if ($LASTEXITCODE -ne 0) { throw "NootFit failed for 0x$id." }
 }
@@ -26,7 +26,12 @@ try {
     dotnet build tools/NootFit -c Release
     if ($LASTEXITCODE -ne 0) { throw 'NootFit failed to build.' }
 
-    Fit Crow 21 '[XMAS] Robin/em021.EMD'
+    # The crow's long wings leave too little orange showing, so it gets a larger beak.
+    $beaky = Join-Path ([System.IO.Path]::GetTempPath()) "noot-beak-$PID.EMD"
+    python tools/noot/enlarge-beak.py "$pingu/EM020.EMD" $beaky 1.2
+    if ($LASTEXITCODE -ne 0) { throw 'enlarge-beak.py failed.' }
+    Fit Crow 21 '[XMAS] Robin/em021.EMD' $beaky
+    Remove-Item -LiteralPath $beaky
     Fit Licker 22 '[XMAS] Yeti/EM022.EMD'
     Fit Licker 24 '[XMAS] Elf 2/em024.emd'
     Fit Alligator 23 '[XMAS] Pigs In Blankets/EM023.EMD'
