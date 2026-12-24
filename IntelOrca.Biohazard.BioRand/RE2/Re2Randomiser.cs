@@ -247,6 +247,44 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             SwapSoundBank(gameData, 5, 9);
 
             var replacedSapNumbers = new HashSet<byte>();
+            var sapSlotCounts = new Dictionary<byte, int>();
+            var shortSaps = new HashSet<byte>();
+            EnemySkin? bradSkin = null;
+
+            void QueueSound(byte enemySapNumber, int sapIndex, string file)
+            {
+                var enemySapFileName = $"enemy{enemySapNumber:00}.sap";
+                var sapPath = $"common/sound/enemy/{enemySapFileName}";
+                var srcSapPath = fileRepository.GetDataPath(sapPath);
+                var dstSapPath = fileRepository.GetModPath(sapPath);
+                if (!File.Exists(dstSapPath))
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(dstSapPath));
+                    File.Copy(srcSapPath, dstSapPath, true);
+                }
+
+                if (!sapSlotCounts.TryGetValue(enemySapNumber, out var slotCount))
+                {
+                    slotCount = new SapFile(dstSapPath).WavFiles.Count;
+                    sapSlotCounts.Add(enemySapNumber, slotCount);
+                }
+                if (sapIndex >= slotCount)
+                {
+                    if (shortSaps.Add(enemySapNumber))
+                        logger.WriteLine($"  Skipping sounds beyond the {slotCount} slots of {enemySapFileName}");
+                    return;
+                }
+
+                logger.WriteLine($"  Setting {enemySapFileName}#{sapIndex} to {file}");
+                soundProcessActions.Add(() =>
+                {
+                    var waveformBuilder = new WaveformBuilder();
+                    waveformBuilder.Append(file, new MemoryStream(DataManager.GetData(file)));
+                    lock (sapLock)
+                        waveformBuilder.SaveAt(dstSapPath, sapIndex);
+                });
+            }
+
             var allReplacableEnemyIds = enemySkins
                 .SelectMany(x => x.EnemyIds)
                 .Distinct()
@@ -284,6 +322,9 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     var candidates = nootSkins.Where(x => x.EnemyIds.Contains(id)).ToArray();
                     selected = candidates.Length == 0 ? null : candidates[nootRng.Next(0, candidates.Length)];
                 }
+
+                if (id == Re2EnemyIds.ZombieBrad)
+                    bradSkin = selected;
 
                 if (!(selected is EnemySkin skin))
                 {
@@ -332,6 +373,10 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                 if (config.Player == 1)
                     continue;
 
+                // Noot mode writes Brad's sounds after the other zombies
+                if (config.NootNootMode && id == Re2EnemyIds.ZombieBrad)
+                    continue;
+
                 // Do not replace the same sap again
                 var relevantSapNumber = ((Re2EnemyHelper)EnemyHelper).GetEnemySapNumber(id);
                 foreach (var fileName in DataManager.GetFiles(enemyDir))
@@ -349,33 +394,58 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                             continue;
 
                         relevantSapNumber = enemySapNumber;
-                        var enemySapFileName = $"enemy{enemySapNumber:00}.sap";
-                        var sapIndex = int.Parse(match.Groups[2].Value);
-                        var sapPath = $"common/sound/enemy/{enemySapFileName}";
-                        var srcSapPath = fileRepository.GetDataPath(sapPath);
-                        var dstSapPath = fileRepository.GetModPath(sapPath);
-                        if (!File.Exists(dstSapPath))
-                        {
-                            Directory.CreateDirectory(Path.GetDirectoryName(dstSapPath));
-                            File.Copy(srcSapPath, dstSapPath, true);
-                        }
-
-                        logger.WriteLine($"  Setting {enemySapFileName}#{sapIndex} to {file}");
-                        soundProcessActions.Add(() =>
-                        {
-                            var waveformBuilder = new WaveformBuilder();
-                            waveformBuilder.Append(file, new MemoryStream(DataManager.GetData(file)));
-                            lock (sapLock)
-                                waveformBuilder.SaveAt(dstSapPath, sapIndex);
-                        });
+                        QueueSound(enemySapNumber, int.Parse(match.Groups[2].Value), file);
                     }
                 }
                 if (relevantSapNumber != 0)
                     replacedSapNumbers.Add(relevantSapNumber);
             }
 
+            if (config.NootNootMode && config.Player != 1)
+                SetBradSounds();
+
             // Do sound processing in bulk / parallel
             Parallel.ForEach(soundProcessActions, x => x());
+
+            // No [NOOT] folder has sounds named for Brad's sap, so borrow another zombie sap's
+            void SetBradSounds()
+            {
+                var sapNumber = ((Re2EnemyHelper)EnemyHelper).GetNootSapNumber(Re2EnemyIds.ZombieBrad, true);
+                var sapPath = $"common/sound/enemy/enemy{sapNumber:00}.sap";
+                if (!File.Exists(fileRepository.GetDataPath(sapPath)))
+                {
+                    logger.WriteLine($"Skipping Brad's sounds, {sapPath} not found");
+                    return;
+                }
+
+                // Brad's own skin first, then any other [NOOT] zombie skin
+                var others = nootSkins
+                    .Where(x => x.EnemyIds.Any(((Re2EnemyHelper)EnemyHelper).IsZombie))
+                    .ToArray();
+                var start = others.Length == 0 ? 0 : nootRng.Next(0, others.Length);
+                var skins = others.Skip(start).Concat(others.Take(start));
+                if (bradSkin is EnemySkin own)
+                    skins = skins.Prepend(own);
+
+                foreach (var skin in skins)
+                {
+                    var enemyDir = DataManager.GetPath(BiohazardVersion, Path.Combine("emd", skin.FileName));
+                    var sounds = DataManager.GetFiles(enemyDir)
+                        .Select(x => (file: Path.Combine(enemyDir, x), match: soundRegex.Match(Path.GetFileName(x))))
+                        .Where(x => x.match.Success)
+                        .ToLookup(x => byte.Parse(x.match.Groups[1].Value));
+                    foreach (var source in new byte[] { sapNumber, 50, 52, 4, 5 })
+                    {
+                        if (!sounds.Contains(source))
+                            continue;
+
+                        logger.WriteLine($"Setting Brad's sounds from {skin.Name}");
+                        foreach (var (file, match) in sounds[source])
+                            QueueSound(sapNumber, int.Parse(match.Groups[2].Value), file);
+                        return;
+                    }
+                }
+            }
         }
 
         private static bool IsNootCreature(byte enemyId) => enemyId >= 0x10 && enemyId <= 0x3F;
