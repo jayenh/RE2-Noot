@@ -7,6 +7,8 @@ the shape is made differently. Regular enemies do not use any of this.
 ![Every boss from the front and the side, posed](../images/noot-bosses/boss-fitter.png)
 
 The committed skins are these fits, made with `tools/noot/build-bosses.sh`.
+They were made before the fitter could merge triangles into [quads](../noot-boss-fitter-quads.md), so
+use `--quads off` to get the same files.
 
 ## Method
 
