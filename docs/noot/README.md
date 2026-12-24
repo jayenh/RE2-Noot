@@ -11,4 +11,5 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Fitter](fitter.md): how the models were fitted to the enemies
 - [Render check](render-check.md): render a skin in a posed frame and score how Pingu-like it is
 - [Boss likeness](likeness-bosses.md): render check results for the boss skins
+- [Zombie likeness](likeness-zombies.md): render check results for the regenerated zombie skins
 - [Texture](tim-uv.md): Pingu's texture regions, and how to check the colours of a skin
