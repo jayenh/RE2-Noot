@@ -482,6 +482,7 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*" />
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
                                     <local:CheckGroupBox Grid.Row="0" x:Name="chkEnemySkins" Header="Enemy Skins">
                                         <local:CheckBoxList x:Name="listEnemySkins" />
@@ -489,6 +490,9 @@
                                     <CheckBox Grid.Row="1" Margin="0,4,0,0" x:Name="chkNootNootMode"
                                         ToolTip="Replace every creature enemy with Pingu and Pingu sounds. Story characters are unchanged."
                                         Content="Noot Noot mode" />
+                                    <CheckBox Grid.Row="2" Margin="0,4,0,0" x:Name="chkNootNootBosses"
+                                        ToolTip="Replace the Tyrant, G and Birkin bosses with Pingu and Pingu sounds."
+                                        Content="NOOT NOOT BOSSES" />
                                 </Grid>
                             </local:GrowlessContainer>
                             <local:GrowlessContainer Grid.Column="1">

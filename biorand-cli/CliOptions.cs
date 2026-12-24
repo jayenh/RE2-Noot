@@ -11,11 +11,12 @@ internal sealed class CliOptions
     public string? Output { get; private set; }
     public bool Force { get; private set; }
     public bool NootNootMode { get; private set; }
+    public bool NootNootBosses { get; private set; }
     public bool ShowHelp { get; private set; }
     public bool ShowVersion { get; private set; }
 
     public const string Usage =
-        "Usage: biorand-cli [-s seed] [-i input] [-o output] [-f] [--noot]\n" +
+        "Usage: biorand-cli [-s seed] [-i input] [-o output] [-f] [--noot] [--noot-bosses]\n" +
         "\n" +
         "  -s, --seed <seed>      Seed string (R8...) or numeric seed. Optional.\n" +
         "                         A seed string selects the game. A numeric seed uses\n" +
@@ -28,6 +29,8 @@ internal sealed class CliOptions
         "                         mod folder or ISO is replaced.\n" +
         "      --noot             Noot Noot mode: replace every creature enemy with Pingu\n" +
         "                         and Pingu sounds. Story characters are unchanged.\n" +
+        "      --noot-bosses      NOOT NOOT BOSSES: replace the Tyrant, G and Birkin bosses\n" +
+        "                         with Pingu and Pingu sounds.\n" +
         "      --help             Show this help.\n" +
         "      --version          Show the version.\n";
 
@@ -52,6 +55,9 @@ internal sealed class CliOptions
                     break;
                 case "--noot":
                     options.NootNootMode = true;
+                    break;
+                case "--noot-bosses":
+                    options.NootNootBosses = true;
                     break;
                 case "-s":
                 case "--seed":
