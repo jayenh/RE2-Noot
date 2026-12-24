@@ -15,7 +15,9 @@ cp "$pingu/EM020.EMD" "$pingu/EM020.TIM" "$dog/"
 dotnet build tools/NootFit -c Release
 
 fit() { # <group folder> <id> <target EMD under the Christmas emd folder> [Pingu EMD]
-    dotnet run --project tools/NootFit -c Release --no-build -- \
+    local budget=off
+    case "$1" in Alligator | Ivy) budget=on ;; esac
+    dotnet run --project tools/NootFit -c Release --no-build -- --budget "$budget" \
         --pingu "${4:-$pingu/EM020.EMD}" --pingu-tim "$pingu/EM020.TIM" \
         --target "$xmas/$3" --out "$noot/[NOOT] Pingu $1" --id "$2"
 }

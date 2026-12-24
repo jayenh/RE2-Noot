@@ -8,7 +8,7 @@ namespace NootFit;
 public static class FitCommand
 {
     private const string Usage =
-        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex> [--quads on|off]\n" +
+        "Usage: NootFit --pingu <EM020.EMD> --pingu-tim <EM020.TIM> --target <EM0xx.EMD> --out <directory> --id <hex> [--quads on|off] [--budget off|on|<bytes>]\n" +
         "       NootFit --audit <EMD> --tim <TIM> [--page <number>]";
 
     public static int Run(string[] args)
@@ -20,8 +20,12 @@ public static class FitCommand
         if (options.ContainsKey("--audit"))
             return RunAudit(args, options);
         var quads = options.GetValueOrDefault("--quads", "on");
-        var count = names.Length + (options.ContainsKey("--quads") ? 1 : 0);
-        if (args.Length != count * 2 || quads is not ("on" or "off") || !names.All(options.ContainsKey) || !TryParseId(options["--id"], out var id))
+        var budget = options.GetValueOrDefault("--budget", "off");
+        var count = names.Length + (options.ContainsKey("--quads") ? 1 : 0) + (options.ContainsKey("--budget") ? 1 : 0);
+        var bytes = 0;
+        if (args.Length != count * 2 || quads is not ("on" or "off") ||
+            budget is not ("on" or "off") && !int.TryParse(budget, NumberStyles.None, CultureInfo.InvariantCulture, out bytes) ||
+            !names.All(options.ContainsKey) || !TryParseId(options["--id"], out var id))
         {
             Console.Error.WriteLine(Usage);
             return 1;
@@ -29,7 +33,8 @@ public static class FitCommand
 
         try
         {
-            Run(options["--pingu"], options["--pingu-tim"], options["--target"], options["--out"], id, quads == "on");
+            Run(options["--pingu"], options["--pingu-tim"], options["--target"], options["--out"], id, quads == "on",
+                budget != "off", budget is "on" or "off" ? null : bytes);
             return 0;
         }
         catch (Exception ex) when (ex is FitException or IOException or UnauthorizedAccessException)
@@ -77,7 +82,7 @@ public static class FitCommand
         text.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? text[2..] : text,
         NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out id);
 
-    private static void Run(string pinguPath, string pinguTimPath, string targetPath, string outDir, byte id, bool quads)
+    private static void Run(string pinguPath, string pinguTimPath, string targetPath, string outDir, byte id, bool quads, bool budgeted, int? budget)
     {
         var emdPath = Path.GetFullPath(Path.Combine(outDir, $"EM0{id:X2}.EMD"));
         var timPath = Path.ChangeExtension(emdPath, ".TIM");
@@ -94,9 +99,19 @@ public static class FitCommand
         // A few creatures are not in the inventory, so are measured here.
         size ??= EnemyModel.Read(targetPath, targetPath).BoundingSize
             ?? throw new FitException($"{targetPath} has no mesh to measure.");
-        Fitter.Fit(pingu, emd, size, id, quads);
-        var tim = Texture.Convert(
-            File.ReadAllBytes(pinguTimPath), pinguTimPath, ReadLimits(targetPath, inventoryTim), emd.Md1);
+        var limits = ReadLimits(targetPath, inventoryTim);
+        byte[] tim;
+        if (budgeted)
+        {
+            var skin = $"{Path.GetFileName(Path.GetDirectoryName(emdPath))}/{Path.GetFileName(emdPath)}";
+            (emd, tim) = MeshBudget.Fit(
+                pingu, pinguTimPath, targetPath, limits, size, id, quads, budget ?? emd.Md1.Data.Length, skin);
+        }
+        else
+        {
+            Fitter.Fit(pingu, emd, size, id, quads);
+            tim = Texture.Convert(File.ReadAllBytes(pinguTimPath), pinguTimPath, limits, emd.Md1);
+        }
 
         // Only write once both files are known to be good.
         Directory.CreateDirectory(outDir);

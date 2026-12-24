@@ -8,6 +8,11 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <!-- Compiled in NootFit, which runs these checks too. -->
+  <ItemGroup>
+    <Compile Remove="Morph.cs;Pose.cs;Renderer.cs;Score.cs;UvCoverage.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\NootFit\NootFit.csproj" />
   </ItemGroup>

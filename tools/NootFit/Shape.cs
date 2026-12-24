@@ -61,10 +61,8 @@ public sealed class Shape(IEnumerable<Face> faces)
     public static Vector3 ToVector(Md1.Vector v) => new(v.x, v.y, v.z);
 
     /// <summary>A closed, low-polygon ellipsoid textured with a single point of the TIM.</summary>
-    public static Shape Ellipsoid(Face colour)
+    public static Shape Ellipsoid(Face colour, int sides = 8, int rings = 5)
     {
-        const int sides = 8;
-        const int rings = 5;
         Corner At(int ring, int side)
         {
             var (sin, y) = MathF.SinCos(MathF.PI * ring / rings);
@@ -147,6 +145,26 @@ public sealed class Shape(IEnumerable<Face> faces)
             return merged.TryAdd(key, position) ? position : merged[key];
         }
         return Map(Snap, n => n);
+    }
+
+    /// <summary>
+    /// <see cref="Merge"/> for each separate piece, with cells of a share of its size. Each vertex
+    /// then has one normal, so that the normals get fewer too.
+    /// </summary>
+    public Shape Simplify(float share)
+    {
+        var merged = Join([.. Components().Select(x => x.Merge(x.Bounds.LongestSide * share))]);
+        var normals = new Dictionary<Vector3, Vector3>();
+        Corner Apply(Corner c)
+        {
+            normals.TryAdd(c.Position, c.Normal);
+            return c with { Normal = normals[c.Position] };
+        }
+        // Faces with two corners merged have no area.
+        return new Shape(merged.Faces
+            .Where(x => x.A.Position != x.B.Position && x.B.Position != x.C.Position && x.C.Position != x.A.Position)
+            .Select(x => x with { A = Apply(x.A), B = Apply(x.B), C = Apply(x.C) })
+            .ToArray());
     }
 
     public Shape ClampHeight(float min, float max) =>

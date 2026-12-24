@@ -8,6 +8,12 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <!-- The fitter runs NootRender's UV coverage and likeness checks. NootRender references this
+       project, so their sources are compiled here instead of there. -->
+  <ItemGroup>
+    <Compile Include="..\NootRender\Morph.cs;..\NootRender\Pose.cs;..\NootRender\Renderer.cs;..\NootRender\Score.cs;..\NootRender\UvCoverage.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\NootInventory\NootInventory.csproj" />
   </ItemGroup>

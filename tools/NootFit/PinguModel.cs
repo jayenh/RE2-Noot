@@ -10,18 +10,18 @@ namespace NootFit;
 /// </summary>
 public sealed class PinguModel
 {
-    public Shape Head { get; }
+    public Shape Head { get; private set; }
     /// <summary>Bounds of the head without its beak.</summary>
     public Box Skull { get; }
     /// <summary>The body without its wings. It is black, with a smaller belly patch than in the source.</summary>
-    public Shape Torso { get; }
+    public Shape Torso { get; private set; }
     /// <summary>The body without its belly patch, for extra parts of a boss.</summary>
-    public Shape BlackBody { get; }
+    public Shape BlackBody { get; private set; }
     /// <summary>Wings and feet: the one on the -Z side, then the one on the +Z side.</summary>
-    public Shape[] Wings { get; }
-    public Shape[] Feet { get; }
+    public Shape[] Wings { get; private set; }
+    public Shape[] Feet { get; private set; }
     /// <summary>Body-coloured filler for limbs that Pingu does not have.</summary>
-    public Shape Limb { get; }
+    public Shape Limb { get; private set; }
     /// <summary>A small body-coloured shape for the spare parts of a boss.</summary>
     public Shape Filler { get; }
     /// <summary>The speck that the source model puts on bones it does not use.</summary>
@@ -46,6 +46,25 @@ public sealed class PinguModel
         Limb = Shape.Ellipsoid(Wings[0].Faces[0]);
         Filler = Shape.Octahedron(Wings[0].Faces[0]);
         Speck = speck;
+    }
+
+    /// <summary>
+    /// A copy with less detail, to fit a mesh size budget. The filler, which is mostly hidden,
+    /// becomes ellipsoids of fewer segments. The visible pieces have their vertices merged.
+    /// </summary>
+    public PinguModel Reduced(Detail detail)
+    {
+        var copy = (PinguModel)MemberwiseClone();
+        copy.Limb = copy.BlackBody = Shape.Ellipsoid(Limb.Faces[0], detail.Sides, detail.Rings);
+        if (detail.Feet > 0)
+            copy.Feet = [.. Feet.Select(x => x.Simplify(detail.Feet))];
+        if (detail.Rest > 0)
+        {
+            copy.Head = Head.Simplify(detail.Rest);
+            copy.Torso = Torso.Simplify(detail.Rest);
+            copy.Wings = [.. Wings.Select(x => x.Simplify(detail.Rest))];
+        }
+        return copy;
     }
 
     public static PinguModel Read(string path)

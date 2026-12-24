@@ -7,7 +7,8 @@ $pingu = "$xmas/[XMAS] Pingu"
 $noot = 'Noot Files/DATAPACKS/NootEdition/data/re2/emd'
 
 function Fit($group, $id, $target, $source = "$pingu/EM020.EMD") {
-    dotnet run --project tools/NootFit -c Release --no-build -- `
+    $budget = if ($group -in 'Alligator', 'Ivy') { 'on' } else { 'off' }
+    dotnet run --project tools/NootFit -c Release --no-build -- --budget $budget `
         --pingu $source --pingu-tim "$pingu/EM020.TIM" `
         --target "$xmas/$target" --out "$noot/[NOOT] Pingu $group" --id $id
     if ($LASTEXITCODE -ne 0) { throw "NootFit failed for 0x$id." }
