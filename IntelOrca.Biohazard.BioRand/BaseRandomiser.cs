@@ -998,7 +998,11 @@ namespace IntelOrca.Biohazard.BioRand
             var datapacksDirectory = new DirectoryInfo(path);
             if (datapacksDirectory.Exists)
             {
-                var entries = datapacksDirectory.EnumerateFileSystemInfos();
+                // The first datapack with a file wins, so the order must not depend on the file system.
+                // NootEdition replaces files from XmasEdition by sorting before it.
+                var entries = datapacksDirectory
+                    .EnumerateFileSystemInfos()
+                    .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase);
                 foreach (var e in entries)
                 {
                     if ((e.Attributes & FileAttributes.Directory) != 0)
