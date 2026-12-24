@@ -33,3 +33,19 @@ dotnet run --project tools/NootSoundAudit -- --out docs/noot/sound-audit-report.
 - **Slots missing** are slots in your sap that no file in the skin folder writes, so they keep
   their normal sound.
 - A slot count of `unknown` with `--game-dir` means that sap file was not found.
+
+## Creature output
+
+The report ends with **Creature sound banks**: the non-boss creatures, one row per bank and sap.
+
+- **Sap in code** is what `GetEnemySapNumber` returns. `MISSING` means it returns nothing.
+- **Sap checked** is the code's sap, or else the one in `tools/noot/creature-sound-banks.json`.
+  `unknown` means neither has one.
+- **Slots written** come from the `enemyNN_i.wav` (or `.ogg`) files of the [NOOT] folders for
+  any creature on that bank. It lists what the folders hold, not what a randomiser run copies.
+- **Slots in sap** marked `(unconfirmed)` are the highest slot in any datapack plus 1, so the
+  game's sap may hold more. Give `--game-dir` to measure them.
+- A bank of `none` means `SetEnemy` sets no sound bank for that creature.
+
+`creature-sound-banks.json` holds the expected bank, sap and slot counts. Its saps are inferred
+from the files in the [NOOT] folders and have not been checked against the game.

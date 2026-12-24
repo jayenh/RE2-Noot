@@ -44,3 +44,21 @@ Bank `room` means the code leaves the room's own bank. See [boss-sounds.md](boss
 | `enemy37` | 28 | 0-27 | none |
 | `enemy50` | 28 | 0-27 | none |
 | `enemy52` | 28 | 0-27 | none |
+
+## Creature sound banks
+
+| Bank | Creatures | Sap in code | Sap checked | Slots in sap | Slots written | Slots unreplaced |
+|---|---|---|---|---|---|---|
+| 12 | ZOMBIE DOG | **MISSING** | `enemy06` | 12 (unconfirmed) | 0-11 | none |
+| 13 | CROW | **MISSING** | `enemy07` | 7 (unconfirmed) | 0-6 | none |
+| 14 | LICKER GREY | `enemy08` | `enemy08` | 11 (unconfirmed) | 0-10 | none |
+| 15 | COCKROACH | **MISSING** | unknown | unknown | none | unknown |
+| 16 | SPIDER, BABY SPIDER | **MISSING** | `enemy11` | 11 (unconfirmed) | 0-10 | none |
+| 17 | ZOMBIE ARMS | **MISSING** | unknown | unknown | none | unknown |
+| 19 | IVY | `enemy13` | `enemy13` | 14 (unconfirmed) | 0-13 | none |
+| 23 | GIANT MOTH | **MISSING** | `enemy18` | 8 (unconfirmed) | 0-7 | none |
+| 48 | IVY PURPLE | `enemy13` | `enemy13` | 14 (unconfirmed) | 0-13 | none |
+| 51 | LICKER RED | `enemy09` | `enemy09` | 11 (unconfirmed) | 0-10 | none |
+| none | ALLIGATOR | **MISSING** | unknown | unknown | none | unknown |
+| none | VINES | **MISSING** | `enemy13` | 14 (unconfirmed) | 0-13 | none |
+| none | VINES | **MISSING** | `enemy14` | 14 (unconfirmed) | 0-13 | none |

@@ -1,0 +1,26 @@
+{
+  "banks": [
+    { "bank": 12, "ids": [32], "saps": [6] },
+    { "bank": 13, "ids": [33], "saps": [7] },
+    { "bank": 14, "ids": [36], "saps": [8] },
+    { "bank": 15, "ids": [41], "saps": [] },
+    { "bank": 16, "ids": [37, 38], "saps": [11] },
+    { "bank": 17, "ids": [45], "saps": [] },
+    { "bank": 19, "ids": [46], "saps": [13] },
+    { "bank": 23, "ids": [58], "saps": [18] },
+    { "bank": 48, "ids": [57], "saps": [13] },
+    { "bank": 51, "ids": [34], "saps": [9] },
+    { "bank": null, "ids": [35], "saps": [] },
+    { "bank": null, "ids": [47], "saps": [13, 14] }
+  ],
+  "saps": {
+    "enemy06": { "slots": 12, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy07": { "slots": 7, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy08": { "slots": 11, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy09": { "slots": 11, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy11": { "slots": 11, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy13": { "slots": 14, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy14": { "slots": 14, "source": "unconfirmed: highest datapack slot + 1" },
+    "enemy18": { "slots": 8, "source": "unconfirmed: highest datapack slot + 1" }
+  }
+}

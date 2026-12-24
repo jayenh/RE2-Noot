@@ -39,7 +39,8 @@ var expectedSlots = new[] { "zombie-sap-slots.json", "boss-sap-slots.json" }
 var report = Report.ToMarkdown(SoundAudit.Create(
     emdDirectory,
     gameDir,
-    expectedSlots));
+    expectedSlots,
+    CreatureTable.Read(Path.Combine(repoRoot, "tools", "noot", "creature-sound-banks.json"))));
 if (outFile == null)
 {
     Console.Write(report);
