@@ -26,8 +26,8 @@ These keep the game's own sounds, as nothing shows which slots are safe to write
 
 | Folder | Reason |
 |---|---|
-| `[NOOT] Pingu Alligator` | Sap unknown: no Christmas skin of this ID has sounds |
-| `[NOOT] Pingu Arms` | Sap unknown: no Christmas skin of this ID has sounds |
+| `[NOOT] Pingu Alligator` | No sound files; its sap is an [unconfirmed guess](creature-saps.md) |
+| `[NOOT] Pingu Arms` | No sound files; its sap is an [unconfirmed guess](creature-saps.md) |
 
 Adding them needs the slot counts from the original game's sap files.
 

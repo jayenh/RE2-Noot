@@ -27,22 +27,22 @@ over the EMD's three animation sets. Parents lists the parent of bone 0, 1, 2...
 | 0x1D | - | 0 | - | - | - | - | - | - |
 | 0x1E | ZOMBIE GUY3 | 50 | G01 | 15 | 56 | 634 × 3334 × 1058 | 512×256, 8bpp | `[XMAS] Zombies.Jumpers/EM01E.EMD` |
 | 0x1F | ZOMBIE RANDOM | 50 | G01 | 15 | 56 | 634 × 3334 × 1058 | 512×256, 8bpp | `[XMAS] Zombies.Jumpers/EM01F.EMD` |
-| 0x20 | ZOMBIE DOG | 0 | G02 | 17 | 28 | 2287 × 2427 × 920 | 256×256, 8bpp | `[XMAS] Reindeer/EM020.EMD` |
-| 0x21 | CROW | 0 | G03 | 13 | 15 | 543 × 235 × 1079 | 128×256, 8bpp | `[XMAS] Robin/em021.EMD` |
+| 0x20 | ZOMBIE DOG | 6 | G02 | 17 | 28 | 2287 × 2427 × 920 | 256×256, 8bpp | `[XMAS] Reindeer/EM020.EMD` |
+| 0x21 | CROW | 7 | G03 | 13 | 15 | 543 × 235 × 1079 | 128×256, 8bpp | `[XMAS] Robin/em021.EMD` |
 | 0x22 | LICKER RED | 9 | G04 | 22 | 37 | 875 × 2816 × 1765 | 256×256, 8bpp | `[XMAS] Yeti/EM022.EMD` |
-| 0x23 | ALLIGATOR | 0 | G05 | 22 | 14 | 12778 × 3186 × 2302 | 256×256, 8bpp | `[XMAS] Pigs In Blankets/EM023.EMD` |
+| 0x23 | ALLIGATOR | 17 | G05 | 22 | 14 | 12778 × 3186 × 2302 | 256×256, 8bpp | `[XMAS] Pigs In Blankets/EM023.EMD` |
 | 0x24 | LICKER GREY | 8 | G04 | 22 | 26 | 659 × 3429 × 1023 | 256×256, 8bpp | `[XMAS] Elf 2/em024.emd` |
-| 0x25 | SPIDER | 0 | G06 | 20 | 16 | 1374 × 1841 × 2368 | 256×256, 8bpp | `[XMAS] Turkey/EM025.EMD` |
-| 0x26 | BABY SPIDER | 0 | - | - | - | - | - | - |
+| 0x25 | SPIDER | 11 | G06 | 20 | 16 | 1374 × 1841 × 2368 | 256×256, 8bpp | `[XMAS] Turkey/EM025.EMD` |
+| 0x26 | BABY SPIDER | 11 | - | - | - | - | - | - |
 | 0x27 | G EMBRYO | 16 | G07 | 10 | 21 | 1409 × 666 × 510 | 128×256, 8bpp | `[XMAS] Presents/EM027.EMD` |
 | 0x28 | G ADULT | 59 | G08 | 23 | 19 | 3210 × 6297 × 1937 | 512×256, 8bpp | `[XMAS] G Santa/em028.EMD` |
-| 0x29 | COCKROACH | 0 | - | - | - | - | - | - |
+| 0x29 | COCKROACH | 10 | - | - | - | - | - | - |
 | 0x2A | TYRANT 1 | 12 | G09 | 16 | 25 | 1133 × 3953 × 1648 | 256×256, 8bpp | `[XMAS] Giga Santa/em02a.EMD` |
 | 0x2B | TYRANT 2 | 12 | G10 | 21 | 20 | 1092 × 4227 × 2158 | 384×256, 8bpp | `[XMAS] Super Santa/EM02B.EMD` |
 | 0x2C | - | 12 | G11 | 6 | 4 | 560 × 2495 × 548 | 128×256, 8bpp | `[XMAS] Super Santa/em02c.EMD` |
-| 0x2D | ZOMBIE ARMS | 0 | G12 | 15 | 8 | 1743 × 818 × 401 | 128×256, 8bpp | `[XMAS] Arms/EM02D.EMD` |
+| 0x2D | ZOMBIE ARMS | 15 | G12 | 15 | 8 | 1743 × 818 × 401 | 128×256, 8bpp | `[XMAS] Arms/EM02D.EMD` |
 | 0x2E | IVY | 13 | G13 | 26 | 31 | 3915 × 5527 × 2946 | 256×256, 8bpp | `[XMAS] Christmas Tree/EM02E.EMD` |
-| 0x2F | VINES | 0 | G14 | 3 | 7 | 150 × 2581 × 174 | 128×256, 8bpp | `[XMAS] Elf 1/EM02F.EMD` |
+| 0x2F | VINES | 14 | G14 | 3 | 7 | 150 × 2581 × 174 | 128×256, 8bpp | `[XMAS] Elf 1/EM02F.EMD` |
 | 0x30 | BIRKIN 1 | 19 | G15 | 16 | 29 | 2161 × 3613 × 1876 | 384×256, 8bpp | `[XMAS] Mutant Santa 1/em030.EMD` |
 | 0x31 | BIRKIN 2 | 20 | G16 | 18 | 25 | 1181 × 3740 × 2089 | 384×256, 8bpp | `[XMAS] Mutant Santa 2/em031.EMD` |
 | 0x32 | BIRKIN 3 | 23 | - | - | - | - | - | - |
@@ -53,7 +53,7 @@ over the EMD's three animation sets. Parents lists the parent of bone 0, 1, 2...
 | 0x37 | - | 59 | G20 | 4 | 30 | 9366 × 1007 × 1059 | 128×256, 8bpp | `[XMAS] Mutant Santa 5/em037.EMD` |
 | 0x38 | - | 0 | - | - | - | - | - | - |
 | 0x39 | IVY PURPLE | 13 | G13 | 26 | 31 | 3915 × 5527 × 2946 | 256×256, 8bpp | `[XMAS] Christmas Tree/EM039.EMD` |
-| 0x3A | GIANT MOTH | 0 | G21 | 13 | 15 | 3618 × 1943 × 4014 | 256×256, 8bpp | `[XMAS] Fairy/EM03A.EMD` |
+| 0x3A | GIANT MOTH | 18 | G21 | 13 | 15 | 3618 × 1943 × 4014 | 256×256, 8bpp | `[XMAS] Fairy/EM03A.EMD` |
 | 0x3B | MAGGOTS | 0 | - | - | - | - | - | - |
 | 0x3C | - | 0 | - | - | - | - | - | - |
 | 0x3D | - | 0 | - | - | - | - | - | - |

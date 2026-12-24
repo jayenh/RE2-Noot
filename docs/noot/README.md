@@ -9,6 +9,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Bosses setting](bosses-config.md): how `NootNootBosses` is stored in a config string
 - [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
 - [Brad's zombie sounds](brad-sounds.md): Brad's sap number and the sap slot guard
+- [Creature saps](creature-saps.md): which sap each non-boss creature uses, and how sure that is
 - [Boss sound banks and saps](boss-sounds.md): which sap each boss uses, and how sure that is
 - [Boss sound files](boss-sound-files.md): the Pingu clips in each boss skin
 - [Zombie sound coverage](zombie-sound-coverage.md): the slot count of each zombie sap and which clips fill it

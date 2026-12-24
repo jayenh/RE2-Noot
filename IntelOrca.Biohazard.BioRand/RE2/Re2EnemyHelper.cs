@@ -332,6 +332,31 @@ namespace IntelOrca.Biohazard.BioRand.RE2
         {
             switch (enemyType)
             {
+                // Non-boss creatures, see docs/noot/creature-saps.md
+                case Re2EnemyIds.ZombieDog:
+                    return 6;
+                case Re2EnemyIds.Crow:
+                    return 7;
+                case Re2EnemyIds.Spider:
+                    return 11;
+                case Re2EnemyIds.GiantMoth:
+                    return 18;
+                // unconfirmed: shares the Spider's sound bank, but no sound file is for this ID
+                case Re2EnemyIds.BabySpider:
+                    return 11;
+                // unconfirmed: [XMAS] Elf 1 covers Vines and writes enemy13 (Ivy's) and enemy14
+                case Re2EnemyIds.Vines:
+                    return 14;
+                // unconfirmed: no sound files; the unused number between banks 14 (sap 8) and 16 (sap 11)
+                case Re2EnemyIds.Cockroach:
+                    return 10;
+                // unconfirmed: no sound files and no number fits bank 17; an otherwise unused number
+                case Re2EnemyIds.ZombieArms:
+                    return 15;
+                // unconfirmed: no sound files and no sound bank; an otherwise unused number
+                case Re2EnemyIds.Alligator:
+                    return 17;
+
                 case Re2EnemyIds.LickerGrey:
                     return 8;
                 case Re2EnemyIds.LickerRed:
@@ -389,6 +414,13 @@ namespace IntelOrca.Biohazard.BioRand.RE2
         {
             switch (enemyType)
             {
+                // Unconfirmed creature guesses
+                case Re2EnemyIds.BabySpider:
+                case Re2EnemyIds.Vines:
+                case Re2EnemyIds.Cockroach:
+                case Re2EnemyIds.ZombieArms:
+                case Re2EnemyIds.Alligator:
+
                 case Re2EnemyIds.GEmbryo:
                 case Re2EnemyIds.GAdult:
                 case Re2EnemyIds.Tyrant2:
