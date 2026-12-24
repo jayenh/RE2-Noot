@@ -35,7 +35,7 @@ public class NootSoundTests
                 if (bossTable.RootElement.TryGetProperty(sap.GetString()!, out var boss))
                     for (var slot = 0; slot < boss.GetProperty("slots").GetInt32(); slot++)
                         expected.TryAdd($"{sap.GetString()}_{slot}.wav", slot % 12);
-            // Creature saps in the audit table (Arms and Alligator) also get every slot in it.
+            // Creature saps in the audit table also get every slot in it.
             using var creatureTable = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "creature-sound-banks.json")));
             foreach (var sap in folder.Value.EnumerateArray())
                 if (creatureTable.RootElement.GetProperty("saps").TryGetProperty(sap.GetString()!, out var creature))
@@ -101,6 +101,26 @@ public class NootSoundTests
                 Enumerable.Range(0, slots).Select(i => $"{sap}_{i}.wav").Order(StringComparer.Ordinal),
                 files);
         }
+    }
+
+    [Theory]
+    [InlineData("[NOOT] Pingu Crow", "enemy07")]
+    [InlineData("[NOOT] Pingu Licker", "enemy08", "enemy09")]
+    [InlineData("[NOOT] Pingu Spider", "enemy11")] // Also Baby Spider, which shares the sap
+    [InlineData("[NOOT] Pingu Ivy", "enemy13")] // Ivy and Purple Ivy
+    [InlineData("[NOOT] Pingu Vines", "enemy13", "enemy14")]
+    [InlineData("[NOOT] Pingu Moth", "enemy18")]
+    [InlineData("[NOOT] Pingu Quadruped", "enemy06")] // Dog
+    public void Creatures_have_a_file_for_every_slot_of_their_saps(string folder, params string[] saps)
+    {
+        using var table = JsonDocument.Parse(File.ReadAllText(RepoPath("tools", "noot", "creature-sound-banks.json")));
+        var expected = saps.SelectMany(sap => Enumerable
+            .Range(0, table.RootElement.GetProperty("saps").GetProperty(sap).GetProperty("slots").GetInt32())
+            .Select(i => $"{sap}_{i}.wav"));
+        var files = Directory.GetFiles(Path.Combine(Noot, folder), "enemy*")
+            .Select(x => Path.GetFileName(x));
+
+        Assert.Equal(expected.Order(StringComparer.Ordinal), files.Order(StringComparer.Ordinal));
     }
 
     private static JsonDocument ReadMap() =>

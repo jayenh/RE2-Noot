@@ -31,7 +31,7 @@ for folder, saps in sound_map["folders"].items():
             path = f"{out}/{sap}_{slot}.wav"
             if not os.path.exists(path):
                 shutil.copyfile(f"{pingu}/enemy06_{slot % 12}.wav", path)
-    # Creature saps in the audit table (Arms and Alligator) also get every slot the map leaves out.
+    # Creature saps in the audit table also get every slot the map leaves out.
     for sap in saps:
         for slot in range(creature_slots.get(sap, {}).get("slots", 0)):
             path = f"{out}/{sap}_{slot}.wav"
