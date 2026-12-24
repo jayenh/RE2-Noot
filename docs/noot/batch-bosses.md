@@ -5,7 +5,7 @@ Pingu skins for the Tyrants, G and Birkin, with one folder per skeleton group un
 `datapacks/NootEdition` (see `docs/datapacks.md`).
 
 To regenerate them, run `tools/noot/build-bosses.sh` or `tools/noot/build-bosses.ps1`.
-The fitting method is described in `fitter.md`. Sounds are covered in `sounds.md`.
+The fitting method is described in `boss-fitter.md`. Sounds are covered in `sounds.md`.
 
 ## IDs covered
 
@@ -31,9 +31,8 @@ the inventory gives for its ID.
 ## 0x36
 
 Its morph data needs 635 vertices kept free, which leaves too little room in a mesh part for
-all of Pingu. `tools/NootBoss` runs the fitter and then merges Pingu's vertices until the two
-large parts are within the limits in `fitter.md`, so this Pingu has less detail, especially
-in the morphing part.
+all of Pingu, so his feet and the back of his head have less detail there. See
+[Pingu boss fitter](boss-fitter.md). `tools/NootBoss` is now the same as `tools/NootFit`.
 
 ## Compromises
 

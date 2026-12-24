@@ -19,8 +19,10 @@ EM020 itself, from the side and the front:
 ## Pose and render
 
 - The frame is the middle one of the first animation whose key frames change their horizontal
-  speed, which is taken to be a walk or move. If none does, animation 0 is used. EMD files do
-  not name their animations, so check the pose named in the report if a render looks odd.
+  speed, which is taken to be a walk or move. If none does, animation 0 is used. One that
+  shows the body upside down, such as the G Embryo's roll, is only used if there is no other.
+  EMD files do not name their animations, so check the pose named in the report if a render
+  looks odd.
 - The textured mesh is drawn in software, unlit and without perspective, on a grey
   background. Parts under 4% of the largest part's size (specks on unused bones) are left out.
 - Morph data (lickers, G and Birkin, among others) is not applied, except that `--morph <part>`

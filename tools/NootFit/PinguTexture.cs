@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace NootFit;
 
 /// <summary>A rectangle of a texture page, including its edges.</summary>
@@ -23,6 +25,14 @@ public static class PinguTexture
 
     // The eyes come first as they lie inside the body.
     private static readonly TextureRegion[] s_regions = [LeftEye, RightEye, Body, Belly, BeakAndFeet];
+
+    /// <summary>Whether the bounds of a face's corners on page 0 touch an eye.</summary>
+    public static bool ShowsEye(IEnumerable<Vector2> corners)
+    {
+        var (min, max) = (corners.Aggregate(Vector2.Min), corners.Aggregate(Vector2.Max));
+        return new[] { LeftEye, RightEye }.Any(x =>
+            max.X >= x.Left && min.X <= x.Right && max.Y >= x.Top && min.Y <= x.Bottom);
+    }
 
     /// <summary>The region that a point on page 0 is in, or null if it is off the page.</summary>
     public static TextureRegion? RegionAt(int u, int v) => s_regions.FirstOrDefault(x => x.Contains(u, v));
