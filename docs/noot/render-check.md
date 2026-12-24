@@ -23,7 +23,8 @@ EM020 itself, from the side and the front:
   not name their animations, so check the pose named in the report if a render looks odd.
 - The textured mesh is drawn in software, unlit and without perspective, on a grey
   background. Parts under 4% of the largest part's size (specks on unused bones) are left out.
-- Morph data (lickers, G and Birkin, among others) is not applied.
+- Morph data (lickers, G and Birkin, among others) is not applied, except that `--morph <part>`
+  also renders the G form 0x36 in each of its morph sets (see `likeness-bosses.md`).
 
 ## Score
 
