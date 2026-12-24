@@ -78,6 +78,23 @@ public class CliOptionsTests
 
         Assert.False(options.NootNootMode);
     }
+
+    [Fact]
+    public void NootBossesFlag_SetsNootNootBosses()
+    {
+        var options = CliOptions.Parse(["-o", "/out", "--noot-bosses"]);
+
+        Assert.True(options.NootNootBosses);
+        Assert.False(options.NootNootMode);
+    }
+
+    [Fact]
+    public void NootBossesFlag_IsOffWhenOmitted()
+    {
+        var options = CliOptions.Parse(["-o", "/out", "-s", "12345"]);
+
+        Assert.False(options.NootNootBosses);
+    }
 }
 
 public class SeedResolverTests

@@ -51,6 +51,8 @@ internal sealed class BiorandCli
         var (config, game) = SeedResolver.Resolve(options.Seed, settings);
         if (options.NootNootMode)
             config.NootNootMode = true;
+        if (options.NootNootBosses)
+            config.NootNootBosses = true;
 
         var mode = game == CliGame.Cv && !settings.GenerateCvPcMod
             ? OutputMode.CvPs2Iso

@@ -27,13 +27,17 @@ public sealed class MainWindowLayoutTests
 
         var rowDefinitions = grid.Elements().Single(x => x.Name.LocalName == "Grid.RowDefinitions")
             .Elements().Select(x => (string?)x.Attribute("Height")).ToList();
-        Assert.Equal(new[] { "*", "Auto" }, rowDefinitions);
+        Assert.Equal(new[] { "*", "Auto", "Auto" }, rowDefinitions);
 
         var enemySkins = FindNamed(grid, "chkEnemySkins");
         Assert.Equal("0", (string?)enemySkins.Attribute("Grid.Row"));
 
         var noot = FindNamed(grid, "chkNootNootMode");
         Assert.Equal("1", (string?)noot.Attribute("Grid.Row"));
+
+        var bosses = FindNamed(grid, "chkNootNootBosses");
+        Assert.Equal("2", (string?)bosses.Attribute("Grid.Row"));
+        Assert.Equal("NOOT NOOT BOSSES", (string?)bosses.Attribute("Content"));
     }
 
     private static XElement FindNamed(XElement scope, string name)

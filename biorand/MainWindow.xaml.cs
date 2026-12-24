@@ -316,6 +316,7 @@ namespace IntelOrca.Biohazard.BioRand
                 chkEnemySkins.IsChecked = _config.RandomEnemySkins;
                 listEnemySkins.Values = _config.EnabledEnemySkins;
                 chkNootNootMode.IsChecked = _config.NootNootMode;
+                chkNootNootBosses.IsChecked = _config.NootNootBosses;
 
                 chkRngChars.IsChecked = _config.RandomNPCs;
                 listNPCs.Values = _config.EnabledNPCs;
@@ -520,6 +521,7 @@ namespace IntelOrca.Biohazard.BioRand
             _config.RandomEnemySkins = chkEnemySkins.IsChecked == true;
             _config.EnabledEnemySkins = listEnemySkins.Values;
             _config.NootNootMode = chkNootNootMode.IsChecked == true;
+            _config.NootNootBosses = chkNootNootBosses.IsChecked == true;
 
             _config.RandomNPCs = chkRngChars.IsChecked == true;
             _config.EnabledNPCs = listNPCs.Values;
@@ -1331,6 +1333,7 @@ namespace IntelOrca.Biohazard.BioRand
             {
                 chkEnemySkins.Visibility = Visibility.Hidden;
                 chkNootNootMode.Visibility = Visibility.Hidden;
+                chkNootNootBosses.Visibility = Visibility.Hidden;
             }
             else
             {
@@ -1344,6 +1347,7 @@ namespace IntelOrca.Biohazard.BioRand
                     .ToArray();
                 chkEnemySkins.Visibility = Visibility.Visible;
                 chkNootNootMode.Visibility = Visibility.Visible;
+                chkNootNootBosses.Visibility = Visibility.Visible;
             }
         }
 

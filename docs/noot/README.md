@@ -7,6 +7,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Override check](override-check.md): what was verified about the mode overriding the Enemy Skins selection
 - [Options panel and CLI toggle](ui.md): where the mode is switched on
 - [Bosses setting](bosses-config.md): how `NootNootBosses` is stored in a config string
+- [Bosses toggle](bosses-ui.md): the NOOT NOOT BOSSES checkbox, its row in the panel and the `--noot-bosses` flag
 - [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
 - [Brad's zombie sounds](brad-sounds.md): Brad's sap number and the sap slot guard
 - [Creature saps](creature-saps.md): which sap each non-boss creature uses, and how sure that is
