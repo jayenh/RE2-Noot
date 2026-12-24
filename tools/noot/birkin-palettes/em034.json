@@ -1,0 +1,13 @@
+[
+  {"rgb": {}, "target": "black"},
+  {"hsv": {"h": [0, 360], "s": [0, 0.2], "v": [0.55, 1]}, "target": "white"},
+  {"hsv": {"h": [180, 240], "s": [0.2, 1], "v": [0.6, 1]}, "target": "white"},
+  {"hsv": {"h": [10, 45], "s": [0.25, 0.75], "v": [0.35, 1]}, "target": "orange"},
+  {"palette": 0, "index": 23, "target": "eye_white"},
+  {"palette": 0, "index": 41, "target": "eye_white"},
+  {"palette": 0, "index": 42, "target": "eye_white"},
+  {"palette": 0, "index": 43, "target": "pupil"},
+  {"palette": 0, "index": 16, "target": "pupil"},
+  {"palette": 1, "index": 4, "target": "orange"},
+  {"palette": 2, "index": 2, "target": "orange"}
+]

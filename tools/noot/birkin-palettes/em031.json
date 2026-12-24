@@ -1,0 +1,9 @@
+[
+  {"rgb": {}, "target": "black"},
+  {"hsv": {"h": [0, 360], "s": [0, 0.2], "v": [0.55, 1]}, "target": "white"},
+  {"hsv": {"h": [180, 240], "s": [0.2, 1], "v": [0.6, 1]}, "target": "white"},
+  {"hsv": {"h": [12, 40], "s": [0.25, 0.75], "v": [0.5, 1]}, "target": "orange"},
+  {"palette": 2, "index": 17, "target": "orange"},
+  {"palette": 0, "index": 139, "target": "eye_white"},
+  {"palette": 0, "index": 137, "target": "eye_white"}
+]
