@@ -34,3 +34,4 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Zombie sound audit](sound-audit.md): find which zombie sounds the skins do not replace ([report](sound-audit-report.md))
 - [Room zombie sound bank audit](zombie-room-bank-audit.md): the sound banks the zombies of your game rooms use
 - [Boss room sound bank audit](boss-room-bank-audit.md): the sound banks the bosses of your game rooms use
+- [Tyrant sap check](tyrant-sap-check.md): test the Tyrant 2 and 3 sap guess against your game's saps

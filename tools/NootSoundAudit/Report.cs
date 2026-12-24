@@ -104,12 +104,12 @@ public static class Report
         return text.ToString();
     }
 
-    private static string SapName(int sap) => $"`enemy{sap:00}`";
+    internal static string SapName(int sap) => $"`enemy{sap:00}`";
 
     private static string Count(SoundAudit audit, int sap) => audit.SlotCounts[sap]?.ToString() ?? "unknown";
 
     /// <summary>Sorted indices, with runs shortened, such as "0-3, 7".</summary>
-    private static string Ranges(IReadOnlyList<int> indices)
+    internal static string Ranges(IReadOnlyList<int> indices)
     {
         var parts = new List<string>();
         for (var i = 0; i < indices.Count; i++)
