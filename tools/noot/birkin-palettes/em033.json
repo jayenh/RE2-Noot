@@ -1,0 +1,22 @@
+[
+  {"rgb": {}, "target": "black"},
+  {"hsv": {"h": [0, 360], "s": [0, 0.2], "v": [0.55, 1]}, "target": "white"},
+  {"hsv": {"h": [180, 240], "s": [0.2, 1], "v": [0.6, 1]}, "target": "white"},
+  {"hsv": {"h": [18, 55], "s": [0.2, 0.85], "v": [0.3, 1]}, "target": "white"},
+  {"palette": 2, "index": 6, "target": "orange"},
+  {"palette": 0, "index": 35, "target": "orange"},
+  {"palette": 0, "index": 67, "target": "orange"},
+  {"palette": 0, "index": 71, "target": "orange"},
+  {"palette": 0, "index": 93, "target": "orange"},
+  {"palette": 0, "index": 94, "target": "orange"},
+  {"palette": 0, "index": 96, "target": "orange"},
+  {"palette": 0, "index": 97, "target": "orange"},
+  {"palette": 0, "index": 116, "target": "orange"},
+  {"palette": 0, "index": 149, "target": "orange"},
+  {"palette": 0, "index": 153, "target": "orange"},
+  {"palette": 0, "index": 154, "target": "orange"},
+  {"palette": 0, "index": 167, "target": "orange"},
+  {"palette": 0, "index": 183, "target": "orange"},
+  {"palette": 0, "index": 194, "target": "orange"},
+  {"palette": 0, "index": 196, "target": "orange"}
+]
