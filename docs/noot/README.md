@@ -3,6 +3,7 @@
 Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds.
 
 - [Noot Noot mode](mode.md): what the mode does with skins and sounds, on and off
+- [Override check](override-check.md): what was verified about the mode overriding the Enemy Skins selection
 - [Options panel and CLI toggle](ui.md): where the mode is switched on
 - [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
 - [Brad's zombie sounds](brad-sounds.md): Brad's sap number and the sap slot guard
