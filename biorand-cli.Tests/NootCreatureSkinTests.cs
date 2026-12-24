@@ -1,6 +1,7 @@
 using System.Globalization;
 using IntelOrca.Biohazard;
 using IntelOrca.Biohazard.Model;
+using NootRender;
 using Xunit;
 
 namespace IntelOrca.Biohazard.BioRand.Cli.Tests;
@@ -46,6 +47,21 @@ public class NootCreatureSkinTests
             var tim = new TimFile(timPath);
             Assert.True(tim.Width > 0 && tim.Height > 0);
         }
+    }
+
+    [Theory]
+    [MemberData(nameof(CreatureIds))]
+    public void Creature_skin_passes_the_render_check(int id)
+    {
+        var emdDirectory = Path.Combine(AppContext.BaseDirectory, "datapacks", "NootEdition", "re2", "emd");
+        var emdPath = Assert.Single(Directory.GetDirectories(emdDirectory)
+            .Where(x => Path.GetFileName(x).StartsWith("[NOOT]"))
+            .Select(x => Path.Combine(x, $"EM0{id:X2}.EMD"))
+            .ToArray(), File.Exists);
+
+        var score = RenderCommand.Render(emdPath, Path.ChangeExtension(emdPath, ".TIM")).Score;
+
+        Assert.Empty(score.Failures());
     }
 
     private static int[] KnownGaps()
