@@ -22,6 +22,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Fitter](fitter.md): how the models were fitted to the enemies
 - [Boss fitter](boss-fitter.md): how the Tyrants, G and Birkin are fitted
 - [Mesh size budget](mesh-size-budget.md): the fitter option that keeps a skin no bigger than its reference
+- [Mesh size results](mesh-size-results.md): old and new mesh sizes of the Birkin, Alligator and Ivy skins
 - [Render check](render-check.md): render a skin in a posed frame and score how Pingu-like it is
 - [UV coverage check](uv-coverage.md): find polygons and texture areas that could show something other than Pingu
 - [Likeness gate](likeness-gate.md): the test that runs the render check on every `[NOOT]` skin
