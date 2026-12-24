@@ -1,7 +1,7 @@
 {
   "folders": {
-    "[NOOT] Pingu Alligator": [],
-    "[NOOT] Pingu Arms": [],
+    "[NOOT] Pingu Alligator": ["enemy17"],
+    "[NOOT] Pingu Arms": ["enemy15"],
     "[NOOT] Pingu Birkin 1": ["enemy19", "enemy20"],
     "[NOOT] Pingu Birkin 2": ["enemy20"],
     "[NOOT] Pingu Birkin 4": ["enemy23"],

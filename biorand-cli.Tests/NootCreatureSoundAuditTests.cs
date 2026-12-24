@@ -125,15 +125,29 @@ public sealed class NootCreatureSoundAuditTests : IDisposable
     }
 
     [Fact]
+    public void Arms_and_alligator_replace_every_slot_in_the_shipped_folders()
+    {
+        var emd = Path.Combine(Root, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd");
+        var audit = SoundAudit.Create(emd, creatureTable: Table);
+
+        foreach (var sap in new[] { 15, 17 })
+        {
+            var creature = audit.Creatures.Single(x => x.Sap == sap);
+            Assert.Equal(28, creature.SlotCount);
+            Assert.Empty(creature.Unreplaced!);
+        }
+    }
+
+    [Fact]
     public void Sap_with_no_slot_count_is_unknown()
     {
         var audit = SoundAudit.Create(_emd, creatureTable: Table);
-        var arms = audit.Creatures.Single(x => x.Bank == 17);
+        var cockroach = audit.Creatures.Single(x => x.Bank == 15);
 
-        Assert.Equal(15, arms.Sap);
-        Assert.Null(arms.SlotCount);
-        Assert.Null(arms.Unreplaced);
-        Assert.Contains("| `enemy15` | `enemy15` | unknown | none | unknown |", Report.ToMarkdown(audit));
+        Assert.Equal(10, cockroach.Sap);
+        Assert.Null(cockroach.SlotCount);
+        Assert.Null(cockroach.Unreplaced);
+        Assert.Contains("| `enemy10` | `enemy10` | unknown | none | unknown |", Report.ToMarkdown(audit));
     }
 
     [Fact]

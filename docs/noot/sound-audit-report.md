@@ -54,10 +54,10 @@ Bank `room` means the code leaves the room's own bank. See [boss-sounds.md](boss
 | 14 | LICKER GREY | `enemy08` | `enemy08` | 11 (unconfirmed) | 0-10 | none |
 | 15 | COCKROACH | `enemy10` | `enemy10` | unknown | none | unknown |
 | 16 | SPIDER, BABY SPIDER | `enemy11` | `enemy11` | 11 (unconfirmed) | 0-10 | none |
-| 17 | ZOMBIE ARMS | `enemy15` | `enemy15` | unknown | none | unknown |
+| 17 | ZOMBIE ARMS | `enemy15` | `enemy15` | 28 (unconfirmed) | 0-27 | none |
 | 19 | IVY | `enemy13` | `enemy13` | 14 (unconfirmed) | 0-13 | none |
 | 23 | GIANT MOTH | `enemy18` | `enemy18` | 8 (unconfirmed) | 0-7 | none |
 | 48 | IVY PURPLE | `enemy13` | `enemy13` | 14 (unconfirmed) | 0-13 | none |
 | 51 | LICKER RED | `enemy09` | `enemy09` | 11 (unconfirmed) | 0-10 | none |
-| none | ALLIGATOR | `enemy17` | `enemy17` | unknown | none | unknown |
+| none | ALLIGATOR | `enemy17` | `enemy17` | 28 (unconfirmed) | 0-27 | none |
 | none | VINES | `enemy14` | `enemy14` | 14 (unconfirmed) | 0-13 | none |

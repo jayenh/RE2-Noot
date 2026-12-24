@@ -12,6 +12,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Creature saps](creature-saps.md): which sap each non-boss creature uses, and how sure that is
 - [Boss sound banks and saps](boss-sounds.md): which sap each boss uses, and how sure that is
 - [Boss sound files](boss-sound-files.md): the Pingu clips in each boss skin
+- [Arms and Alligator sound files](arms-alligator-sounds.md): the Pingu clips and unmeasured slot count for Arms and Alligator
 - [Zombie sound coverage](zombie-sound-coverage.md): the slot count of each zombie sap and which clips fill it
 - [Known gaps](known-gaps.md): creature IDs with no `[NOOT]` skin
 - [Enemy inventory](enemy-inventory.md): the enemies and their IDs (data in `enemy-inventory.json`)

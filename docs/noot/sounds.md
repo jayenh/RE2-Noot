@@ -20,16 +20,11 @@ change a clip, edit it and run `tools/noot/build-sounds.sh` (needs Python) or
 Zombie folders also get every slot of every sap in `tools/noot/zombie-sap-slots.json`, including
 Brad's `enemy37`; see [zombie-sound-coverage.md](zombie-sound-coverage.md).
 
-## Folders without sounds
+## Arms and Alligator
 
-These keep the game's own sounds, as nothing shows which slots are safe to write:
-
-| Folder | Reason |
-|---|---|
-| `[NOOT] Pingu Alligator` | No sound files; its sap is an [unconfirmed guess](creature-saps.md) |
-| `[NOOT] Pingu Arms` | No sound files; its sap is an [unconfirmed guess](creature-saps.md) |
-
-Adding them needs the slot counts from the original game's sap files.
+`[NOOT] Pingu Arms` (sap `enemy15`) and `[NOOT] Pingu Alligator` (sap `enemy17`) get an
+`enemyNN_i.wav` for every slot 0-27 of their sap, with the same Pingu clips as the zombies. Their
+saps and slot count are unconfirmed; see [arms-alligator-sounds.md](arms-alligator-sounds.md).
 
 Boss folders also get every slot of their saps in `tools/noot/boss-sap-slots.json`, beyond the
 tables below; see [boss-sound-files.md](boss-sound-files.md).
