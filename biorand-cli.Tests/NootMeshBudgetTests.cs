@@ -108,6 +108,22 @@ public sealed class NootMeshBudgetTests : IDisposable
         Assert.All(Fitter.ReadEmd(none).Md1.ToBuilder().Parts, x => Assert.Empty(x.Quads));
     }
 
+    [Fact]
+    public void Committed_Birkin_skins_are_no_bigger_than_their_references()
+    {
+        var birkins = EmdCompare.Bosses(Reference.Split("Christmas Files")[0])
+            .Where(x => Path.GetFileName(Path.GetDirectoryName(x.Skin)!).StartsWith("[NOOT] Pingu Birkin", StringComparison.Ordinal))
+            .ToArray();
+
+        // Birkin 3 has no skin; see docs/noot/known-gaps.md.
+        Assert.Equal(4, birkins.Length);
+        Assert.All(birkins, x =>
+        {
+            var (skin, reference) = (EmdCompare.MeshBytes(x.Skin), EmdCompare.MeshBytes(x.Reference));
+            Assert.True(skin <= reference, $"{x.Skin}: mesh is {skin} bytes, over the reference's {reference}.");
+        });
+    }
+
     [Theory]
     [InlineData("build-bosses.sh", "Birkin*) budget=on")]
     [InlineData("build-bosses.ps1", "-like 'Birkin*'")]

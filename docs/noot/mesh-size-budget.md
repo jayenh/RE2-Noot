@@ -36,6 +36,7 @@ To run the checks itself, `NootFit` compiles their sources from `tools/NootRende
 
 ## Limits
 
-- The committed skins have not been regenerated, so they are still over budget.
+- The committed Birkin skins have been regenerated within budget, and a test keeps them there. The
+  Alligator and Ivy skins have not been regenerated.
 - Merged pieces look more angular, and the likeness check only counts colours. Look at the
   renders after regenerating. Nothing has been tried in the game.
