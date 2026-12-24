@@ -1,4 +1,5 @@
 {
+  "enemy12": { "slots": 28, "source": "Never measured: no Christmas skin replaces it, so it takes the largest count known for any enemy sap" },
   "enemy16": { "slots": 2, "source": "Minimum: [XMAS] Presents replaces slot 1" },
   "enemy19": { "slots": 3, "source": "Minimum: [XMAS] Mutant Santa 1 replaces slots 0 and 2" },
   "enemy20": { "slots": 8, "source": "Minimum: [XMAS] Mutant Santa 1 replaces slots 0, 2 and 7" },
