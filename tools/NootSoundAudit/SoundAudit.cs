@@ -250,7 +250,7 @@ public sealed record SoundAudit(
     }
 
     // Game installs differ in letter case, which matters on Linux.
-    private static IEnumerable<string> Children(string directory, string name) =>
+    internal static IEnumerable<string> Children(string directory, string name) =>
         Directory.EnumerateDirectories(directory)
             .Where(x => Path.GetFileName(x).Equals(name, StringComparison.OrdinalIgnoreCase));
 
@@ -262,7 +262,7 @@ public sealed record SoundAudit(
     }
 
     /// <summary>The randomiser's enemy helper is internal, so it is called by reflection.</summary>
-    private sealed class EnemyHelper
+    internal sealed class EnemyHelper
     {
         private readonly Type _type = Assembly.Load("IntelOrca.Biohazard.BioRand")
             .GetType("IntelOrca.Biohazard.BioRand.RE2.Re2EnemyHelper", true)!;
