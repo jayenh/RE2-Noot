@@ -46,6 +46,37 @@ The layout has not yet been checked visually on Windows, because the GUI is a Wi
 this change was made on Linux. No screenshot was taken. Replace the diagrams above with real
 before and after screenshots when the GUI is run on Windows.
 
+## [XMAS] only checkbox
+
+The **Randomize NPCs** column (the third column of the middle row) uses the same layout as the
+Enemy Skins column. It holds a `GrowlessContainer` with a `Grid` of two rows
+(`biorand/MainWindow.xaml`):
+
+- Row 0 (`*`): the **Randomize NPCs** group (`chkRngChars`) with its list (`listNPCs`). It fills the
+  remaining height and scrolls.
+- Row 1 (`Auto`): the **[XMAS] only** checkbox (`chkNpcXmasOnly`). It stays visible below the list.
+
+It is unticked by default. Its tooltip reads "Tick only the Christmas pack NPCs. Untick to restore
+your previous selection."
+
+What it does (`biorand/MainWindow.xaml.cs` and `biorand/XmasOnlySelection.cs`):
+
+- **Ticking** it saves the current NPC ticks, then ticks only the NPC names that start with
+  `[XMAS]` and unticks the rest.
+- **Unticking** it restores the saved ticks. A name that was not in the saved ticks keeps its
+  current tick.
+- **Matching** uses the `[XMAS]` name prefix only, so characters from other packs are not matched.
+- **Resets:** editing or pasting the seed text, and changing the game, unticks the checkbox and
+  discards the saved ticks. Other UI updates, including the Randomize buttons, leave it alone.
+
+Saving: there is no config or seed change. The NPC ticks are saved per name in the configuration
+(`EnabledNPCs`), as before. The checkbox itself is not saved. The `XmasOnlyRandomPlayer` flag in
+`RandoConfig` is separate, and this checkbox does not set it.
+
+The in-game partner (Ada or Sherry) is chosen by the NPC randomiser from the enabled NPCs. With
+this box on, the enabled NPCs are the `[XMAS]` characters, so the partner is also an `[XMAS]`
+character.
+
 ## Randomiser
 
 `IntelOrca.Biohazard.BioRand/RE2/Re2Randomiser.cs` and `IntelOrca.Biohazard.BioRand/BaseRandomiser.cs`
