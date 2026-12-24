@@ -11,6 +11,9 @@ The Pingu files are in `Christmas Files/DATAPACKS/XmasEdition/data/re2/emd/[XMAS
 Run it from inside the repository, as it reads `docs/noot/enemy-inventory.json`. It writes
 `EM0xx.EMD` and `EM0xx.TIM`, named after `--id`, or prints an error and writes neither.
 
+The method below is for regular enemies. The Tyrants, G and Birkin have their own: see
+[Pingu boss fitter](boss-fitter.md).
+
 ## Method
 
 1. **Cut up Pingu.** The source has three real parts: the head, the body with its wings, and
@@ -77,7 +80,5 @@ fill the target's size and palettes: see [Pingu's texture](tim-uv.md), which als
 - Output has been checked by reading it back and by rendering it unposed, not in the game.
 - Pingu keeps his shape rather than the target's, so thin arms and legs can be hidden inside
   his body, and a long or wide creature can reach well past it.
-- Zombies, lickers and Tyrant 1 come out best. The dog has a gap at the neck. Creatures of other shapes convert,
+- Zombies and lickers come out best. The dog has a gap at the neck. Creatures of other shapes convert,
   but may need work: the spider and ivy, for example, are not good likenesses.
-- `Mutant Santa 5/em036` (0x36) is refused: it needs more than 872 vertices in one part,
-  because of its morph data. `tools/NootBoss` fits it with less detail.

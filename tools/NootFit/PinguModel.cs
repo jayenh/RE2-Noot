@@ -15,6 +15,8 @@ public sealed class PinguModel
     public Box Skull { get; }
     /// <summary>The body without its wings. It is black, with a smaller belly patch than in the source.</summary>
     public Shape Torso { get; }
+    /// <summary>The body without its belly patch, for extra parts of a boss.</summary>
+    public Shape BlackBody { get; }
     /// <summary>Wings and feet: the one on the -Z side, then the one on the +Z side.</summary>
     public Shape[] Wings { get; }
     public Shape[] Feet { get; }
@@ -26,6 +28,9 @@ public sealed class PinguModel
     /// <summary>How far the belly patch reaches from the peak of the belly to the edges of its front.</summary>
     private const float BellyReach = 0.8f;
 
+    /// <summary>The lowest V that is used for black on the body.</summary>
+    private const float BodyBlack = 160;
+
     private PinguModel(Shape head, Shape body, Shape feet, Shape speck)
     {
         Head = head;
@@ -33,6 +38,7 @@ public sealed class PinguModel
         var pieces = body.Components();
         var torso = pieces.MaxBy(x => x.Bounds.Volume)!;
         Torso = ShrinkBelly(torso);
+        BlackBody = torso.Recolour(uv => uv with { Y = MathF.Min(uv.Y, BodyBlack) });
         Wings = Sides(pieces.Where(x => x != torso));
         Feet = Sides(feet.Components());
         Limb = Shape.Ellipsoid(Wings[0].Faces[0]);
@@ -62,9 +68,8 @@ public sealed class PinguModel
     /// </summary>
     private static Shape ShrinkBelly(Shape torso)
     {
-        const float black = 160;
         var edge = PinguTexture.Body.Bottom + 0.5f;
-        var white = black + (edge - black) / (1 - BellyReach);
+        var white = BodyBlack + (edge - BodyBlack) / (1 - BellyReach);
         var peak = torso.Faces.SelectMany(x => x.Corners).MaxBy(x => x.Position.Y).Position;
 
         bool IsFront(Face face)
@@ -74,7 +79,7 @@ public sealed class PinguModel
             return normal.Y > normal.X && normal.Y > normal.Z && face.Corners.Any(x => x.Position.Y > torso.Bounds.Centre.Y);
         }
         Corner Colour(Corner c, float v) => c with { Uv = new Vector2(c.Uv.X, v) };
-        Corner Black(Corner c) => Colour(c, MathF.Min(c.Uv.Y, black));
+        Corner Black(Corner c) => Colour(c, MathF.Min(c.Uv.Y, BodyBlack));
 
         // The source's triangles are not the same on both sides, which would make the patch
         // lopsided, so the front is made again as a fan around the peak.
