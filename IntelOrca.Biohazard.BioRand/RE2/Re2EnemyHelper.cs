@@ -354,8 +354,55 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                     return 50;
                 case Re2EnemyIds.ZombieGirl:
                     return 52;
+
+                // Bosses, see docs/noot/boss-sounds.md. The randomiser only uses these for
+                // [NOOT] skins (IsNootOnlySap). These are the saps the Christmas skins replace.
+                case Re2EnemyIds.GEmbryo:
+                    return 16;
+                case Re2EnemyIds.GAdult:
+                    return 59;
+                case Re2EnemyIds.Birkin1:
+                    return 19; // Also has enemy20
+                case Re2EnemyIds.Birkin4:
+                    return 23;
+
+                // Unconfirmed guesses: the sap of a related boss, so no other enemy is affected
+                case Re2EnemyIds.Tyrant2:
+                case 0x2C: // Tyrant 3
+                    return 12;
+                case Re2EnemyIds.Birkin2:
+                    return 20;
+                case Re2EnemyIds.Birkin3:
+                case Re2EnemyIds.Birkin5:
+                    return 23;
+                case 0x36: // G5
+                case 0x37: // G5 tentacle
+                    return 59;
+
                 default:
                     return 0;
+            }
+        }
+
+        /// <summary>Whether the sap number of this enemy is only to be used for [NOOT] skins.</summary>
+        public bool IsNootOnlySap(byte enemyType)
+        {
+            switch (enemyType)
+            {
+                case Re2EnemyIds.GEmbryo:
+                case Re2EnemyIds.GAdult:
+                case Re2EnemyIds.Tyrant2:
+                case 0x2C:
+                case Re2EnemyIds.Birkin1:
+                case Re2EnemyIds.Birkin2:
+                case Re2EnemyIds.Birkin3:
+                case Re2EnemyIds.Birkin4:
+                case Re2EnemyIds.Birkin5:
+                case 0x36:
+                case 0x37:
+                    return true;
+                default:
+                    return false;
             }
         }
 

@@ -13,13 +13,33 @@ public sealed record SapSlots(int Sap, IReadOnlyList<int> Written, IReadOnlyList
 
 public sealed record SkinFolder(string Name, IReadOnlyList<SapSlots> Saps);
 
+/// <summary>
+/// A boss. <see cref="SoundBank"/> is null where the code never sets one (the room's own is kept),
+/// and <see cref="Sap"/> where the code has no entry. <see cref="Written"/> holds the slots its
+/// [NOOT] skins write in each sap.
+/// </summary>
+public sealed record Boss(int Id, string Name, int? SoundBank, int? Sap, IReadOnlyList<SapSlots> Written);
+
 public sealed record SoundAudit(
     IReadOnlyList<Bank> Banks,
     IReadOnlyDictionary<int, int?> SlotCounts,
     IReadOnlyList<SkinFolder> Folders,
-    bool CountsAreExpected)
+    bool CountsAreExpected,
+    IReadOnlyList<Boss> Bosses)
 {
     public static readonly IReadOnlyList<int> ZombieBanks = [1, 9, 45, 46, 47];
+
+    public static readonly IReadOnlyList<int> BossIds =
+        [0x27, 0x28, 0x2A, 0x2B, 0x2C, 0x30, 0x31, 0x32, 0x33, 0x34, 0x36, 0x37];
+
+    // The banks Re2EnemyHelper.SetEnemy gives bosses.
+    private static readonly Dictionary<int, int> BossBanks = new()
+    {
+        [0x27] = 20,
+        [0x28] = 21,
+        [0x2A] = 18,
+        [0x30] = 24
+    };
 
     /// <param name="emdDirectory">The data/re2/emd folder of the [NOOT] datapack.</param>
     /// <param name="gameDir">The RE2 install, or null to use the expected slot counts.</param>
@@ -53,8 +73,28 @@ public sealed record SoundAudit(
             .Distinct()
             .Order()
             .ToArray();
+
+        var bossSkins = BossIds.ToDictionary(
+            id => id,
+            id => Directory.EnumerateDirectories(emdDirectory)
+                .Where(x => Path.GetFileName(x).StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase))
+                .Where(x => Directory.EnumerateFiles(x)
+                    .Any(f => Path.GetFileName(f).Equals($"EM0{id:X2}.EMD", StringComparison.OrdinalIgnoreCase)))
+                .SelectMany(ReadWrittenSlots)
+                .GroupBy(x => x.Key, x => x.Value)
+                .OrderBy(x => x.Key)
+                .Select(x => new SapSlots(x.Key, x.SelectMany(s => s).Distinct().Order().ToArray(), null))
+                .ToArray());
+        var bossSaps = BossIds.ToDictionary(
+            id => id,
+            id => helper.GetSapNumber((byte)id) is var sap && sap != 0 ? sap : (int?)null);
+
         var soundDir = gameDir == null ? null : FindSoundDirectory(gameDir);
-        var slotCounts = saps.ToDictionary(x => x, x => soundDir != null
+        var allSaps = saps
+            .Concat(bossSaps.Values.OfType<int>())
+            .Concat(bossSkins.Values.SelectMany(x => x).Select(x => x.Sap))
+            .Distinct();
+        var slotCounts = allSaps.ToDictionary(x => x, x => soundDir != null
             ? CountSlots(soundDir, x)
             : expectedSlots != null && expectedSlots.TryGetValue(x, out var expected) ? expected : (int?)null);
 
@@ -80,7 +120,13 @@ public sealed record SoundAudit(
                         : null;
                     return new SapSlots(sap, written, missing);
                 }).ToArray())).ToArray(),
-            gameDir == null && expectedSlots != null);
+            gameDir == null && expectedSlots != null,
+            BossIds.Select(id => new Boss(
+                id,
+                helper.GetName((byte)id),
+                BossBanks.TryGetValue(id, out var bank) ? bank : null,
+                bossSaps[id],
+                bossSkins[id])).ToArray());
     }
 
     /// <summary>Reads tools/noot/zombie-sap-slots.json.</summary>
@@ -144,6 +190,8 @@ public sealed record SoundAudit(
         public bool IsZombie(byte id) => (bool)Call("IsZombie", id);
 
         public string GetName(byte id) => ((string)Call("GetEnemyName", id)).Trim();
+
+        public byte GetSapNumber(byte id) => (byte)Call("GetEnemySapNumber", id);
 
         public byte GetNootSapNumber(byte id) => (byte)Call("GetNootSapNumber", id, true);
 

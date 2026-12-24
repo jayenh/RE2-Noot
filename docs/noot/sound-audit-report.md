@@ -1,6 +1,6 @@
 # Zombie sound audit
 
-Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json`, not measured from a game install.
+Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json` and `boss-sap-slots.json` (boss counts are minimums), not measured from a game install.
 
 ## Sound banks
 
@@ -15,6 +15,25 @@ Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json`, not m
 ## Uncovered banks
 
 None.
+
+## Bosses
+
+Bank `room` means the code leaves the room's own bank. See [boss-sounds.md](boss-sounds.md) for how sure each sap is.
+
+| ID | Boss | Bank | Sap | Slots in sap | Slots written by [NOOT] skins |
+|---|---|---|---|---|---|
+| 0x27 | G EMBRYO | 20 | `enemy16` | 2 | `enemy16`: 1 |
+| 0x28 | G ADULT | 21 | `enemy59` | 20 | `enemy59`: 1, 10-11, 19 |
+| 0x2A | TYRANT 1 | 18 | `enemy12` | unknown | none |
+| 0x2B | TYRANT 2 | room | `enemy12` | unknown | none |
+| 0x2C | 2C | room | `enemy12` | unknown | none |
+| 0x30 | BIRKIN 1 | 24 | `enemy19` | 3 | `enemy19`: 0, 2; `enemy20`: 0, 2, 7 |
+| 0x31 | BIRKIN 2 | room | `enemy20` | 8 | none |
+| 0x32 | BIRKIN 3 | room | `enemy23` | 15 | none |
+| 0x33 | BIRKIN 4 | room | `enemy23` | 15 | `enemy23`: 0-14 |
+| 0x34 | BIRKIN 5 | room | `enemy23` | 15 | none |
+| 0x36 | 36 | room | `enemy59` | 20 | none |
+| 0x37 | 37 | room | `enemy59` | 20 | none |
 
 ## [NOOT] Pingu Zombie
 
