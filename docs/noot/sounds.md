@@ -17,6 +17,9 @@ change a clip, edit it and run `tools/noot/build-sounds.sh` (needs Python) or
 - Nothing in the repository says what any slot is for, including the dog's, so every role is
   `unknown` and slot `i` uses clip `i` modulo 12. Nobody has listened to the result in the game.
 
+Zombie folders also get every slot of every sap in `tools/noot/zombie-sap-slots.json`, including
+Brad's `enemy37`; see [zombie-sound-coverage.md](zombie-sound-coverage.md).
+
 ## Folders without sounds
 
 These keep the game's own sounds, as nothing shows which slots are safe to write:

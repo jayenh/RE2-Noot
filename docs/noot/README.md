@@ -6,6 +6,7 @@ Index of the documents about Noot Noot mode, the `[NOOT]` skins and their sounds
 - [Options panel and CLI toggle](ui.md): where the mode is switched on
 - [Sounds](sounds.md): how the Pingu clips are placed in `[NOOT]` skin folders
 - [Brad's zombie sounds](brad-sounds.md): Brad's sap number and the sap slot guard
+- [Zombie sound coverage](zombie-sound-coverage.md): the slot count of each zombie sap and which clips fill it
 - [Known gaps](known-gaps.md): creature IDs with no `[NOOT]` skin
 - [Enemy inventory](enemy-inventory.md): the enemies and their IDs (data in `enemy-inventory.json`)
 - [Batch: creatures](batch-creatures.md), [batch: bosses](batch-bosses.md), [batch: zombies](batch-zombies.md): how each batch of skins was made

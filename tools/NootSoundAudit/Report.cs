@@ -11,6 +11,11 @@ public static class Report
 
         Line("# Zombie sound audit");
         Line();
+        if (audit.CountsAreExpected)
+        {
+            Line("Slot counts are the expected ones from `tools/noot/zombie-sap-slots.json`, not measured from a game install.");
+            Line();
+        }
         Line("## Sound banks");
         Line();
         Line("| Bank | Zombies | Sap | Slots in sap | Written by a [NOOT] skin |");

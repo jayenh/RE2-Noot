@@ -17,7 +17,8 @@ written.
 ## Which clips
 
 Brad takes the sounds of his `[NOOT]` skin, or of another `[NOOT]` zombie skin if his has
-none or no folder has `EM011.EMD`. An `enemy37_i` file is used if there is one. Otherwise the
+none or no folder has `EM011.EMD`. The folder's `enemy37_i` files are used if it has any (the
+shipped one does; see [zombie-sound-coverage.md](zombie-sound-coverage.md)). Otherwise the
 folder's `enemy50_i` files (then 52, 4, 5) are written into the same slots of `enemy37.sap`.
 
 ## Slot guard

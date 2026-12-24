@@ -57,7 +57,7 @@ public sealed class NootSoundAuditTests : IDisposable
         var audit = SoundAudit.Create(EmdDirectory);
 
         Assert.Equal([1, 9, 45, 46, 47], audit.Banks.Select(x => x.Number));
-        Assert.Equal([null, 50, 52, 5, 4], audit.Banks.Select(x => x.Sap));
+        Assert.Equal([37, 50, 52, 5, 4], audit.Banks.Select(x => x.Sap));
     }
 
     [Fact]
@@ -78,7 +78,34 @@ public sealed class NootSoundAuditTests : IDisposable
     }
 
     [Fact]
-    public void Bank_1_and_unwritten_banks_are_flagged()
+    public void Shipped_noot_zombie_skins_fill_every_expected_slot()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root!.FullName, "biorand.sln")))
+            root = root.Parent;
+        var expected = SoundAudit.ReadExpectedSlots(
+            Path.Combine(root.FullName, "tools", "noot", "zombie-sap-slots.json"));
+
+        var audit = SoundAudit.Create(
+            Path.Combine(root.FullName, "Noot Files", "DATAPACKS", "NootEdition", "data", "re2", "emd"),
+            expectedSlots: expected);
+
+        Assert.Equal([4, 5, 37, 50, 52], expected.Keys.Order());
+        Assert.All(audit.Banks, x => Assert.True(x.Covered, $"Bank {x.Number} has no covering sap"));
+        Assert.NotEmpty(audit.Folders);
+        foreach (var folder in audit.Folders)
+        {
+            foreach (var (sap, count) in expected)
+            {
+                var written = folder.Saps.Single(x => x.Sap == sap).Written;
+                var missing = Enumerable.Range(0, count).Except(written).ToArray();
+                Assert.True(missing.Length == 0, $"{folder.Name} enemy{sap:00} lacks slots {string.Join(", ", missing)}");
+            }
+        }
+    }
+
+    [Fact]
+    public void Unwritten_banks_are_flagged()
     {
         AddSkin("[NOOT] Zombie", "EM011.EMD", "enemy50_0.wav");
 
@@ -86,7 +113,7 @@ public sealed class NootSoundAuditTests : IDisposable
 
         Assert.Equal([1, 45, 46, 47], audit.Banks.Where(x => !x.Covered).Select(x => x.Number));
         var report = Report.ToMarkdown(audit);
-        Assert.Contains("| 1 | ZOMBIE BRAD | unmapped | unknown | **NO** |", report);
+        Assert.Contains("| 1 | ZOMBIE BRAD | `enemy37` | unknown | **NO** |", report);
         Assert.Contains("| `enemy50` | unknown | 0 | unknown |", report);
     }
 }

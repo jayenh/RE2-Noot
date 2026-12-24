@@ -85,6 +85,19 @@ public sealed class NootBradSoundTests : IDisposable
     }
 
     [Fact]
+    public void Mode_off_noot_skin_with_brads_sounds_does_not_write_his_sap()
+    {
+        // No enemy37.sap in the game, so writing it would fail
+        WriteSkin("[NOOT] Pingu Zombie", Brad, ("enemy37_0", 100), ("enemy50_0", 100));
+        WriteSap(50, 3);
+
+        Run(noot: false);
+
+        Assert.False(File.Exists(ModSap(37)));
+        Assert.Equal([100, 0, 0], SampleSizes(50));
+    }
+
+    [Fact]
     public void A_missing_brad_sap_is_skipped()
     {
         WriteSkin("[NOOT] Pingu Zombie", 0x10, ("enemy50_0", 100));

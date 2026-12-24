@@ -390,6 +390,12 @@ namespace IntelOrca.Biohazard.BioRand.RE2
                         if (relevantSapNumber != 0 && enemySapNumber != relevantSapNumber)
                             continue;
 
+                        // Without Noot mode, Brad has no sap and must not take the inferred one
+                        if (id == Re2EnemyIds.ZombieBrad &&
+                            enemySapNumber == ((Re2EnemyHelper)EnemyHelper).GetNootSapNumber(id, true) &&
+                            skin.FileName.StartsWith("[NOOT]", StringComparison.OrdinalIgnoreCase))
+                            continue;
+
                         if (replacedSapNumbers.Contains(enemySapNumber))
                             continue;
 
@@ -407,7 +413,7 @@ namespace IntelOrca.Biohazard.BioRand.RE2
             // Do sound processing in bulk / parallel
             Parallel.ForEach(soundProcessActions, x => x());
 
-            // No [NOOT] folder has sounds named for Brad's sap, so borrow another zombie sap's
+            // A folder without sounds named for Brad's sap lends another zombie sap's
             void SetBradSounds()
             {
                 var sapNumber = ((Re2EnemyHelper)EnemyHelper).GetNootSapNumber(Re2EnemyIds.ZombieBrad, true);
