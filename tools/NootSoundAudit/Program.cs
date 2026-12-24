@@ -51,12 +51,15 @@ else
     var expectedSlots = new[] { "zombie-sap-slots.json", "boss-sap-slots.json" }
         .SelectMany(x => SoundAudit.ReadExpectedSlots(Path.Combine(repoRoot, "tools", "noot", x)))
         .ToDictionary(x => x.Key, x => x.Value);
-    report = Report.ToMarkdown(SoundAudit.Create(
+    var audit = SoundAudit.Create(
         emdDirectory,
         gameDir,
         expectedSlots,
-        CreatureTable.Read(Path.Combine(repoRoot, "tools", "noot", "creature-sound-banks.json"))));
-    report += BossRoomReport.ToMarkdown(BossRoomAudit.Create(gameDir));
+        CreatureTable.Read(Path.Combine(repoRoot, "tools", "noot", "creature-sound-banks.json")));
+    var bossRooms = BossRoomAudit.Create(gameDir);
+    report = Report.ToMarkdown(audit);
+    report += BossRoomReport.ToMarkdown(bossRooms);
+    report += TyrantSapCheck.Create(audit, bossRooms).ToMarkdown();
 }
 if (outFile == null)
 {
